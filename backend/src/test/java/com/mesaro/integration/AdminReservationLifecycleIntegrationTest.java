@@ -77,6 +77,8 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
     void adminReservationLifecycle_create_seat_complete() throws Exception {
         Restaurant restaurantDraft = new Restaurant("Test", "test", "UTC");
         restaurantDraft.setBookingEnabled(true);
+        // 15 minutes still ends before 23:59 when the test runs late in the UTC day.
+        restaurantDraft.setDefaultDurationMinutes(15);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
@@ -168,6 +170,8 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
     void walkIn_createWithSeatImmediately_setsSeatedStatus() throws Exception {
         Restaurant restaurantDraft = new Restaurant("Test Seat", "test-seat", "UTC");
         restaurantDraft.setBookingEnabled(true);
+        // 15 minutes still ends before 23:59 when the test runs late in the UTC day.
+        restaurantDraft.setDefaultDurationMinutes(15);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
