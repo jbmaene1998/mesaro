@@ -113,15 +113,14 @@ public class ReservationReminderScheduler {
 
     private ReservationEmailComposer.ComposedEmail buildReminder(Reservation reservation) {
         ZoneId timezone = ZoneId.of(reservation.getRestaurant().getTimezone());
-        String localTime = ReservationEmailComposer.formatReminderLocalTime(
-                reservation.getStartAtUtc(), timezone);
         return ReservationEmailComposer.reminder(
                 reservation.getGuestName(),
                 reservation.getRestaurant().getName(),
                 reservation.getConfirmationCode(),
                 reservation.getPartySize(),
-                localTime,
-                reservation.getRestaurant().getTimezone()
+                reservation.getStartAtUtc(),
+                timezone,
+                reservation.getRestaurant().getLocale()
         );
     }
 }

@@ -52,13 +52,15 @@ public interface EmailService {
                                   String restaurantName,
                                   String restaurantSlug,
                                   String confirmationCode,
-                                  String cancelledBy);
+                                  String cancelledBy,
+                                  String restaurantLocale);
 
     void sendReservationUpdated(String toEmail,
                                 String guestName,
                                 String restaurantName,
                                 String restaurantSlug,
-                                String confirmationCode);
+                                String confirmationCode,
+                                String restaurantLocale);
 
     void sendContactFormSubmission(String toEmail,
                                    String senderName,

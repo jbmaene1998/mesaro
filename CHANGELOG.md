@@ -17,6 +17,7 @@ How we cut releases: [docs/engineering/branching-and-releases.md](docs/engineeri
 
 ### Changed
 
+- Guest reservation emails (confirmation, reminder, cancellation, and update) follow the restaurant locale: French, Dutch, Spanish, or English, with English as the fallback. Dates use the local style and times are 24-hour.
 - Docs rescored 2026-10-12 after PRs #5–#11: readiness ~82%; backend CI active; webhook/outbox/PAST_DUE grace/i18n/hours UX landed
 - `.env.prod.example` aligned with compose (Stripe, `MESARO_DOMAIN`, `ACME_EMAIL`)
 

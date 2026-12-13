@@ -1,5 +1,6 @@
 package com.mesaro.email;
 
+import com.mesaro.email.layout.GuestEmailMessages;
 import com.mesaro.email.layout.ReservationEmailComposer;
 import com.mesaro.infra.EmailService;
 import com.mesaro.infra.LogSanitizer;
@@ -97,10 +98,12 @@ public class ReservationConfirmationEmailSender {
     }
 
     private byte[] buildIcsAttachment(ReservationEmailData data) {
-        String summary = String.format("Reservation at %s", data.restaurantName());
-        String description = String.format(
-                "Reservation for %d guests\\nConfirmation: %s",
-                data.partySize(),
+        String summary = GuestEmailMessages.format(
+                data.restaurantLocale(), "ics.summary", data.restaurantName());
+        String description = GuestEmailMessages.format(
+                data.restaurantLocale(),
+                "ics.description",
+                GuestEmailMessages.partySize(data.restaurantLocale(), data.partySize()),
                 data.confirmationCode()
         );
 

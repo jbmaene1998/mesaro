@@ -109,7 +109,7 @@
 |------|-------|
 | Availability | `GET /api/availability`, `GET /api/availability/closed` |
 | Hold | `POST /api/holds` → `HoldService` (locks, capacity, `assertCanAcceptBookings`) |
-| Confirm | `POST /api/holds/confirm` `{ holdToken, guest… }` → reservation + cancel token → outbox `ReservationConfirmed` (live OK) |
+| Confirm | `POST /api/holds/confirm` `{ holdToken, guest… }` → reservation + cancel token → outbox `ReservationConfirmed` (live OK). Guest confirmation, reminder, cancellation, and update emails use the restaurant locale (`fr`, `nl`, `es`, `en`, including regional tags such as `fr-BE`); anything else falls back to English. Dates follow that locale and times are 24-hour. |
 | View / cancel | `GET\|POST /api/reservations/{code}` + `cancelToken` / `X-Cancel-Token` |
 
 **Gaps:** Not subscription-gated. Hold TTL ~3 min. Cancel token TTL ~7 days. View without token fails (by design).
