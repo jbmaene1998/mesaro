@@ -21,11 +21,11 @@
   --accent-foreground: 100 18% 22%;
   --success: 95 19% 25%;
   --success-foreground: 36 43% 96%;
-  --destructive: 0 72% 48%;
+  --destructive: 0 72% 42%;
   --destructive-foreground: 0 0% 100%;
   --border: 36 22% 82%;
   --input: 36 22% 82%;
-  --ring: 10 54% 51%;
+  --ring: 100 18% 16%;
   --radius: 0.5rem;
 }
 
@@ -51,7 +51,7 @@
   --destructive-foreground: 36 40% 94%;
   --border: 100 10% 22%;
   --input: 100 10% 22%;
-  --ring: 10 54% 55%;
+  --ring: 36 40% 94%;
 }
 
 @layer base {

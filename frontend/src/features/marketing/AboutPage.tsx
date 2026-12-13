@@ -262,11 +262,11 @@ export function AboutPage() {
         </Reveal>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           <Reveal className="mk-panel rounded-2xl p-6 sm:p-8">
-            <h3 className="text-base font-semibold text-[var(--mk-brass)]">{primaryLabel}</h3>
+            <h3 className="text-base font-semibold text-[var(--mk-olive)]">{primaryLabel}</h3>
             <p className="mt-3 text-sm leading-relaxed text-[var(--mk-pewter)]">{copy.audiencePrimary}</p>
           </Reveal>
           <Reveal delay={0.08} className="mk-panel rounded-2xl p-6 sm:p-8">
-            <h3 className="text-base font-semibold text-[var(--mk-brass)]">{secondaryLabel}</h3>
+            <h3 className="text-base font-semibold text-[var(--mk-olive)]">{secondaryLabel}</h3>
             <p className="mt-3 text-sm leading-relaxed text-[var(--mk-pewter)]">{copy.audienceSecondary}</p>
           </Reveal>
         </div>

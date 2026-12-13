@@ -55,7 +55,7 @@ export function GuestLayout({ children }: PropsWithChildren) {
         {children ?? <Outlet />}
       </main>
 
-      <footer className="border-t py-4 text-center text-xs text-muted-foreground/80">
+      <footer className="border-t py-4 text-center text-xs text-muted-foreground">
         <div className="inline-flex items-center gap-2">
           <span>{poweredBy}</span>
           <BrandLogo imageClassName="h-11" />

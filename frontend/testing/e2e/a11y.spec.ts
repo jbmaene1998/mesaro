@@ -3,14 +3,10 @@ import { expect, test, type Page } from "@playwright/test";
 
 import { e2eRestaurantSlug, loginAs } from "./helpers/auth";
 
-/**
- * Fails on serious or critical WCAG 2.1/2.2 AA violations other than color-contrast.
- * Contrast is covered by the separate colour-usage change, which removes this exclusion.
- */
+/** Fails the suite on serious or critical WCAG 2.1/2.2 AA violations, including contrast. */
 async function expectNoSeriousViolations(page: Page, name: string) {
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .disableRules(["color-contrast"])
     .analyze();
   const blocking = results.violations.filter((violation) => violation.impact === "serious" || violation.impact === "critical");
   const summary = blocking.map((violation) => `${violation.id} (${violation.nodes.length})`).join(", ");

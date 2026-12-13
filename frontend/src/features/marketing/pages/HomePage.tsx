@@ -584,7 +584,7 @@ export function HomePage() {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {copy.trustItems.map((item, index) => (
             <Reveal key={item.title} delay={index * 0.08} className="mk-panel rounded-2xl px-5 py-6">
-              <p className="text-lg font-semibold text-[var(--mk-brass)]">{item.title}</p>
+              <p className="text-lg font-semibold text-[var(--mk-olive)]">{item.title}</p>
               <p className="mt-2 text-sm text-[var(--mk-pewter)]">{item.body}</p>
             </Reveal>
           ))}
@@ -722,7 +722,7 @@ export function HomePage() {
               </p>
               <Link
                 to="/pricing"
-                className="mt-8 inline-flex text-sm font-semibold text-[var(--mk-brass)] hover:text-[var(--mk-brass-hot)]"
+                className="mt-8 inline-flex text-sm font-semibold text-[var(--mk-olive)] hover:underline"
                 onClick={() =>
                   trackEvent(ANALYTICS_EVENTS.MARKETING_HOME_PRIMARY_CTA_CLICK, {
                     page: "home",
@@ -759,7 +759,7 @@ export function HomePage() {
           </Reveal>
           <Link
             to="/faq"
-            className="hidden text-sm font-semibold text-[var(--mk-brass)] sm:inline-flex"
+            className="hidden text-sm font-semibold text-[var(--mk-olive)] sm:inline-flex"
             onClick={() => trackEvent(ANALYTICS_EVENTS.MARKETING_HOME_FAQ_PAGE_CLICK, { page: "home" })}
             data-analytics-event={ANALYTICS_EVENTS.MARKETING_HOME_FAQ_PAGE_CLICK}
           >

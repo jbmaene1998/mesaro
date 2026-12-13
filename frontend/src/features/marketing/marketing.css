@@ -30,7 +30,7 @@
   --muted: 36 35% 90%;
   --muted-foreground: 100 10% 38%;
   --border: 36 22% 82%;
-  --ring: 10 54% 51%;
+  --ring: 100 18% 16%;
   --accent: 36 40% 88%;
   --accent-foreground: 100 18% 22%;
 
@@ -77,11 +77,11 @@
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--mk-terracotta);
+  color: var(--mk-olive);
 }
 
 .marketing-root .mk-hero .mk-eyebrow {
-  color: #e07a62;
+  color: var(--mk-sand);
 }
 
 .marketing-root .mk-grain {
@@ -108,14 +108,15 @@
 }
 
 .marketing-root .mk-btn-primary {
-  background: linear-gradient(135deg, var(--mk-brass-hot), var(--mk-terracotta));
-  color: #fff;
+  background: var(--mk-olive);
+  color: var(--mk-sand);
   border: none;
-  box-shadow: 0 0 0 1px rgba(185, 74, 51, 0.2), 0 12px 36px rgba(200, 85, 61, 0.28);
+  box-shadow: 0 0 0 1px rgba(62, 74, 50, 0.2), 0 12px 36px rgba(62, 74, 50, 0.18);
 }
 
 .marketing-root .mk-btn-primary:hover {
-  background: linear-gradient(135deg, #db735c, var(--mk-terracotta-deep));
+  background: var(--mk-olive);
+  filter: brightness(0.92);
 }
 
 .marketing-root .mk-btn-ghost {
