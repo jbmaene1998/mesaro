@@ -4,6 +4,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mesaro.hold.CreateHoldRequest;
 import com.mesaro.restaurant.Restaurant;
 import com.mesaro.restaurant.RestaurantRepository;
+import com.mesaro.user.UserAccountRepository;
+import com.mesaro.user.UserRestaurantRepository;
 import com.mesaro.shift.Shift;
 import com.mesaro.shift.ShiftRepository;
 import com.mesaro.shift.ShiftStatus;
@@ -41,13 +43,25 @@ class DstBookingIntegrationTest extends IntegrationTestBase {
     @Autowired
     private ShiftRepository shiftRepository;
 
+    @Autowired
+    private UserAccountRepository userAccountRepository;
+
+    @Autowired
+    private UserRestaurantRepository userRestaurantRepository;
+
     @Test
     void createsReservationsAroundDstGapBoundary() throws Exception {
         ZoneId zone = ZoneId.of("America/New_York");
         LocalDate gapDate = findGapDate(zone);
         Restaurant restaurant = new Restaurant("DST Test", "dst-test-" + System.nanoTime(), zone.getId());
         restaurant.setBookingEnabled(true);
+        // The next spring-forward can be more than the default 90-day booking window away.
+        restaurant.setMaxAdvanceDays(400);
+        // One minute keeps 01:59 and 03:01 from overlapping across the spring-forward
+        // gap (absolute minutes jump the missing hour). The assertion is the gap itself.
+        restaurant.setDefaultDurationMinutes(1);
         restaurant = restaurantRepository.save(restaurant);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         diningTableRepository.save(new DiningTable(restaurant, "T1", 4));
         Shift shift = new Shift(restaurant, "Night", gapDate.getDayOfWeek(),
                 LocalTime.of(0, 0), LocalTime.of(4, 0), 50);
@@ -79,9 +93,9 @@ class DstBookingIntegrationTest extends IntegrationTestBase {
                 .getResponse()
                 .getStatus();
 
-        assertThat(beforeStatus).isEqualTo(200);
+        assertThat(beforeStatus).isEqualTo(201);
         assertThat(gapStatus).isEqualTo(422);
-        assertThat(afterStatus).isEqualTo(200);
+        assertThat(afterStatus).isEqualTo(201);
     }
 
     private LocalDate findGapDate(ZoneId zone) {
