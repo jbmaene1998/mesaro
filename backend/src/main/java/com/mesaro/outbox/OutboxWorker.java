@@ -2,10 +2,13 @@ package com.mesaro.outbox;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mesaro.billing.BillingPaymentProblemEmail;
 import com.mesaro.email.EmailSendLogService;
 import com.mesaro.email.ReservationConfirmationEmailSender;
 import com.mesaro.email.ReservationEmailData;
+import com.mesaro.email.layout.BillingPaymentEmailComposer;
 import com.mesaro.email.layout.GuestEmailMessages;
+import com.mesaro.infra.EmailService;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,17 +29,20 @@ public class OutboxWorker {
     private final ObjectMapper objectMapper;
     private final ReservationConfirmationEmailSender reservationConfirmationEmailSender;
     private final EmailSendLogService emailSendLogService;
+    private final EmailService emailService;
     private final MeterRegistry meterRegistry;
 
     public OutboxWorker(JdbcTemplate jdbcTemplate,
                         ObjectMapper objectMapper,
                         ReservationConfirmationEmailSender reservationConfirmationEmailSender,
                         EmailSendLogService emailSendLogService,
+                        EmailService emailService,
                         MeterRegistry meterRegistry) {
         this.jdbcTemplate = jdbcTemplate;
         this.objectMapper = objectMapper;
         this.reservationConfirmationEmailSender = reservationConfirmationEmailSender;
         this.emailSendLogService = emailSendLogService;
+        this.emailService = emailService;
         this.meterRegistry = meterRegistry;
     }
 
@@ -94,15 +100,46 @@ public class OutboxWorker {
         }
     }
 
-    private void dispatch(OutboxRow row) {
+    void dispatch(OutboxRow row) {
         try {
             JsonNode payload = objectMapper.readTree(row.payload());
             switch (row.eventType()) {
                 case "ReservationConfirmed" -> handleReservationConfirmed(row, payload);
+                case BillingPaymentProblemEmail.EVENT_TYPE -> handleBillingPaymentFailed(row, payload);
                 default -> log.warn("Outbox event type '{}' is not handled; marking processed. id={}", row.eventType(), row.id());
             }
         } catch (Exception ex) {
             throw new IllegalStateException("Failed to dispatch outbox event " + row.id(), ex);
+        }
+    }
+
+    private void handleBillingPaymentFailed(OutboxRow row, JsonNode payload) throws Exception {
+        BillingPaymentProblemEmail email = objectMapper.treeToValue(payload, BillingPaymentProblemEmail.class);
+        if (email == null || email.toEmail() == null || email.toEmail().isBlank()) {
+            throw new IllegalArgumentException("BillingPaymentFailed payload missing owner email");
+        }
+        String subject = BillingPaymentEmailComposer.subjectFor(email.kind());
+        try {
+            emailService.sendBillingPaymentProblem(email.toEmail(), email.fullName(), email.kind(), email.graceDays());
+            emailSendLogService.logSent(
+                    null,
+                    email.toEmail(),
+                    "BILLING_PAYMENT_FAILED",
+                    subject,
+                    "USER",
+                    row.aggregateId()
+            );
+        } catch (Exception ex) {
+            emailSendLogService.logFailed(
+                    null,
+                    email.toEmail(),
+                    "BILLING_PAYMENT_FAILED",
+                    subject,
+                    "USER",
+                    row.aggregateId(),
+                    ex.getMessage()
+            );
+            throw ex;
         }
     }
 
@@ -146,6 +183,6 @@ public class OutboxWorker {
         }
     }
 
-    private record OutboxRow(UUID id, String aggregateType, Long aggregateId, String eventType, String payload, int attempts) {
+    record OutboxRow(UUID id, String aggregateType, Long aggregateId, String eventType, String payload, int attempts) {
     }
 }
