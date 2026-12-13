@@ -216,8 +216,8 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
 
         long success = statuses.stream().filter(s -> s == 200).count();
         long conflict = statuses.stream().filter(s -> s == 409).count();
-        assertThat(success).isEqualTo(1);
-        assertThat(conflict).isEqualTo(1);
+        assertThat(success).as("statuses %s", statuses).isEqualTo(1);
+        assertThat(conflict).as("statuses %s", statuses).isEqualTo(1);
     }
 
     /**

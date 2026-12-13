@@ -47,6 +47,22 @@ jobs:
           docker compose -f docker-compose.infra.yml logs postgres-dev || true
           exit 1
 
+      - name: Install Maven distribution
+        working-directory: backend
+        run: |
+          set -euo pipefail
+          chmod +x mvnw
+          # Playwright's --with-deps install restarts network services. Download
+          # the wrapper distribution first; wget has no retry of its own.
+          for attempt in 1 2 3 4 5; do
+            if ./mvnw -B -v; then
+              exit 0
+            fi
+            echo "Maven wrapper download failed (attempt ${attempt})" >&2
+            sleep $((attempt * 3))
+          done
+          exit 1
+
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci
@@ -74,6 +90,11 @@ jobs:
             if curl -fsS http://127.0.0.1:9090/actuator/health/liveness >/dev/null 2>&1; then
               echo "API healthy"
               exit 0
+            fi
+            if ! kill -0 "$(cat /tmp/mesaro-api.pid)" 2>/dev/null; then
+              echo "API process exited before becoming healthy" >&2
+              tail -n 200 /tmp/mesaro-api.log || true
+              exit 1
             fi
             sleep 5
           done
