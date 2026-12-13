@@ -18,6 +18,11 @@ management:
       enabled: false
 
 app:
+  # The suite shares one client (and, for authenticated calls, one user) and
+  # issues far more requests per minute than production windows allow.
+  # Rate-limit behavior is covered by RateLimiterTest / RateLimitFilterTest.
+  rate-limit:
+    enabled: false
   ops:
     alerts-enabled: false
   logging:
