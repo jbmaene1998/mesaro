@@ -1,4 +1,4 @@
--- V62: When an outbox handler fails, the worker stores the soonest time it may try again.
+-- V63: When an outbox handler fails, the worker stores the soonest time it may try again.
 -- NULL means due immediately, so existing unprocessed rows stay eligible. No backfill.
 
 ALTER TABLE outbox_event
