@@ -54,6 +54,14 @@ jobs:
           chmod +x mvnw
           # Playwright's --with-deps install restarts network services. Download
           # the wrapper distribution first; wget has no retry of its own.
+          # GitHub-hosted runners are often rate-limited (HTTP 429) by Maven Central.
+          if ./mvnw -B -v; then
+            exit 0
+          fi
+          echo "Maven Central refused the wrapper download; retrying via the Google mirror" >&2
+          mirror="https://maven-central.storage-download.googleapis.com/maven2"
+          echo "MVNW_REPOURL=${mirror}" >> "$GITHUB_ENV"
+          export MVNW_REPOURL="${mirror}"
           for attempt in 1 2 3 4 5; do
             if ./mvnw -B -v; then
               exit 0
