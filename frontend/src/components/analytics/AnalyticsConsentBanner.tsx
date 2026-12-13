@@ -7,28 +7,28 @@ import { getAnalyticsConsent, setAnalyticsConsent } from "@/lib/analytics-consen
 
 const BANNER_COPY = {
   en: {
-    body: "We use optional analytics cookies to improve the product. You can accept or decline.",
-    privacy: "Privacy Policy",
-    decline: "Decline",
-    accept: "Accept analytics"
+    body: "Optional analytics help us improve the product. Nothing is sent until you choose.",
+    privacy: "Cookie notice",
+    decline: "Reject",
+    accept: "Accept"
   },
   nl: {
-    body: "We gebruiken optionele analytics-cookies om het product te verbeteren. Je kunt accepteren of weigeren.",
-    privacy: "Privacybeleid",
+    body: "Optionele analytics helpen ons het product te verbeteren. Er wordt niets verstuurd tot je kiest.",
+    privacy: "Cookieverklaring",
     decline: "Weigeren",
-    accept: "Analytics accepteren"
+    accept: "Accepteren"
   },
   fr: {
-    body: "Nous utilisons des cookies analytiques optionnels pour ameliorer le produit. Vous pouvez accepter ou refuser.",
-    privacy: "Politique de confidentialite",
+    body: "L'analytique optionnelle nous aide a ameliorer le produit. Rien n'est envoye avant votre choix.",
+    privacy: "Notice cookies",
     decline: "Refuser",
-    accept: "Accepter l'analytique"
+    accept: "Accepter"
   },
   es: {
-    body: "Usamos cookies analiticas opcionales para mejorar el producto. Puedes aceptar o rechazar.",
-    privacy: "Politica de privacidad",
+    body: "La analitica opcional nos ayuda a mejorar el producto. No se envia nada hasta que elijas.",
+    privacy: "Aviso de cookies",
     decline: "Rechazar",
-    accept: "Aceptar analitica"
+    accept: "Aceptar"
   }
 } as const;
 
@@ -46,7 +46,7 @@ export function AnalyticsConsentBanner() {
       <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
           {copy.body}{" "}
-          <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">
+          <Link to="/cookies" className="underline underline-offset-2 hover:text-foreground">
             {copy.privacy}
           </Link>
         </p>
@@ -55,6 +55,7 @@ export function AnalyticsConsentBanner() {
             type="button"
             variant="outline"
             size="sm"
+            className="min-w-28"
             onClick={() => {
               setAnalyticsConsent("denied");
               setConsent("denied");
@@ -64,7 +65,9 @@ export function AnalyticsConsentBanner() {
           </Button>
           <Button
             type="button"
+            variant="outline"
             size="sm"
+            className="min-w-28"
             onClick={() => {
               setAnalyticsConsent("granted");
               setConsent("granted");

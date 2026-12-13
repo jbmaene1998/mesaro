@@ -103,6 +103,50 @@ public class HoldService {
      */
     @Transactional
     public HoldWithToken createHold(CreateHoldRequest request) {
+        PreparedSlot slot = prepareSlot(request, null);
+        String rawToken = tokenService.generateToken();
+        String tokenHash = tokenService.hashToken(rawToken);
+
+        Hold hold = new Hold(
+                slot.restaurant(),
+                tokenHash,
+                slot.partySize(),
+                slot.startUtc(),
+                slot.endUtc(),
+                slot.shift(),
+                slot.expiresAt()
+        );
+        hold.setStartLocalText(slot.startLocalText());
+        hold.addTables(new HashSet<>(slot.tables()));
+
+        Hold saved = holdRepository.save(hold);
+        meterRegistry.counter("mesaro.holds.created", "restaurant", slot.restaurant().getSlug()).increment();
+        log.info("Created hold {} for {} guests at restaurant {} on {} at {}",
+                saved.getId(), request.partySize(), slot.restaurant().getSlug(), request.date(), request.time());
+
+        auditService.record(
+                AuditEventType.HOLD_CREATED,
+                slot.restaurant().getId(),
+                null,
+                saved.getId(),
+                "HOLD",
+                Map.of(
+                        "partySize", saved.getPartySize(),
+                        "startAtUtc", saved.getStartAtUtc(),
+                        "endAtUtc", saved.getEndAtUtc(),
+                        "tableIds", slot.tables().stream().map(DiningTable::getId).toList()
+                )
+        );
+
+        return new HoldWithToken(saved, rawToken);
+    }
+
+    /**
+     * Run the same availability rules as a new hold and lock the chosen tables.
+     * {@code excludeReservationId} lets a guest change ignore their own booking.
+     */
+    @Transactional
+    public PreparedSlot prepareSlot(CreateHoldRequest request, Long excludeReservationId) {
         Restaurant restaurant = restaurantService.findBySlug(request.restaurantSlug());
         ZoneId timezone = ZoneId.of(restaurant.getTimezone());
 
@@ -165,10 +209,10 @@ public class HoldService {
         if (!shiftCapacityService.durationFitsService(shift, request.date(), request.time(), durationMinutes)) {
             throw new ValidationException("Reservation duration does not fit within the shift", "time");
         }
-        enforceShiftCapacity(shift, request.date(), request.time(), timezone, request.partySize());
+        enforceShiftCapacity(shift, request.date(), request.time(), timezone, request.partySize(), excludeReservationId);
 
         TableSelectionResult selection = tableSelectionService.findBestMatch(
-                restaurant, request.partySize(), startUtc, endUtc);
+                restaurant, request.partySize(), startUtc, endUtc, excludeReservationId);
 
         if (!selection.isMatch()) {
             String reason = switch (selection) {
@@ -195,40 +239,25 @@ public class HoldService {
             throw new ConflictException("Table held by another guest");
         }
 
-        // Re-check for overlapping active reservations (within lock)
-        if (reservationRepository.existsActiveReservationForTables(tableIds, startUtc, endUtc)) {
+        boolean tableTaken = excludeReservationId == null
+                ? reservationRepository.existsActiveReservationForTables(tableIds, startUtc, endUtc)
+                : reservationRepository.existsActiveReservationForTablesExcluding(
+                        tableIds, startUtc, endUtc, excludeReservationId);
+        if (tableTaken) {
             throw new ConflictException("Table is no longer available");
         }
 
-        // Generate token
-        String rawToken = tokenService.generateToken();
-        String tokenHash = tokenService.hashToken(rawToken);
-
-        // Create hold
-        Hold hold = new Hold(restaurant, tokenHash, request.partySize(), startUtc, endUtc, shift, expiresAt);
-        hold.setStartLocalText(request.date() + "T" + request.time().withSecond(0).withNano(0));
-        hold.addTables(new HashSet<>(lockedTables));
-
-        Hold saved = holdRepository.save(hold);
-        meterRegistry.counter("mesaro.holds.created", "restaurant", restaurant.getSlug()).increment();
-        log.info("Created hold {} for {} guests at restaurant {} on {} at {}",
-                saved.getId(), request.partySize(), restaurant.getSlug(), request.date(), request.time());
-
-        auditService.record(
-                AuditEventType.HOLD_CREATED,
-                restaurant.getId(),
-                null,
-                saved.getId(),
-                "HOLD",
-                Map.of(
-                        "partySize", saved.getPartySize(),
-                        "startAtUtc", saved.getStartAtUtc(),
-                        "endAtUtc", saved.getEndAtUtc(),
-                        "tableIds", tableIds
-                )
+        String startLocalText = request.date() + "T" + request.time().withSecond(0).withNano(0);
+        return new PreparedSlot(
+                restaurant,
+                shift,
+                lockedTables,
+                startUtc,
+                endUtc,
+                expiresAt,
+                startLocalText,
+                request.partySize()
         );
-
-        return new HoldWithToken(saved, rawToken);
     }
 
     /**
@@ -317,12 +346,19 @@ public class HoldService {
         };
     }
 
-    private void enforceShiftCapacity(Shift shift, LocalDate date, LocalTime time, ZoneId timezone, int partySize) {
+    private void enforceShiftCapacity(Shift shift, LocalDate date, LocalTime time, ZoneId timezone, int partySize,
+                                      Long excludeReservationId) {
         Shift lockedShift = shiftRepository.findByIdForUpdate(shift.getId())
                 .orElseThrow(() -> new NotFoundException("Shift", shift.getId()));
         ShiftCapacityService.OccurrenceWindow window =
                 shiftCapacityService.occurrenceWindow(lockedShift, date, time, timezone);
         int totalCovers = shiftCapacityService.totalCovers(lockedShift.getId(), window, timeService.now());
+        if (excludeReservationId != null) {
+            int ownCovers = reservationRepository.findPartySizeOccupyingShift(
+                    excludeReservationId, lockedShift.getId(), window.startUtc(), window.endUtc()
+            ).orElse(0);
+            totalCovers = Math.max(0, totalCovers - ownCovers);
+        }
         if (totalCovers + partySize > lockedShift.getMaxCovers()) {
             throw new ConflictException("Shift capacity exceeded");
         }
@@ -346,4 +382,15 @@ public class HoldService {
      * Record holding both the persisted hold and the raw token.
      */
     public record HoldWithToken(Hold hold, String token) {}
+
+    public record PreparedSlot(
+            Restaurant restaurant,
+            Shift shift,
+            List<DiningTable> tables,
+            Instant startUtc,
+            Instant endUtc,
+            Instant expiresAt,
+            String startLocalText,
+            int partySize
+    ) {}
 }

@@ -8,6 +8,7 @@ import com.mesaro.common.exception.NotFoundException;
 import com.mesaro.common.exception.ValidationException;
 import com.mesaro.email.ReservationConfirmationEmailSender;
 import com.mesaro.email.ReservationEmailData;
+import com.mesaro.hold.CreateHoldRequest;
 import com.mesaro.hold.Hold;
 import com.mesaro.hold.HoldRepository;
 import com.mesaro.hold.HoldService;
@@ -284,6 +285,64 @@ public class ReservationService {
     public Reservation findById(Long id) {
         return reservationRepository.findByIdWithAssociations(id)
                 .orElseThrow(() -> new NotFoundException("Reservation", id));
+    }
+
+    /**
+     * Change date, time, or party size using the same guest cancel token.
+     * Availability checks match a new hold, ignoring this reservation.
+     */
+    @Transactional
+    public Reservation modifyByCodeAndToken(String confirmationCode, String cancelToken,
+                                             GuestReservationChangeRequest request) {
+        String tokenHash = tokenService.hashToken(cancelToken);
+        Reservation reservation = reservationRepository.findByConfirmationCodeAndCancelTokenHashWithAssociations(
+                        confirmationCode, tokenHash)
+                .orElseThrow(() -> new NotFoundException("Reservation not found"));
+
+        Instant now = timeService.now();
+        ReservationLifecycleRules.assertCanCancel(reservation, now, true);
+        if (reservation.getCancelTokenExpiresAtUtc() != null
+                && !reservation.getCancelTokenExpiresAtUtc().isAfter(now)) {
+            throw new ConflictException("Cancellation link has expired");
+        }
+
+        Restaurant restaurant = reservation.getRestaurant();
+        HoldService.PreparedSlot slot = holdService.prepareSlot(
+                new CreateHoldRequest(
+                        restaurant.getSlug(),
+                        request.date(),
+                        request.time(),
+                        request.utcOffsetMinutes(),
+                        request.partySize()
+                ),
+                reservation.getId()
+        );
+
+        reservation.clearTables();
+        reservationRepository.saveAndFlush(reservation);
+        reservation.reschedule(
+                slot.shift(),
+                slot.partySize(),
+                slot.startUtc(),
+                slot.endUtc(),
+                slot.startLocalText()
+        );
+        reservationRepository.saveAndFlush(reservation);
+        reservation.addTables(new HashSet<>(slot.tables()));
+        Reservation saved = reservationRepository.save(reservation);
+
+        auditService.recordReservationEvent(
+                AuditEventType.RESERVATION_UPDATED,
+                restaurant.getId(),
+                null,
+                saved.getId(),
+                Map.of(
+                        "confirmationCode", saved.getConfirmationCode(),
+                        "partySize", saved.getPartySize(),
+                        "startAtUtc", saved.getStartAtUtc().toString()
+                )
+        );
+        return saved;
     }
 
     /**

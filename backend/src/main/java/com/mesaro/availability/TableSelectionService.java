@@ -58,16 +58,27 @@ public class TableSelectionService {
      */
     public TableSelectionResult findBestMatch(Restaurant restaurant, int partySize,
                                                Instant startUtc, Instant endUtc) {
+        return findBestMatch(restaurant, partySize, startUtc, endUtc, null);
+    }
+
+    /**
+     * Same rules as {@link #findBestMatch(Restaurant, int, Instant, Instant)}.
+     * {@code excludeReservationId} is ignored when checking overlaps so a guest
+     * change can keep the tables already held by that reservation.
+     */
+    public TableSelectionResult findBestMatch(Restaurant restaurant, int partySize,
+                                               Instant startUtc, Instant endUtc,
+                                               Long excludeReservationId) {
         Long restaurantId = restaurant.getId();
 
-        // Step 1: Try single tables first
-        TableSelectionResult singleTableResult = findBestSingleTable(restaurantId, partySize, startUtc, endUtc);
+        TableSelectionResult singleTableResult = findBestSingleTable(
+                restaurantId, partySize, startUtc, endUtc, excludeReservationId);
         if (singleTableResult.isMatch()) {
             return singleTableResult;
         }
 
-        // Step 2: Try combinations
-        TableSelectionResult combinationResult = findBestCombination(restaurantId, partySize, startUtc, endUtc);
+        TableSelectionResult combinationResult = findBestCombination(
+                restaurantId, partySize, startUtc, endUtc, excludeReservationId);
         if (combinationResult.isMatch()) {
             return combinationResult;
         }
@@ -97,6 +108,11 @@ public class TableSelectionService {
      * Check if all tables in a combination are available.
      */
     public boolean isCombinationAvailable(TableCombination combination, Instant startUtc, Instant endUtc) {
+        return isCombinationAvailable(combination, startUtc, endUtc, null);
+    }
+
+    private boolean isCombinationAvailable(TableCombination combination, Instant startUtc, Instant endUtc,
+                                           Long excludeReservationId) {
         boolean anyUnavailable = combination.getTables().stream()
                 .anyMatch(t -> t.getStatus() != TableStatus.AVAILABLE);
         if (anyUnavailable) {
@@ -111,8 +127,7 @@ public class TableSelectionService {
             return false;
         }
 
-        Set<Long> withReservations = overlapCheckRepository.findTablesWithOverlappingReservations(
-                tableIds, startUtc, endUtc);
+        Set<Long> withReservations = overlappingReservations(tableIds, startUtc, endUtc, excludeReservationId);
         if (!withReservations.isEmpty()) {
             return false;
         }
@@ -144,8 +159,7 @@ public class TableSelectionService {
                 .map(DiningTable::getId)
                 .toList();
 
-        // Find unavailable tables
-        Set<Long> unavailable = getUnavailableTableIds(tableIds, startUtc, endUtc);
+        Set<Long> unavailable = getUnavailableTableIds(tableIds, startUtc, endUtc, null);
 
         // Filter out unavailable
         return candidates.stream()
@@ -154,7 +168,8 @@ public class TableSelectionService {
     }
 
     private TableSelectionResult findBestSingleTable(Long restaurantId, int partySize,
-                                                       Instant startUtc, Instant endUtc) {
+                                                       Instant startUtc, Instant endUtc,
+                                                       Long excludeReservationId) {
         // Get all available tables that can fit the party
         List<DiningTable> candidates = tableRepository.findByRestaurantIdAndStatus(
                 restaurantId, TableStatus.AVAILABLE);
@@ -174,8 +189,7 @@ public class TableSelectionService {
         // Get all candidate table IDs
         List<Long> tableIds = sorted.stream().map(DiningTable::getId).toList();
 
-        // Find tables with conflicts
-        Set<Long> unavailable = getUnavailableTableIds(tableIds, startUtc, endUtc);
+        Set<Long> unavailable = getUnavailableTableIds(tableIds, startUtc, endUtc, excludeReservationId);
 
         // Find first available table (already sorted by preference)
         for (DiningTable table : sorted) {
@@ -191,7 +205,8 @@ public class TableSelectionService {
     }
 
     private TableSelectionResult findBestCombination(Long restaurantId, int partySize,
-                                                       Instant startUtc, Instant endUtc) {
+                                                       Instant startUtc, Instant endUtc,
+                                                       Long excludeReservationId) {
         // Get combinations that can accommodate the party
         List<TableCombination> candidates = combinationRepository
                 .findByRestaurantIdAndCapacityFitting(restaurantId, partySize);
@@ -213,7 +228,7 @@ public class TableSelectionService {
             if (physicalSeats > 0 && physicalSeats < partySize) {
                 continue;
             }
-            if (isCombinationAvailable(combination, startUtc, endUtc)) {
+            if (isCombinationAvailable(combination, startUtc, endUtc, excludeReservationId)) {
                 int waste = combination.getMaxCapacity() - partySize;
                 log.debug("Selected combination {} (capacity={}-{}, waste={}) for party of {}",
                         combination.getName(), combination.getMinCapacity(),
@@ -225,14 +240,23 @@ public class TableSelectionService {
         return new TableSelectionResult.NoMatch("All suitable combinations are occupied");
     }
 
-    private Set<Long> getUnavailableTableIds(List<Long> tableIds, Instant startUtc, Instant endUtc) {
-        Set<Long> withReservations = overlapCheckRepository.findTablesWithOverlappingReservations(
-                tableIds, startUtc, endUtc);
+    private Set<Long> getUnavailableTableIds(List<Long> tableIds, Instant startUtc, Instant endUtc,
+                                              Long excludeReservationId) {
+        Set<Long> withReservations = overlappingReservations(tableIds, startUtc, endUtc, excludeReservationId);
         Set<Long> withHolds = overlapCheckRepository.findTablesWithActiveHolds(tableIds, startUtc, endUtc);
 
         // Combine both sets
         Set<Long> unavailable = new java.util.HashSet<>(withReservations);
         unavailable.addAll(withHolds);
         return unavailable;
+    }
+
+    private Set<Long> overlappingReservations(List<Long> tableIds, Instant startUtc, Instant endUtc,
+                                               Long excludeReservationId) {
+        if (excludeReservationId == null) {
+            return overlapCheckRepository.findTablesWithOverlappingReservations(tableIds, startUtc, endUtc);
+        }
+        return overlapCheckRepository.findTablesWithOverlappingReservationsExcluding(
+                tableIds, startUtc, endUtc, excludeReservationId);
     }
 }

@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/i18n";
 import { resendVerification } from "@/api/auth";
 import { showApiError } from "@/lib/toast";
+import { LegalLinks } from "@/components/layout/LegalLinks";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -17,6 +18,7 @@ export function RegisterPage() {
   const [ownerEmail, setOwnerEmail] = useState("");
   const [ownerPassword, setOwnerPassword] = useState("");
   const [ownerPhone, setOwnerPhone] = useState("");
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
@@ -79,6 +81,10 @@ export function RegisterPage() {
       setError(t("register.passwordValidation"));
       return;
     }
+    if (!acceptedTerms) {
+      setError(t("register.termsRequired"));
+      return;
+    }
 
     setIsSubmitting(true);
     setError(null);
@@ -87,7 +93,8 @@ export function RegisterPage() {
         email: ownerEmail.trim(),
         password: ownerPassword,
         ownerName: ownerName.trim(),
-        ownerPhone: ownerPhone.trim() || undefined
+        ownerPhone: ownerPhone.trim() || undefined,
+        acceptedTerms: true
       });
       setPendingEmail(ownerEmail.trim());
     } catch (submitError) {
@@ -146,13 +153,32 @@ export function RegisterPage() {
           />
         </div>
 
+        <div className="flex items-start gap-2">
+          <input
+            id="accept-terms"
+            type="checkbox"
+            checked={acceptedTerms}
+            onChange={(event) => setAcceptedTerms(event.target.checked)}
+            className="mt-1 h-4 w-4"
+            required
+          />
+          <label htmlFor="accept-terms" className="text-sm text-muted-foreground">
+            {t("register.acceptPrefix")}{" "}
+            <Link to="/terms" className="underline underline-offset-4">{t("register.termsLink")}</Link>
+            {" "}{t("register.acceptAnd")}{" "}
+            <Link to="/privacy" className="underline underline-offset-4">{t("register.privacyLink")}</Link>.
+          </label>
+        </div>
+
+        <LegalLinks className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground" />
+
         {error ? (
           <p className="rounded-md border border-destructive/40 bg-destructive/5 px-3 py-2 text-sm text-destructive">
             {error}
           </p>
         ) : null}
 
-        <Button type="button" className="w-full" onClick={() => void handleSubmit()} disabled={isSubmitting}>
+        <Button type="button" className="w-full" onClick={() => void handleSubmit()} disabled={isSubmitting || !acceptedTerms}>
           {isSubmitting ? t("register.creatingAccount") : t("register.createAccount")}
         </Button>
 

@@ -38,6 +38,16 @@ public class HoldOverlapCheckRepository implements OverlapCheckRepository {
     }
 
     @Override
+    public Set<Long> findTablesWithOverlappingReservationsExcluding(List<Long> tableIds, Instant startUtc,
+                                                                     Instant endUtc, Long excludeReservationId) {
+        if (tableIds == null || tableIds.isEmpty() || excludeReservationId == null) {
+            return findTablesWithOverlappingReservations(tableIds, startUtc, endUtc);
+        }
+        return reservationRepository.findTableIdsWithOverlappingReservationsExcluding(
+                tableIds, startUtc, endUtc, excludeReservationId);
+    }
+
+    @Override
     public Set<Long> findTablesWithActiveHolds(List<Long> tableIds, Instant startUtc, Instant endUtc) {
         if (tableIds == null || tableIds.isEmpty()) {
             return Set.of();

@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 
 import type { AppError } from "@/api/types";
@@ -15,7 +15,7 @@ import {
   DialogTrigger
 } from "@/components/ui/dialog";
 import type { GuestReservation } from "@/features/booking/api";
-import { cancelReservation, getReservationByCode } from "@/features/booking/api";
+import { cancelReservation, changeReservation, getReservationByCode } from "@/features/booking/api";
 import { ReservationStatusCard } from "@/features/booking/components/ReservationStatusCard";
 import { readCancelToken, saveCancelToken } from "@/features/booking/holdSession";
 import { useI18n } from "@/i18n";
@@ -47,6 +47,20 @@ export function ReservationDetailsPage() {
     queryKey: ["guest-reservation", restaurantSlug, confirmationCode, cancelToken],
     queryFn: () => getReservationByCode(confirmationCode, cancelToken ?? ""),
     enabled: Boolean(restaurantSlug && confirmationCode && cancelToken)
+  });
+
+  const changeMutation = useMutation({
+    mutationFn: (change: { date: string; time: string; partySize: number }) =>
+      changeReservation(confirmationCode, cancelToken ?? "", change),
+    onSuccess: async (updatedReservation) => {
+      queryClient.setQueryData<GuestReservation>(
+        ["guest-reservation", restaurantSlug, confirmationCode, cancelToken],
+        updatedReservation
+      );
+      await queryClient.invalidateQueries({
+        queryKey: ["guest-reservation", restaurantSlug, confirmationCode, cancelToken]
+      });
+    }
   });
 
   const cancelMutation = useMutation({
@@ -99,6 +113,16 @@ export function ReservationDetailsPage() {
       ) : null}
 
       {reservation?.status === "CONFIRMED" && cancelToken ? (
+        <ChangeReservationSection
+          reservation={reservation}
+          onSubmit={(change) => changeMutation.mutate(change)}
+          isLoading={changeMutation.isPending}
+          errorMessage={changeMutation.isError ? cancelErrorMessage(changeMutation.error, copy) : null}
+          copy={copy}
+        />
+      ) : null}
+
+      {reservation?.status === "CONFIRMED" && cancelToken ? (
         <CancelReservationSection
           reservation={reservation}
           onConfirm={() => cancelMutation.mutate()}
@@ -133,6 +157,77 @@ function cancelErrorMessage(error: unknown, copy: Copy) {
     }
   }
   return copy.unableToCancel;
+}
+
+function ChangeReservationSection({
+  reservation,
+  onSubmit,
+  isLoading,
+  errorMessage,
+  copy
+}: {
+  reservation: GuestReservation;
+  onSubmit: (change: { date: string; time: string; partySize: number }) => void;
+  isLoading: boolean;
+  errorMessage: string | null;
+  copy: Copy;
+}) {
+  const [date, setDate] = useState(reservation.date);
+  const [time, setTime] = useState(reservation.time.slice(0, 5));
+  const [partySize, setPartySize] = useState(String(reservation.partySize));
+
+  return (
+    <form
+      className="space-y-3 rounded-md border p-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        const size = Number(partySize);
+        if (!date || !time || !Number.isInteger(size) || size < 1) {
+          return;
+        }
+        onSubmit({ date, time, partySize: size });
+      }}
+    >
+      <h2 className="text-sm font-medium">{copy.changeReservation}</h2>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="space-y-1 text-sm">
+          <span>{copy.date}</span>
+          <input
+            type="date"
+            required
+            value={date}
+            onChange={(event) => setDate(event.target.value)}
+            className="h-9 w-full rounded-md border border-input bg-background px-2"
+          />
+        </label>
+        <label className="space-y-1 text-sm">
+          <span>{copy.time}</span>
+          <input
+            type="time"
+            required
+            value={time}
+            onChange={(event) => setTime(event.target.value)}
+            className="h-9 w-full rounded-md border border-input bg-background px-2"
+          />
+        </label>
+        <label className="space-y-1 text-sm">
+          <span>{copy.partySize}</span>
+          <input
+            type="number"
+            required
+            min={1}
+            value={partySize}
+            onChange={(event) => setPartySize(event.target.value)}
+            className="h-9 w-full rounded-md border border-input bg-background px-2"
+          />
+        </label>
+      </div>
+      {errorMessage ? <p className="text-sm text-destructive">{errorMessage}</p> : null}
+      <Button type="submit" disabled={isLoading}>
+        {isLoading ? copy.savingChange : copy.saveChange}
+      </Button>
+    </form>
+  );
 }
 
 function CancelReservationSection({
@@ -208,7 +303,13 @@ const COPY = {
     cancelling: "Cancelling...",
     confirmCancellation: "Confirm Cancellation",
     cancelledSuccessfully: "Reservation cancelled successfully.",
-    unableToCancel: "We could not cancel this reservation. It is still confirmed."
+    unableToCancel: "We could not cancel this reservation. It is still confirmed.",
+    changeReservation: "Change date, time, or party size",
+    date: "Date",
+    time: "Time",
+    partySize: "Party size",
+    saveChange: "Save change",
+    savingChange: "Saving..."
   },
   nl: {
     loadingReservation: "Reservering laden...",
@@ -226,7 +327,13 @@ const COPY = {
     cancelling: "Annuleren...",
     confirmCancellation: "Annulering bevestigen",
     cancelledSuccessfully: "Reservering succesvol geannuleerd.",
-    unableToCancel: "We konden deze reservering niet annuleren. Hij staat nog bevestigd."
+    unableToCancel: "We konden deze reservering niet annuleren. Hij staat nog bevestigd.",
+    changeReservation: "Wijzig datum, tijd of aantal personen",
+    date: "Datum",
+    time: "Tijd",
+    partySize: "Aantal personen",
+    saveChange: "Wijziging opslaan",
+    savingChange: "Opslaan..."
   },
   fr: {
     loadingReservation: "Chargement de la reservation...",
@@ -244,7 +351,13 @@ const COPY = {
     cancelling: "Annulation...",
     confirmCancellation: "Confirmer l annulation",
     cancelledSuccessfully: "Reservation annulee avec succes.",
-    unableToCancel: "Nous n'avons pas pu annuler cette reservation. Elle est toujours confirmee."
+    unableToCancel: "Nous n'avons pas pu annuler cette reservation. Elle est toujours confirmee.",
+    changeReservation: "Modifier la date, l'heure ou le nombre de personnes",
+    date: "Date",
+    time: "Heure",
+    partySize: "Nombre de personnes",
+    saveChange: "Enregistrer",
+    savingChange: "Enregistrement..."
   },
   es: {
     loadingReservation: "Cargando reserva...",
@@ -262,7 +375,13 @@ const COPY = {
     cancelling: "Cancelando...",
     confirmCancellation: "Confirmar cancelacion",
     cancelledSuccessfully: "Reserva cancelada correctamente.",
-    unableToCancel: "No pudimos cancelar esta reserva. Sigue confirmada."
+    unableToCancel: "No pudimos cancelar esta reserva. Sigue confirmada.",
+    changeReservation: "Cambiar fecha, hora o numero de personas",
+    date: "Fecha",
+    time: "Hora",
+    partySize: "Numero de personas",
+    saveChange: "Guardar cambio",
+    savingChange: "Guardando..."
   }
 } as const;
 

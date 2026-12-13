@@ -40,6 +40,8 @@ class ReservationEmailComposerTest {
         assertThat(html).contains("Guest &lt;Name&gt;");
         assertThat(html).contains("Demo Bistro");
         assertThat(html).contains("Cancel reservation");
+        assertThat(html).contains("/r/demo-restaurant/reservation/RES-2026-ABCD1234");
+        assertThat(html).contains("cancelToken=cancel-token");
         assertThat(html).doesNotContain("-------------------");
     }
 

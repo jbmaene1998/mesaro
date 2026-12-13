@@ -17,6 +17,7 @@ export interface RegisterPayload {
   password: string;
   ownerName?: string;
   ownerPhone?: string;
+  acceptedTerms: boolean;
 }
 
 interface ResetPasswordPayload {

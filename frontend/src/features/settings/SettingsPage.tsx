@@ -22,6 +22,7 @@ import { useAuth, useMaxRestaurants, useSelectedRestaurantId, useUserRole } from
 import { ApiErrorCode } from "@/api/types";
 import { useI18n } from "@/i18n";
 import { showApiError, showSuccess } from "@/lib/toast";
+import { DataExportCard } from "@/features/settings/DataExportCard";
 import { SettingsSection } from "@/features/settings/components/SettingsSection";
 import BillingSettingsPage from "@/features/billing/BillingSettingsPage";
 
@@ -267,6 +268,10 @@ export function SettingsPage() {
         <h1 className="text-2xl font-semibold tracking-tight">{copy.settings}</h1>
         <p className="text-sm text-muted-foreground">{copy.settingsSubtitle}</p>
       </div>
+
+      {userRole === "OWNER" && selectedRestaurantId ? (
+        <DataExportCard restaurantId={String(selectedRestaurantId)} />
+      ) : null}
 
       <Tabs defaultValue="general" className="space-y-4">
         <TabsList>

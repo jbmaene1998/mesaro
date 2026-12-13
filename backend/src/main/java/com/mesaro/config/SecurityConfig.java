@@ -77,6 +77,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/reservations/*").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/reservations/*/cancel").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/reservations/*/change").permitAll()
                         .requestMatchers(PUBLIC_ENDPOINTS).permitAll()
                         .anyRequest().authenticated()
                 )

@@ -45,7 +45,7 @@ export type TableStatus = "AVAILABLE" | "UNAVAILABLE";
 export type ShiftStatus = "DRAFT" | "ACTIVE" | "INACTIVE";
 export type VacationType = "RESTAURANT_CLOSURE" | "STAFF_VACATION";
 export type ClosureReason = "HOLIDAY" | "MAINTENANCE" | "PRIVATE" | "OTHER";
-export type VacationReason = "VACATION" | "SICK" | "PERSONAL" | "OTHER";
+export type VacationReason = "VACATION" | "ABSENT" | "LEAVE" | "PERSONAL" | "OTHER";
 export type VacationStatus = "PENDING" | "APPROVED" | "REJECTED";
 
 export type SubscriptionStatus =

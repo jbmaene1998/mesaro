@@ -1,5 +1,5 @@
 /* Marketing shell — original Mesaro: sand, terracotta, olive (scoped; does not restyle admin) */
-@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@500;600;700;800&display=swap");
+@import "./fonts/faces.css";
 
 .marketing-root {
   --mk-sand: #f6efe6;

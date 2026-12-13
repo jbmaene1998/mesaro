@@ -2,7 +2,8 @@ package com.mesaro.vacation;
 
 public enum VacationReason {
     VACATION,
-    SICK,
+    ABSENT,
+    LEAVE,
     PERSONAL,
     OTHER
 }

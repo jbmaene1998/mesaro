@@ -8,9 +8,11 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.validation.annotation.Validated;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -62,6 +64,20 @@ public class ReservationController {
         ZoneId timezone = ZoneId.of(restaurant.getTimezone());
 
         return ApiResponse.success(PublicReservationResponse.from(reservation, timezone), "Reservation cancelled");
+    }
+
+    @PostMapping("/{code}/change")
+    @Operation(summary = "Change reservation", description = "Change date, time, or party size using the cancel token")
+    public ApiResponse<PublicReservationResponse> changeByToken(
+            @Parameter(description = "Confirmation code") @PathVariable @NotBlank(message = "Confirmation code is required") String code,
+            @Valid @RequestBody GuestReservationChangeRequest request,
+            @Parameter(description = "Cancel token") @RequestParam(required = false) String cancelToken,
+            @RequestHeader(value = "X-Cancel-Token", required = false) String cancelTokenHeader) {
+        String resolvedCancelToken = resolveCancelToken(cancelToken, cancelTokenHeader);
+        Reservation reservation = reservationService.modifyByCodeAndToken(code, resolvedCancelToken, request);
+        Restaurant restaurant = reservation.getRestaurant();
+        ZoneId timezone = ZoneId.of(restaurant.getTimezone());
+        return ApiResponse.success(PublicReservationResponse.from(reservation, timezone), "Reservation updated");
     }
 
     private String resolveCancelToken(String cancelToken, String cancelTokenHeader) {

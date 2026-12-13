@@ -240,6 +240,30 @@ export async function getReservationByCode(code: string, cancelToken: string): P
   return unwrapResponse(data);
 }
 
+export interface GuestReservationChange {
+  date: string;
+  time: string;
+  partySize: number;
+}
+
+export async function changeReservation(
+  code: string,
+  cancelToken: string,
+  change: GuestReservationChange
+): Promise<GuestReservation> {
+  const { data } = await apiClient.post<ApiResponse<GuestReservation> | GuestReservation>(
+    `/reservations/${code}/change`,
+    change,
+    {
+      headers: {
+        "X-Cancel-Token": cancelToken
+      }
+    }
+  );
+
+  return unwrapResponse(data);
+}
+
 export async function cancelReservation(code: string, cancelToken: string): Promise<GuestReservation> {
   const { data } = await apiClient.post<ApiResponse<GuestReservation> | GuestReservation>(`/reservations/${code}/cancel`, null, {
     headers: {
