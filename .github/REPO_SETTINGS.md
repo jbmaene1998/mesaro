@@ -17,7 +17,7 @@ Staging also runs `E2E smoke (staging)` after `deploy-staging` (not a PR gate).
 
 | Setting | Value |
 |---------|--------|
-| Visibility | Private (until public launch decision) |
+| Visibility | Public |
 | Default branch | `dev` (day-to-day); `main` is production-ready only |
 | Features | Issues ✅ · Projects optional · Wiki ❌ · Discussions optional |
 | Preserve this repository | Recommended once shipping |
@@ -101,12 +101,11 @@ Deploy jobs **rewrite** host `.env.staging` / (future) `.env.prod` from the Envi
 
 ### Free-plan note (current account)
 
-GitHub **does not allow branch protection / rulesets on private repos** without GitHub Pro (or a Team/Enterprise org). On the free plan:
+The repository is **public**. Branch protection and rulesets work on public repositories without GitHub Pro.
 
-- Keep the repo **private** and treat CONTRIBUTING as policy
-- Use [`.github/workflows/require-pull-request.yml`](workflows/require-pull-request.yml) so direct pushes to `dev`/`main` fail the check (does not block the git push itself without Pro rulesets)
-- Upgrade to **GitHub Pro** to hard-block pushes at the API (recommended), or
-- Make the repo **public** (then protection works on free) — usually wrong for proprietary SaaS
+- Do not commit secrets, live Price IDs, or demo passwords. Example env files stay placeholders
+- Use [`.github/workflows/require-pull-request.yml`](workflows/require-pull-request.yml) so direct pushes to `dev`/`main` fail the check
+- Turn on native rulesets for `dev` and `main` (public repos can do this on the free plan) so the push is rejected before the workflow runs
 
 `scripts/github-bootstrap.ps1` applies merge methods + labels on any plan; protection applies only when the API allows it.
 

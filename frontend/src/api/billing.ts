@@ -21,6 +21,8 @@ export interface BillingStatusResponse {
   accessAllowed: boolean;
   currentQuantity: number;
   activeRestaurantCount: number;
+  /** When set, a cancelled subscription keeps access until this instant. */
+  billingAccessUntil?: string | null;
 }
 
 export interface CheckoutSessionResponse {
