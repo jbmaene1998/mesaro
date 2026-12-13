@@ -11,23 +11,10 @@ import { I18nProvider } from "@/i18n";
 import { AuthContext } from "@/stores/auth-context";
 import { RestaurantContext } from "@/stores/restaurant-context";
 
-function laterToday(now: number): Date {
-  const candidate = new Date(now + 30 * 60 * 1000);
-  const sameDay = formatInTimeZone(candidate, "UTC", "yyyy-MM-dd") === formatInTimeZone(now, "UTC", "yyyy-MM-dd");
-  if (sameDay) {
-    return candidate;
-  }
-  const oneMinute = new Date(now + 60 * 1000);
-  if (formatInTimeZone(oneMinute, "UTC", "yyyy-MM-dd") === formatInTimeZone(now, "UTC", "yyyy-MM-dd")) {
-    return oneMinute;
-  }
-  return new Date(now);
-}
-
 function buildReservation(status: Reservation["status"], when: "today" | "tomorrow" = "today"): Reservation {
   const timezone = "UTC";
   const now = Date.now();
-  const start = when === "tomorrow" ? new Date(now + 26 * 60 * 60 * 1000) : laterToday(now);
+  const start = new Date(when === "tomorrow" ? now + 26 * 60 * 60 * 1000 : now + 30 * 60 * 1000);
   const end = new Date(start.getTime() + 90 * 60 * 1000);
   const date = formatInTimeZone(start, timezone, "yyyy-MM-dd");
   return {
