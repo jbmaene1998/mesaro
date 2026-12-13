@@ -4,6 +4,7 @@ import { useContext, useEffect } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AuthTokens } from "@/api/types";
+import { I18nProvider } from "@/i18n";
 import { ProtectedRoute } from "@/routes/ProtectedRoute";
 import { AuthProvider, AuthContext } from "@/stores/auth-context";
 import { getAccessToken } from "@/stores/auth-session";
@@ -30,10 +31,14 @@ function createJwt(payload: Record<string, unknown>) {
 
 function TokenSetter({ tokens }: { tokens: AuthTokens }) {
   const auth = useContext(AuthContext);
+  const setAuthTokens = auth?.setAuthTokens;
 
   useEffect(() => {
-    auth?.setAuthTokens(tokens);
-  }, [auth, tokens]);
+    // Depend on the stable setter, not the whole context value. The context
+    // object changes after setAuthTokens, which would otherwise re-run this
+    // effect forever and exhaust the worker heap.
+    setAuthTokens?.(tokens);
+  }, [setAuthTokens, tokens]);
 
   return null;
 }
@@ -53,6 +58,7 @@ describe("AuthProvider", () => {
   it("redirects to login when not authenticated", async () => {
     render(
       <MemoryRouter initialEntries={["/secure"]}>
+        <I18nProvider>
         <AuthProvider>
           <Routes>
             <Route path="/login" element={<div>Login Page</div>} />
@@ -66,6 +72,7 @@ describe("AuthProvider", () => {
             />
           </Routes>
         </AuthProvider>
+        </I18nProvider>
       </MemoryRouter>
     );
 
@@ -85,6 +92,8 @@ describe("AuthProvider", () => {
       expiresIn: 3600
     };
 
+    refreshMock.mockResolvedValue(tokens);
+
     render(
       <MemoryRouter>
         <AuthProvider>
@@ -95,16 +104,15 @@ describe("AuthProvider", () => {
 
     await waitFor(() => {
       expect(getAccessToken()).toBe(tokens.accessToken);
+      expect(localStorage.getItem("mesaro.refreshToken")).toBe("refresh-1");
     });
-
-    expect(localStorage.getItem("mesaro.refreshToken")).toBe("refresh-1");
     expect(localStorage.getItem("mesaro.accessToken")).toBeNull();
   });
 
   it("refreshes token before expiry", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-01-01T00:00:00Z"));
-
+    // Real timers only. vi.useFakeTimers() also freezes Vitest's test timeout,
+    // so a waitFor that never settles spins this worker until it runs out of memory.
+    // The access token expires in 121s and refresh is scheduled 120s before that.
     const initialTokens: AuthTokens = {
       accessToken: createJwt({
         sub: "user-1",
@@ -139,13 +147,13 @@ describe("AuthProvider", () => {
       expect(getAccessToken()).toBe(initialTokens.accessToken);
     });
 
-    act(() => {
-      vi.advanceTimersByTime(1_500);
+    await act(async () => {
+      await new Promise((resolve) => {
+        setTimeout(resolve, 1_600);
+      });
     });
 
-    await waitFor(() => {
-      expect(refreshMock).toHaveBeenCalledWith("refresh-before-expiry");
-    });
+    expect(refreshMock).toHaveBeenCalledWith("refresh-before-expiry");
   });
 
 });

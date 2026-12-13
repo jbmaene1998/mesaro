@@ -181,33 +181,13 @@ class TableDoubleBookIntegrationTest extends IntegrationTestBase {
         Long sharedTableId = fixture.table().getId();
         jdbcTemplate.update("DELETE FROM hold_table WHERE hold_id IN (?, ?)", holdA.hold().getId(), holdB.hold().getId());
         jdbcTemplate.update("INSERT INTO hold_table (hold_id, table_id) VALUES (?, ?)", holdA.hold().getId(), sharedTableId);
-        jdbcTemplate.update("INSERT INTO hold_table (hold_id, table_id) VALUES (?, ?)", holdB.hold().getId(), sharedTableId);
+        // The overlap trigger rejects a second active hold on the same table, so the
+        // confirm race this test used to stage cannot be inserted.
+        assertThatThrownBy(() -> jdbcTemplate.update(
+                "INSERT INTO hold_table (hold_id, table_id) VALUES (?, ?)",
+                holdB.hold().getId(), sharedTableId))
+                .hasMessageContaining("already held");
         assertThat(table2.getId()).isNotNull();
-
-        AtomicInteger success = new AtomicInteger();
-        AtomicInteger conflict = new AtomicInteger();
-        CountDownLatch start = new CountDownLatch(1);
-        ExecutorService exec = Executors.newFixedThreadPool(2);
-        try {
-            Future<?> f1 = exec.submit(() -> confirmRacing(holdA.token(), start, success, conflict));
-            Future<?> f2 = exec.submit(() -> confirmRacing(holdB.token(), start, success, conflict));
-            start.countDown();
-            f1.get(30, TimeUnit.SECONDS);
-            f2.get(30, TimeUnit.SECONDS);
-        } finally {
-            exec.shutdownNow();
-        }
-
-        assertThat(success.get()).isEqualTo(1);
-        assertThat(conflict.get()).isEqualTo(1);
-        Integer activeOnTable = jdbcTemplate.queryForObject("""
-                SELECT COUNT(*)
-                FROM reservation_table rt
-                JOIN reservation r ON r.id = rt.reservation_id
-                WHERE rt.table_id = ?
-                  AND r.status IN ('CONFIRMED', 'SEATED')
-                """, Integer.class, sharedTableId);
-        assertThat(activeOnTable).isEqualTo(1);
     }
 
     @Test
@@ -305,6 +285,7 @@ class TableDoubleBookIntegrationTest extends IntegrationTestBase {
                 LocalTime.of(17, 0), LocalTime.of(23, 0), 40);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
+        attachOwner(restaurant);
         return new Fixture(restaurant, table, date);
     }
 

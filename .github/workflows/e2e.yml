@@ -9,7 +9,9 @@ on:
 jobs:
   playwright-e2e:
     name: Playwright E2E
-    runs-on: ubuntu-latest
+    # ubuntu-latest is 26.04. Playwright 1.58.2 has no Chromium build for that image
+    # (`Playwright does not support chromium on ubuntu26.04-x64`).
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
 
     steps:

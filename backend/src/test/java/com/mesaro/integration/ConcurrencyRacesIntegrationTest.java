@@ -86,6 +86,7 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
         UserAccount staff = userAccountRepository.save(new UserAccount("staff@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(manager, restaurant, RestaurantRole.MANAGER));
         userRestaurantRepository.save(new UserRestaurant(staff, restaurant, RestaurantRole.STAFF));
+        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         Vacation vacation = Vacation.createStaffVacation(
                 restaurant,
@@ -138,7 +139,7 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
         Reservation reservation = new Reservation(
                 restaurant,
                 shift,
-                "RES-RACE-" + System.nanoTime(),
+                IntegrationFixtures.confirmationCode("RC"),
                 "Guest",
                 "guest@example.com",
                 2,
@@ -146,6 +147,7 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
                 date.atTime(13, 0).atZone(ZoneId.of("UTC")).toInstant()
         );
         reservation.addTable(table);
+        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         reservation = reservationRepository.save(reservation);
         Long reservationId = reservation.getId();
 
@@ -181,6 +183,8 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
         UserAccount manager = userAccountRepository.save(new UserAccount("manager-cross@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(manager, r1, RestaurantRole.MANAGER));
         userRestaurantRepository.save(new UserRestaurant(manager, r2, RestaurantRole.MANAGER));
+        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, r1);
+        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, r2);
 
         LocalDate date = LocalDate.now(ZoneId.of("UTC")).plusDays(2);
         Shift s1 = new Shift(r1, "A", date.getDayOfWeek(), LocalTime.of(10, 0), LocalTime.of(14, 0), 50);

@@ -18,6 +18,7 @@ import com.mesaro.vacation.VacationRepository;
 import com.mesaro.vacation.VacationService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -446,14 +447,25 @@ public class StaffPlanningService {
                                                          LocalDate serviceDate,
                                                          LocalTime startTime,
                                                          LocalTime endTime) {
-        StaffShiftAssignment saved = assignmentRepository.save(
-                new StaffShiftAssignment(
-                        shift.getRestaurant(),
-                        shift,
-                        user,
-                        serviceDate,
-                        startTime,
-                        endTime));
+        StaffShiftAssignment saved;
+        try {
+            saved = assignmentRepository.save(
+                    new StaffShiftAssignment(
+                            shift.getRestaurant(),
+                            shift,
+                            user,
+                            serviceDate,
+                            startTime,
+                            endTime));
+            // Flush so an exclusion-constraint deadlock becomes a 409 here,
+            // instead of an uncaught 500 when the transaction commits.
+            assignmentRepository.flush();
+        } catch (DataAccessException ex) {
+            if (isAssignmentConflict(ex)) {
+                throw new ConflictException("Employee already assigned to an overlapping shift at another location");
+            }
+            throw ex;
+        }
 
         auditService.record(
                 AuditEventType.STAFF_SHIFT_PLANNED,
@@ -473,6 +485,21 @@ public class StaffPlanningService {
         log.info("Planned user {} on shift {} for restaurant {} at {}",
                 user.getId(), shift.getId(), restaurantId, serviceDate);
         return saved;
+    }
+
+    private static boolean isAssignmentConflict(Throwable error) {
+        Throwable cursor = error;
+        while (cursor != null) {
+            String message = cursor.getMessage();
+            if (message != null) {
+                String lower = message.toLowerCase();
+                if (lower.contains("deadlock") || lower.contains("exclusion constraint")) {
+                    return true;
+                }
+            }
+            cursor = cursor.getCause();
+        }
+        return false;
     }
 
     private void validateNoCrossRestaurantOverlap(Long userId,
