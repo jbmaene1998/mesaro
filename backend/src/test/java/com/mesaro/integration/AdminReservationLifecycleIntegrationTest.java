@@ -83,12 +83,12 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         diningTableRepository.save(table);
 
         ZoneId utc = ZoneId.of("UTC");
-        SeatableSlot slot = seatableSlot(utc);
-        LocalDate date = slot.date();
-        LocalTime time = slot.time();
+        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDate date = soon.toLocalDate();
+        LocalTime time = soon.toLocalTime();
 
         Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
-                slot.shiftStart(), slot.shiftEnd(), 50);
+                LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
 
@@ -174,12 +174,12 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         diningTableRepository.save(table);
 
         ZoneId utc = ZoneId.of("UTC");
-        SeatableSlot slot = seatableSlot(utc);
-        LocalDate date = slot.date();
-        LocalTime time = slot.time();
+        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDate date = soon.toLocalDate();
+        LocalTime time = soon.toLocalTime();
 
         Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
-                slot.shiftStart(), slot.shiftEnd(), 50);
+                LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
 
@@ -211,32 +211,6 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.status").value("SEATED"))
                 .andExpect(jsonPath("$.data.guestEmail").value(""));
-    }
-
-    /**
-     * A slot 20 minutes ahead with the default 90-minute seating.
-     * Seating is only allowed on the reservation's service day, so the start stays on today.
-     * After 22:29 UTC that seating no longer fits a shift ending at 23:59, and the fixture
-     * shift then runs past midnight instead.
-     */
-    private static SeatableSlot seatableSlot(ZoneId zone) {
-        LocalDateTime now = LocalDateTime.now(zone).withSecond(0).withNano(0);
-        LocalDate today = now.toLocalDate();
-        LocalDateTime start = now.plusMinutes(20);
-        if (start.toLocalDate().equals(today)) {
-            int startMinute = start.getHour() * 60 + start.getMinute();
-            if (startMinute + 90 <= 23 * 60 + 59) {
-                return new SeatableSlot(today, start.toLocalTime(), LocalTime.of(0, 0), LocalTime.of(23, 59));
-            }
-        }
-        LocalDateTime lateStart = start.toLocalDate().equals(today) ? start : today.atTime(23, 50);
-        if (lateStart.isBefore(now)) {
-            lateStart = now;
-        }
-        return new SeatableSlot(today, lateStart.toLocalTime(), LocalTime.of(12, 0), LocalTime.of(6, 0));
-    }
-
-    private record SeatableSlot(LocalDate date, LocalTime time, LocalTime shiftStart, LocalTime shiftEnd) {
     }
 
     private Authentication authFor(Long userId, String email, Long restaurantId, RestaurantRole role) {
