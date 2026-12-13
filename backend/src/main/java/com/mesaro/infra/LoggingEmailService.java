@@ -27,6 +27,12 @@ public class LoggingEmailService implements EmailService {
     }
 
     @Override
+    public void sendBillingPaymentProblem(String email, String fullName, String kind, int graceDays) {
+        log.info("Billing payment problem email to {} kind={} graceDays={} fullName='{}'",
+                LogSanitizer.maskEmail(email), kind, graceDays, fullName == null ? "" : fullName);
+    }
+
+    @Override
     public void sendStaffInvite(String email, String restaurantName, RestaurantRole role, String inviteToken) {
         log.info("Invite email to {} for restaurant '{}' role {} tokenFingerprint={}",
                 LogSanitizer.maskEmail(email), restaurantName, role, LogSanitizer.tokenFingerprint(inviteToken));

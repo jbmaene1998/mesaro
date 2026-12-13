@@ -23,5 +23,7 @@ public interface UserAccountRepository extends JpaRepository<UserAccount, Long> 
 
     List<UserAccount> findByBillingStatusAndTrialEndsAtBetween(SubscriptionStatus status, Instant from, Instant to);
 
+    List<UserAccount> findByBillingStatusAndBillingAccessUntilBefore(SubscriptionStatus status, Instant cutoff);
+
     List<UserAccount> findByStatusAndDeletedAtUtcBefore(UserAccountStatus status, Instant cutoff);
 }
