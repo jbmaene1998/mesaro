@@ -8,6 +8,7 @@ import {
   DEFAULT_SUPPORT_EMAIL,
   applyProductName,
   fillSupportEmail,
+  hostingLocationSentence,
   MARKETING_URL,
   PRODUCT_NAME,
   marketingAbsolute,
@@ -75,6 +76,9 @@ describe("public site config", () => {
 describe("guest retention copy", () => {
   it("says guest data is anonymised after 365 days in every language", () => {
     expect(GUEST_RETENTION_SUMMARY.en).toMatch(/anonymised after 365 days/i);
+    expect(GUEST_RETENTION_SUMMARY.en).toMatch(/notes/i);
+    expect(GUEST_RETENTION_SUMMARY.en).toMatch(/90 days/);
+    expect(hostingLocationSentence("en")).toBe("");
     expect(GUEST_RETENTION_SUMMARY.nl).toMatch(/365 dagen/);
     expect(GUEST_RETENTION_SUMMARY.nl).toMatch(/geanonimiseerd/);
     expect(GUEST_RETENTION_SUMMARY.fr).toMatch(/365 jours/);

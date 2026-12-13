@@ -294,8 +294,8 @@ app:
     retention-enabled: ${GDPR_RETENTION_ENABLED:true}
     # Also used to purge processed outbox_event rows that may contain guest PII.
     reservation-pii-retention-days: ${GDPR_RESERVATION_PII_RETENTION_DAYS:365}
-    email-log-retention-days: ${GDPR_EMAIL_LOG_RETENTION_DAYS:365}
-    audit-log-retention-days: ${GDPR_AUDIT_LOG_RETENTION_DAYS:365}
+    email-log-retention-days: ${GDPR_EMAIL_LOG_RETENTION_DAYS:90}
+    audit-log-retention-days: ${GDPR_AUDIT_LOG_RETENTION_DAYS:90}
     retention-cron: ${GDPR_RETENTION_CRON:0 15 2 * * *}
     purge-deleted-after-days: ${GDPR_PURGE_DELETED_AFTER_DAYS:7}
     purge-cron: ${GDPR_PURGE_CRON:0 30 2 * * *}

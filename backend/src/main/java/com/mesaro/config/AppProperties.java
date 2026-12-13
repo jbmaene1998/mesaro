@@ -434,10 +434,10 @@ public class AppProperties {
         private int reservationPiiRetentionDays = 365;
 
         @Min(30)
-        private int emailLogRetentionDays = 365;
+        private int emailLogRetentionDays = 90;
 
         @Min(30)
-        private int auditLogRetentionDays = 365;
+        private int auditLogRetentionDays = 90;
 
         @NotBlank
         private String retentionCron = "0 15 2 * * *";

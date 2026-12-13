@@ -5,8 +5,8 @@ import { MarketingCta } from "@/features/marketing/components/MarketingCta";
 import { usePageMeta } from "@/features/marketing/hooks/usePageMeta";
 import { Reveal } from "@/features/marketing/motion/Reveal";
 import { useI18n, type SupportedLocale } from "@/i18n";
-import { GUEST_RETENTION_SUMMARY } from "@/lib/guestRetentionCopy";
-import { fillSupportEmail, PRODUCT_NAME } from "@/lib/publicSite";
+import { CANCELLATION_SUMMARY, GUEST_RETENTION_SUMMARY } from "@/lib/guestRetentionCopy";
+import { fillPublicCopy, PRODUCT_NAME } from "@/lib/publicSite";
 
 type FaqCategory = {
   id: string;
@@ -103,11 +103,11 @@ const COPY: Record<SupportedLocale, Copy> = {
         id: "technical",
         title: "Technical & Reliability",
         items: [
-          { question: "What uptime does Mesaro target?", answer: "Mesaro is an early-stage product. We monitor the service and can restore reservation data from backups when needed. We have not published a formal uptime SLA." },
+          { question: "What uptime does Mesaro target?", answer: "Mesaro is an early-stage product. We monitor the service. We have not published a formal uptime SLA." },
           { question: "What happens if Mesaro goes down during a service?", answer: "All confirmed reservations are stored in the database. When service resumes, the data is intact. For high-traffic evenings, we recommend a brief printed runsheet of confirmed bookings as a fallback." },
           { question: "Is Mesaro a white-label of another platform?", answer: "No. Mesaro was built from scratch and is not affiliated with any reservation marketplace." },
           { question: "What browsers and devices does Mesaro support?", answer: "The admin interface works in all modern browsers (Chrome, Firefox, Safari, Edge). It is responsive for tablet and desktop. Most front-of-house staff use it on an iPad at the host stand." },
-          { question: "How are database backups handled?", answer: "We take regular automated backups of reservation data. Contact {supportEmail} for current backup frequency and retention details." }
+          { question: "How are database backups handled?", answer: "There is no automated backup of reservation data in the product today. Contact {supportEmail} for the current operational arrangements." }
         ]
       },
       {
@@ -115,9 +115,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         title: "GDPR & Data",
         items: [
           { question: "Is Mesaro GDPR-compliant?", answer: "Mesaro stores guest reservation data — name, email, party size, date — in PostgreSQL for your restaurant. We do not sell guest data or use it for our own marketing. We aim to align our processing with GDPR expectations; for subprocessors, a Data Processing Agreement, or a formal privacy inquiry, contact {supportEmail}." },
-          { question: "Where is my data stored?", answer: "Reservation and account data are stored to operate the service. Production infrastructure is hosted with Hostinger in the European Union. Payment (Stripe) and email providers may process limited data under their own terms. Contact {supportEmail} for current subprocessors and a DPA." },
+          { question: "Where is my data stored?", answer: "Reservation and account data are stored to operate the service. {hosting}Payment (Stripe) and email providers may process limited data under their own terms. Contact {supportEmail} for current subprocessors and a DPA." },
           { question: "Who owns the guest booking data?", answer: "You do. Guest names, emails, and reservation history are your data. Mesaro does not use it for its own purposes, does not sell it, and does not share it with partners." },
-          { question: "What happens to my data when I cancel?", answer: GUEST_RETENTION_SUMMARY.en }
+          { question: "What happens to my data when I cancel?", answer: CANCELLATION_SUMMARY.en },
+          { question: "How long is guest data kept?", answer: GUEST_RETENTION_SUMMARY.en }
         ]
       },
       {
@@ -204,10 +205,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         id: "technisch",
         title: "Technisch & Betrouwbaarheid",
         items: [
-          { question: "Welke uptime streeft Mesaro na?", answer: "Mesaro is een product in een vroege fase. We monitoren de dienst en kunnen reserveringsgegevens indien nodig herstellen vanuit back-ups. We hebben nog geen formele uptime-SLA gepubliceerd." },
+          { question: "Welke uptime streeft Mesaro na?", answer: "Mesaro is een product in een vroege fase. We monitoren de dienst. We hebben nog geen formele uptime-SLA gepubliceerd." },
           { question: "Wat gebeurt er als Mesaro uitvalt tijdens een service?", answer: "Alle bevestigde reservaties zijn opgeslagen in de database. Wanneer de service hervat wordt, zijn de gegevens intact." },
           { question: "Welke browsers en apparaten ondersteunt Mesaro?", answer: "De beheerinterface werkt in alle moderne browsers. Responsief voor tablet en desktop. De meeste front-of-house medewerkers gebruiken het op een iPad." },
-          { question: "Hoe worden databaseback-ups afgehandeld?", answer: "We maken regelmatig geautomatiseerde back-ups van reserveringsgegevens. Neem contact op via {supportEmail} voor actuele frequentie en bewaartermijnen." }
+          { question: "Hoe worden databaseback-ups afgehandeld?", answer: "Er is vandaag geen automatische back-up van reserveringsgegevens in het product. Neem contact op via {supportEmail} voor de actuele operationele afspraken." }
         ]
       },
       {
@@ -215,9 +216,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         title: "AVG & Gegevens",
         items: [
           { question: "Is Mesaro AVG-conform?", answer: "Mesaro slaat gastreserveringsgegevens — naam, e-mail, gezelschap, datum — op in PostgreSQL voor jouw restaurant. We verkopen gastgegevens niet en gebruiken ze niet voor onze eigen marketing. We streven ernaar onze verwerking aan te laten sluiten bij AVG-verwachtingen; voor subverwerkers, een verwerkersovereenkomst of een formeel privacyverzoek: {supportEmail}." },
-          { question: "Waar worden mijn gegevens opgeslagen?", answer: "Reserverings- en accountgegevens worden opgeslagen om de dienst te leveren. Productie-infrastructuur draait bij Hostinger in de Europese Unie. Betaling (Stripe) en e-mailproviders kunnen beperkte gegevens verwerken onder hun eigen voorwaarden. Neem contact op via {supportEmail} voor actuele subverwerkers en een DPA." },
+          { question: "Waar worden mijn gegevens opgeslagen?", answer: "Reserverings- en accountgegevens worden opgeslagen om de dienst te leveren. {hosting}Betaling (Stripe) en e-mailproviders kunnen beperkte gegevens verwerken onder hun eigen voorwaarden. Neem contact op via {supportEmail} voor actuele subverwerkers en een DPA." },
           { question: "Wie is eigenaar van de gastboekingsgegevens?", answer: "Jij. Namen, e-mails en reserveringsgeschiedenis van gasten zijn jouw data. Mesaro verkoopt ze niet en deelt ze niet." },
-          { question: "Wat gebeurt er met mijn gegevens als ik opzeg?", answer: GUEST_RETENTION_SUMMARY.nl }
+          { question: "Wat gebeurt er met mijn gegevens als ik opzeg?", answer: CANCELLATION_SUMMARY.nl },
+          { question: "Hoe lang worden gastgegevens bewaard?", answer: GUEST_RETENTION_SUMMARY.nl }
         ]
       },
       {
@@ -304,10 +306,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         id: "technique",
         title: "Technique & Fiabilite",
         items: [
-          { question: "Quel taux de disponibilite Mesaro vise-t-il ?", answer: "Mesaro est un produit en phase initiale. Nous surveillons le service et pouvons restaurer les donnees de reservation a partir de sauvegardes si necessaire. Nous n'avons pas publie de SLA de disponibilite formel." },
+          { question: "Quel taux de disponibilite Mesaro vise-t-il ?", answer: "Mesaro est un produit en phase initiale. Nous surveillons le service. Nous n'avons pas publie de SLA de disponibilite formel." },
           { question: "Que se passe-t-il si Mesaro tombe en panne pendant un service ?", answer: "Toutes les reservations confirmees sont dans la base de donnees. Quand le service reprend, les donnees sont intactes." },
           { question: "Quels navigateurs et appareils Mesaro supporte-t-il ?", answer: "Tous les navigateurs modernes. Responsive pour tablette et desktop. La plupart des equipes de salle utilisent une tablette a l'accueil." },
-          { question: "Comment les sauvegardes de base de donnees sont-elles gerees ?", answer: "Nous effectuons des sauvegardes automatiques regulieres des donnees de reservation. Contactez {supportEmail} pour la frequence et la duree de conservation actuelles." }
+          { question: "Comment les sauvegardes de base de donnees sont-elles gerees ?", answer: "Il n'y a pas aujourd'hui de sauvegarde automatique des donnees de reservation dans le produit. Contactez {supportEmail} pour les dispositions operationnelles actuelles." }
         ]
       },
       {
@@ -315,9 +317,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         title: "RGPD & Donnees",
         items: [
           { question: "Mesaro est-il conforme au RGPD ?", answer: "Mesaro stocke les donnees de reservation des clients — nom, e-mail, taille du groupe, date — dans PostgreSQL pour votre restaurant. Nous ne vendons pas les donnees clients et ne les utilisons pas pour notre propre marketing. Nous visons a aligner notre traitement sur le RGPD; pour les sous-traitants, un accord de traitement (DPA) ou une demande formelle : {supportEmail}." },
-          { question: "Ou sont stockees mes donnees ?", answer: "Les donnees de reservation et de compte sont stockees pour faire fonctionner le service. L'infrastructure de production est hebergee chez Hostinger dans l'Union europeenne. Le paiement (Stripe) et les fournisseurs d'e-mail peuvent traiter des donnees limitees selon leurs conditions. Contactez {supportEmail} pour la liste actuelle des sous-traitants et un DPA." },
+          { question: "Ou sont stockees mes donnees ?", answer: "Les donnees de reservation et de compte sont stockees pour faire fonctionner le service. {hosting}Le paiement (Stripe) et les fournisseurs d'e-mail peuvent traiter des donnees limitees selon leurs conditions. Contactez {supportEmail} pour la liste actuelle des sous-traitants et un DPA." },
           { question: "Qui possede les donnees de reservation des clients ?", answer: "Vous. Les noms, emails et historiques de reservation sont vos donnees. Mesaro ne les vend pas et ne les partage pas." },
-          { question: "Que deviennent mes donnees en cas de resiliation ?", answer: GUEST_RETENTION_SUMMARY.fr }
+          { question: "Que deviennent mes donnees en cas de resiliation ?", answer: CANCELLATION_SUMMARY.fr },
+          { question: "Combien de temps les donnees clients sont-elles conservees ?", answer: GUEST_RETENTION_SUMMARY.fr }
         ]
       },
       {
@@ -404,10 +407,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         id: "tecnico",
         title: "Tecnico & Fiabilidad",
         items: [
-          { question: "¿Que disponibilidad objetivo tiene Mesaro?", answer: "Mesaro es un producto en fase inicial. Monitorizamos el servicio y podemos restaurar datos de reserva desde copias de seguridad cuando haga falta. No hemos publicado un SLA de disponibilidad formal." },
+          { question: "¿Que disponibilidad objetivo tiene Mesaro?", answer: "Mesaro es un producto en fase inicial. Monitorizamos el servicio. No hemos publicado un SLA de disponibilidad formal." },
           { question: "¿Que pasa si Mesaro cae durante un servicio?", answer: "Todas las reservas confirmadas estan en la base de datos. Cuando se reanuda el servicio, los datos estan intactos." },
           { question: "¿Que navegadores y dispositivos admite Mesaro?", answer: "Todos los navegadores modernos. Responsive para tableta y escritorio. La mayoria del personal de sala lo usa en un iPad." },
-          { question: "¿Como se gestionan las copias de seguridad de la base de datos?", answer: "Realizamos copias de seguridad automaticas regulares de los datos de reserva. Escribe a {supportEmail} para conocer la frecuencia y retencion actuales." }
+          { question: "¿Como se gestionan las copias de seguridad de la base de datos?", answer: "Hoy no hay una copia de seguridad automatica de los datos de reserva en el producto. Escribe a {supportEmail} para las disposiciones operativas actuales." }
         ]
       },
       {
@@ -415,9 +418,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         title: "RGPD & Datos",
         items: [
           { question: "¿Es Mesaro compatible con el RGPD?", answer: "Mesaro almacena datos de reserva de clientes — nombre, email, comensales, fecha — en PostgreSQL para tu restaurante. No vendemos datos de clientes ni los usamos para nuestro propio marketing. Buscamos alinear el tratamiento con el RGPD; para subencargados, un DPA o una consulta formal: {supportEmail}." },
-          { question: "¿Donde se almacenan mis datos?", answer: "Los datos de reserva y cuenta se almacenan para operar el servicio. La infraestructura de produccion esta alojada en Hostinger en la Union Europea. El pago (Stripe) y los proveedores de email pueden tratar datos limitados bajo sus propias condiciones. Contacta {supportEmail} para subencargados actuales y un DPA." },
+          { question: "¿Donde se almacenan mis datos?", answer: "Los datos de reserva y cuenta se almacenan para operar el servicio. {hosting}El pago (Stripe) y los proveedores de email pueden tratar datos limitados bajo sus propias condiciones. Contacta {supportEmail} para subencargados actuales y un DPA." },
           { question: "¿Quien posee los datos de reservas de clientes?", answer: "Tu. Los nombres, correos e historiales de reservas son tus datos. Mesaro no los vende ni los comparte." },
-          { question: "¿Que pasa con mis datos si cancelo?", answer: GUEST_RETENTION_SUMMARY.es }
+          { question: "¿Que pasa con mis datos si cancelo?", answer: CANCELLATION_SUMMARY.es },
+          { question: "¿Cuanto tiempo se conservan los datos de los clientes?", answer: GUEST_RETENTION_SUMMARY.es }
         ]
       },
       {
@@ -435,7 +439,7 @@ const COPY: Record<SupportedLocale, Copy> = {
 
 export function FaqPage() {
   const { locale, t } = useI18n();
-  const copy = fillSupportEmail(COPY[locale]);
+  const copy = fillPublicCopy(COPY[locale], locale);
 
   usePageMeta({ title: copy.metaTitle, description: copy.description });
 

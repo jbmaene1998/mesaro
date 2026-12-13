@@ -1,6 +1,6 @@
 import { usePageMeta } from "@/features/marketing/hooks/usePageMeta";
 import { useI18n, type SupportedLocale } from "@/i18n";
-import { fillSupportEmail } from "@/lib/publicSite";
+import { fillPublicCopy } from "@/lib/publicSite";
 
 const COPY: Record<SupportedLocale, {
   metaTitle: string;
@@ -43,7 +43,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Data & availability",
         body: [
-          "We monitor the service and take regular backups, but Mesaro is early-stage: we do not guarantee uninterrupted availability and have not published a formal uptime SLA. Production hosting runs on Hostinger in the EU; payment and email providers may process limited data under their own terms. Contact {supportEmail} for current subprocessors.",
+          "We monitor the service, but Mesaro is early-stage: we do not guarantee uninterrupted availability and have not published a formal uptime SLA. {hosting}Payment and email providers may process limited data under their own terms. Contact {supportEmail} for current subprocessors.",
           "You remain responsible for your own guest communications and legal obligations toward diners.",
           "After cancellation, data export may be available for a limited window as described in the Privacy Policy."
         ]
@@ -95,7 +95,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Gegevens & beschikbaarheid",
         body: [
-          "We monitoren de dienst en maken regelmatig back-ups, maar Mesaro is in een vroege fase: we garanderen geen ononderbroken beschikbaarheid en hebben geen formele uptime-SLA gepubliceerd. Productiehosting draait bij Hostinger in de EU; betaling en e-mailproviders kunnen beperkte gegevens verwerken onder hun eigen voorwaarden. Neem contact op via {supportEmail} voor actuele subverwerkers.",
+          "We monitoren de dienst, maar Mesaro is in een vroege fase: we garanderen geen ononderbroken beschikbaarheid en hebben geen formele uptime-SLA gepubliceerd. {hosting}Betaling en e-mailproviders kunnen beperkte gegevens verwerken onder hun eigen voorwaarden. Neem contact op via {supportEmail} voor actuele subverwerkers.",
           "Jij blijft verantwoordelijk voor gastcommunicatie en wettelijke plichten.",
           "Na opzegging kan export beschikbaar zijn gedurende een beperkte periode zoals in het privacybeleid."
         ]
@@ -145,7 +145,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Donnees et disponibilite",
         body: [
-          "Nous surveillons le service et effectuons des sauvegardes regulieres, mais Mesaro est en phase initiale : nous ne garantissons pas une disponibilite ininterrompue et n'avons pas publie de SLA formel. L'hebergement de production tourne chez Hostinger dans l'UE; paiement et e-mail peuvent traiter des donnees limitees selon leurs conditions. Contactez {supportEmail} pour les sous-traitants actuels.",
+          "Nous surveillons le service, mais Mesaro est en phase initiale : nous ne garantissons pas une disponibilite ininterrompue et n'avons pas publie de SLA formel. {hosting}Le paiement et l'e-mail peuvent traiter des donnees limitees selon leurs conditions. Contactez {supportEmail} pour les sous-traitants actuels.",
           "Vous restez responsable des obligations envers vos clients.",
           "Apres resiliation, l'export peut etre disponible pendant une duree limitee comme decrit dans la politique de confidentialite."
         ]
@@ -195,7 +195,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Datos y disponibilidad",
         body: [
-          "Monitorizamos el servicio y hacemos copias de seguridad regulares, pero Mesaro esta en fase inicial: no garantizamos disponibilidad ininterrumpida y no hemos publicado un SLA formal. El alojamiento de produccion corre en Hostinger en la UE; pago y email pueden tratar datos limitados bajo sus condiciones. Contacta {supportEmail} para subencargados actuales.",
+          "Monitorizamos el servicio, pero Mesaro esta en fase inicial: no garantizamos disponibilidad ininterrumpida y no hemos publicado un SLA formal. {hosting}El pago y el email pueden tratar datos limitados bajo sus condiciones. Contacta {supportEmail} para subencargados actuales.",
           "Tu sigues siendo responsable frente a tus comensales.",
           "Tras cancelar, la exportacion puede estar disponible durante un plazo limitado segun la politica de privacidad."
         ]
@@ -216,7 +216,7 @@ const COPY: Record<SupportedLocale, {
 
 export function TermsPage() {
   const { locale } = useI18n();
-  const copy = fillSupportEmail(COPY[locale] ?? COPY.en);
+  const copy = fillPublicCopy(COPY[locale] ?? COPY.en, locale);
   usePageMeta({ title: copy.metaTitle, description: copy.description });
 
   return (

@@ -57,6 +57,7 @@ Admins set values. Collaborators cannot read secret values after save. When hiri
 | `VITE_SUPPORT_EMAIL` | Same as `EMAIL_SUPPORT_ADDRESS` |
 | `VITE_SENDER_EMAIL` | Same as `EMAIL_FROM` (`noreply@example.com`) |
 | `PRODUCT_NAME` / `VITE_PRODUCT_NAME` | User-facing name. Default `Mesaro` until a rebrand |
+| `VITE_HOSTING_REGION` / `VITE_HOSTING_PROVIDER` | Optional. Leave unset. Privacy, terms, and FAQ omit the hosting sentence unless the region is set |
 | `RESEND_API_BASE_URL` | `https://api.resend.com` |
 | `STRIPE_PRICE_ID` | test price id |
 | `STRIPE_SUCCESS_URL` | `https://app.mesaro.staging/billing/success` |

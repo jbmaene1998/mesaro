@@ -1,7 +1,7 @@
 import { usePageMeta } from "@/features/marketing/hooks/usePageMeta";
 import { useI18n, type SupportedLocale } from "@/i18n";
 import { GUEST_RETENTION_PRIVACY } from "@/lib/guestRetentionCopy";
-import { fillSupportEmail } from "@/lib/publicSite";
+import { fillPublicCopy } from "@/lib/publicSite";
 
 const COPY: Record<SupportedLocale, {
   metaTitle: string;
@@ -48,7 +48,7 @@ const COPY: Record<SupportedLocale, {
         heading: "Hosting & subprocessors",
         body: [
           "Guest reservation data is stored in PostgreSQL to operate your restaurant’s bookings. We do not sell guest data.",
-          "Production infrastructure is hosted with Hostinger in the European Union. Payment (Stripe) and email delivery providers may process limited data under their own terms, which can include processing outside the EU. Contact {supportEmail} for the current subprocessor list and a Data Processing Agreement (DPA)."
+          "{hosting}Payment (Stripe) and email delivery providers may process limited data under their own terms, which can include processing outside the EU. Contact {supportEmail} for the current subprocessor list and a Data Processing Agreement (DPA)."
         ]
       },
       {
@@ -104,7 +104,7 @@ const COPY: Record<SupportedLocale, {
         heading: "Hosting & subverwerkers",
         body: [
           "Gastreserveringsgegevens worden in PostgreSQL opgeslagen voor de werking van je boekingen. We verkopen gastgegevens niet.",
-          "Productie-infrastructuur draait bij Hostinger in de Europese Unie. Betaling (Stripe) en e-mailproviders kunnen beperkte gegevens verwerken onder hun eigen voorwaarden, soms buiten de EU. Neem contact op via {supportEmail} voor de actuele subverwerkerslijst en een verwerkersovereenkomst (DPA)."
+          "{hosting}Betaling (Stripe) en e-mailproviders kunnen beperkte gegevens verwerken onder hun eigen voorwaarden, soms buiten de EU. Neem contact op via {supportEmail} voor de actuele subverwerkerslijst en een verwerkersovereenkomst (DPA)."
         ]
       },
       {
@@ -160,7 +160,7 @@ const COPY: Record<SupportedLocale, {
         heading: "Hebergement & sous-traitants",
         body: [
           "Les donnees de reservation clients sont stockees dans PostgreSQL pour gerer vos reservations. Nous ne vendons pas les donnees clients.",
-          "L'infrastructure de production est hebergee chez Hostinger dans l'Union europeenne. Le paiement (Stripe) et les fournisseurs d'e-mail peuvent traiter des donnees limitees selon leurs conditions, parfois hors UE. Contactez {supportEmail} pour la liste actuelle et un accord de traitement (DPA)."
+          "{hosting}Le paiement (Stripe) et les fournisseurs d'e-mail peuvent traiter des donnees limitees selon leurs conditions, parfois hors UE. Contactez {supportEmail} pour la liste actuelle et un accord de traitement (DPA)."
         ]
       },
       {
@@ -216,7 +216,7 @@ const COPY: Record<SupportedLocale, {
         heading: "Alojamiento y subencargados",
         body: [
           "Los datos de reserva de clientes se almacenan en PostgreSQL para gestionar tus reservas. No vendemos datos de clientes.",
-          "La infraestructura de produccion esta alojada en Hostinger en la Union Europea. El pago (Stripe) y los proveedores de email pueden tratar datos limitados bajo sus propias condiciones, a veces fuera de la UE. Contacta {supportEmail} para la lista actual y un DPA."
+          "{hosting}El pago (Stripe) y los proveedores de email pueden tratar datos limitados bajo sus propias condiciones, a veces fuera de la UE. Contacta {supportEmail} para la lista actual y un DPA."
         ]
       },
       {
@@ -238,7 +238,7 @@ const COPY: Record<SupportedLocale, {
 
 export function PrivacyPage() {
   const { locale } = useI18n();
-  const copy = fillSupportEmail(COPY[locale] ?? COPY.en);
+  const copy = fillPublicCopy(COPY[locale] ?? COPY.en, locale);
   usePageMeta({ title: copy.metaTitle, description: copy.description });
 
   return (

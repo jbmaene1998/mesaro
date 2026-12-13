@@ -1,3 +1,4 @@
+import type { SupportedLocale } from "@/i18n";
 import {
   DEFAULT_MARKETING_URL,
   pageUrl,
@@ -25,6 +26,35 @@ export const MARKETING_URL = stripTrailingSlash(
 export const SUPPORT_EMAIL = configured(import.meta.env.VITE_SUPPORT_EMAIL, DEFAULT_SUPPORT_EMAIL);
 export const SENDER_EMAIL = configured(import.meta.env.VITE_SENDER_EMAIL, DEFAULT_SENDER_EMAIL);
 export const PRODUCT_NAME = configured(import.meta.env.VITE_PRODUCT_NAME, DEFAULT_PRODUCT_NAME);
+
+/** Empty by default so pages do not claim a hosting region. */
+export const HOSTING_REGION = import.meta.env.VITE_HOSTING_REGION?.trim() ?? "";
+export const HOSTING_PROVIDER = import.meta.env.VITE_HOSTING_PROVIDER?.trim() ?? "";
+
+const PROVIDER_WORD: Record<SupportedLocale, string> = {
+  en: "provider",
+  nl: "provider",
+  fr: "fournisseur",
+  es: "proveedor"
+};
+
+/** Soft region sentence. Omitted unless VITE_HOSTING_REGION is set. */
+export function hostingLocationSentence(locale: SupportedLocale): string {
+  if (!HOSTING_REGION) {
+    return "";
+  }
+  const provider = HOSTING_PROVIDER ? ` (${PROVIDER_WORD[locale]}: ${HOSTING_PROVIDER})` : "";
+  switch (locale) {
+    case "nl":
+      return `De dienst wordt gehost op servers in ${HOSTING_REGION}${provider}.`;
+    case "fr":
+      return `Le service est heberge sur des serveurs en ${HOSTING_REGION}${provider}.`;
+    case "es":
+      return `El servicio se aloja en servidores en ${HOSTING_REGION}${provider}.`;
+    default:
+      return `The service is hosted on servers in ${HOSTING_REGION}${provider}.`;
+  }
+}
 
 /** Replaces the default product name in user-facing copy. One pass. */
 export function applyProductName(text: string, productName: string = PRODUCT_NAME): string {
@@ -76,16 +106,22 @@ export function marketingHreflang(path = "/"): Array<{ locale: string; href: str
 }
 
 export function fillSupportEmail<T>(value: T): T {
+  return fillPublicCopy(value, "en");
+}
+
+export function fillPublicCopy<T>(value: T, locale: SupportedLocale): T {
   if (typeof value === "string") {
-    return applyProductName(value.split("{supportEmail}").join(SUPPORT_EMAIL)) as T;
+    const hosting = hostingLocationSentence(locale);
+    const withHosting = value.split("{hosting}").join(hosting ? `${hosting} ` : "");
+    return applyProductName(withHosting.split("{supportEmail}").join(SUPPORT_EMAIL)) as T;
   }
   if (Array.isArray(value)) {
-    return value.map((item) => fillSupportEmail(item)) as T;
+    return value.map((item) => fillPublicCopy(item, locale)) as T;
   }
   if (value !== null && typeof value === "object") {
     const copy: Record<string, unknown> = {};
     for (const [key, nested] of Object.entries(value as Record<string, unknown>)) {
-      copy[key] = fillSupportEmail(nested);
+      copy[key] = fillPublicCopy(nested, locale);
     }
     return copy as T;
   }

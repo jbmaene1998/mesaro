@@ -225,7 +225,7 @@ E2E coverage: `marketing-home`, `marketing-features`, `marketing-pricing`, `mark
 | Plan name | Restaurant Plan |
 | Highlights | Unlimited reservations & staff; widget; Redis holds; shifts/closures; timeline stats; audit log; ICS emails; 14-day trial; cancel anytime |
 | Onboarding | 1 Account → 2 Restaurant setup → 3 Embed → 4 Go live (same day) |
-| FAQ | Trial honesty; multi-restaurant = N × €49.99; mid-month cancel; no seat fees; **guest data anonymised after 365 days** |
+| FAQ | Trial honesty; multi-restaurant = N × €49.99; mid-month cancel; no seat fees; subscription cancel keeps the account; **guest data anonymised after 365 days** |
 | CTA | Free trial |
 
 **Multi-location billing (marketing claim):** three restaurants → **€149.97/month** under one login.
@@ -256,8 +256,8 @@ Categories (EN ids):
 | Setup & Migration | ~30 minutes live; no automated import; migrate from Zenchef/Resengo/Formitable manually |
 | Multi-location | One login; cross-location staff with per-restaurant roles; no hard restaurant limit |
 | Staff & Roles | Owner / Manager / Staff; invite by email; immediate revoke; billing Owner-only |
-| Technical & Reliability | 99.95% uptime claim; Postgres + Redis; downtime fallback (printed runsheet); not white-label; browsers; daily backups |
-| GDPR & Data | EU hosting; restaurant owns guest data; guest data anonymised after 365 days; DPA via the configured support address |
+| Technical & Reliability | Early-stage, no published uptime SLA; Postgres + Redis; no automated backups yet |
+| GDPR & Data | Hosting region only when `VITE_HOSTING_REGION` is set; guest data anonymised after 365 days (notes included); email and audit logs kept up to 90 days; subscription cancel does not delete the account |
 | Support | Contact form; no phone support yet; help center “being built” |
 
 **Honesty / drift flags (product vs FAQ):**
@@ -639,7 +639,7 @@ Workflows under `.github/workflows/` run on push and pull request to `dev` and `
 | URLs / CORS | `APP_BASE_URL`, `API_BASE_URL`, `FRONTEND_URL`, `MARKETING_URL`, `API_CORS_ORIGINS` |
 | Email | `EMAIL_PROVIDER`, `RESEND_*`, `SMTP_*`, `EMAIL_FROM`, `EMAIL_SUPPORT_ADDRESS` |
 | Stripe | `STRIPE_*` |
-| Frontend | `VITE_API_URL`, `VITE_APP_URL`, `VITE_MARKETING_URL`, `VITE_SUPPORT_EMAIL`, `VITE_SENDER_EMAIL`, `VITE_PRODUCT_NAME`, `VITE_STRIPE_PUBLISHABLE_KEY` |
+| Frontend | `VITE_API_URL`, `VITE_APP_URL`, `VITE_MARKETING_URL`, `VITE_SUPPORT_EMAIL`, `VITE_SENDER_EMAIL`, `VITE_PRODUCT_NAME`, `VITE_HOSTING_REGION`, `VITE_HOSTING_PROVIDER`, `VITE_STRIPE_PUBLISHABLE_KEY` |
 | Product name | `PRODUCT_NAME` (backend) and `VITE_PRODUCT_NAME` (frontend). Default `Mesaro`. |
 
 Profiles: `dev` (seed Flyway location + demo data) · `prod`.  

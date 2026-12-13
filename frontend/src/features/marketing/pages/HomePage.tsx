@@ -10,7 +10,7 @@ import { ParallaxImage } from "@/features/marketing/motion/ParallaxImage";
 import { Reveal } from "@/features/marketing/motion/Reveal";
 import { useI18n, type SupportedLocale } from "@/i18n";
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
-import { GUEST_RETENTION_SUMMARY } from "@/lib/guestRetentionCopy";
+import { CANCELLATION_SUMMARY, GUEST_RETENTION_SUMMARY } from "@/lib/guestRetentionCopy";
 import { fillSupportEmail, marketingAbsolute, marketingHreflang, PRODUCT_NAME } from "@/lib/publicSite";
 
 type Copy = {
@@ -125,6 +125,10 @@ const COPY: Record<SupportedLocale, Copy> = {
       },
       {
         question: "What happens to my reservation data if I cancel?",
+        answer: CANCELLATION_SUMMARY.en
+      },
+      {
+        question: "How long is guest data kept?",
         answer: GUEST_RETENTION_SUMMARY.en
       },
       {
@@ -227,6 +231,10 @@ const COPY: Record<SupportedLocale, Copy> = {
       },
       {
         question: "Wat gebeurt er met mijn gegevens als ik opzeg?",
+        answer: CANCELLATION_SUMMARY.nl
+      },
+      {
+        question: "Hoe lang worden gastgegevens bewaard?",
         answer: GUEST_RETENTION_SUMMARY.nl
       },
       {
@@ -329,6 +337,10 @@ const COPY: Record<SupportedLocale, Copy> = {
       },
       {
         question: "Que devient mes donnees si je resilie ?",
+        answer: CANCELLATION_SUMMARY.fr
+      },
+      {
+        question: "Combien de temps les donnees clients sont-elles conservees ?",
         answer: GUEST_RETENTION_SUMMARY.fr
       },
       {
@@ -431,6 +443,10 @@ const COPY: Record<SupportedLocale, Copy> = {
       },
       {
         question: "¿Que pasa con mis datos si cancelo?",
+        answer: CANCELLATION_SUMMARY.es
+      },
+      {
+        question: "¿Cuanto tiempo se conservan los datos de los clientes?",
         answer: GUEST_RETENTION_SUMMARY.es
       },
       {
