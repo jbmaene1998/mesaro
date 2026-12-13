@@ -136,7 +136,7 @@ const COPY: Record<SupportedLocale, {
   },
   es: {
     metaTitle: "Sobre Mesaro — Construido sobre 10 Anos de Experiencia en Hosteleria",
-    description: "Mesaro es una plataforma de reservas para restaurantes construida por profesionales de la hosteleria. Sin marketplace, sin comision, sin datos de clientes compartidos.",
+    description: "Mesaro es una plataforma de reservas para restaurantes construida por profesionales de la hostelería. Sin marketplace, sin comisión, sin datos de clientes compartidos.",
     heroBadge: "Sobre Mesaro",
     heroTitle: "Las reservas no son un problema de software. Son un problema de operaciones.",
     heroLead: "Mesaro esta construido por personas con mas de 10 anos de experiencia en hosteleria — que conocen la diferencia entre un bistro de 12 mesas un martes tranquilo y un restaurante de 60 comensales un sabado lleno. Estamos construyendo la herramienta que deseabamos tener.",
@@ -156,7 +156,7 @@ const COPY: Record<SupportedLocale, {
       },
       {
         title: "La tarifa plana es una promesa, no una decision de marketing.",
-        description: "Cobramos 49,99 € sin IVA por restaurante al mes. Eso cubre cada asiento, cada reserva, cada empleado. No introduciremos comisiones por comensal. Si pasas de 40 a 80 comensales por noche, tu factura sigue siendo exactamente la misma."
+        description: "Cobramos 49,99 € al mes por restaurante, IVA no incluido. Eso cubre cada asiento, cada reserva, cada empleado. No introduciremos comisiones por comensal. Si pasas de 40 a 80 comensales por noche, tu factura sigue siendo exactamente la misma."
       },
       {
         title: "Tus clientes son tuyos.",

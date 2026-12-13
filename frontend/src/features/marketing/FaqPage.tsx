@@ -340,14 +340,14 @@ const COPY: Record<SupportedLocale, Copy> = {
     categories: [
       {
         id: "precios",
-        title: "Precios & Facturacion",
+        title: "Precios y facturación",
         items: [
-          { question: "¿Cuanto cuesta Mesaro?", answer: "49,99 € sin IVA por restaurante al mes. Cubre reservas ilimitadas, cuentas de personal ilimitadas, todas las funciones y todo el soporte. Sin comisiones por comensal, sin costes de instalacion, sin compromiso anual." },
+          { question: "¿Cuánto cuesta Mesaro?", answer: "49,99 € al mes por restaurante, IVA no incluido. Cubre reservas ilimitadas, cuentas de personal ilimitadas, todas las funciones y todo el soporte. Sin comisiones por comensal, sin costes de instalación, sin compromiso anual." },
           { question: "¿Hay una prueba gratuita?", answer: "Si. 14 dias, completamente funcional, sin tarjeta de credito al registrarse. Puedes configurar tu restaurante y recibir reservas reales durante la prueba." },
           { question: "¿Necesito una tarjeta de credito para empezar la prueba?", answer: "No. Te registras con un correo electronico y obtienes 14 dias de acceso completo." },
           { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Si — cada restaurante se factura por separado a 49,99 € sin IVA/mes bajo el mismo acceso. Total: 149,97 €/mes." },
-          { question: "¿Puedo cancelar en cualquier momento?", answer: "Si. Sin contratos, sin gastos de cancelacion. Tu suscripcion termina al final del periodo de facturacion actual." },
-          { question: "¿Hay descuentos por facturacion anual?", answer: "Por el momento no. Todos los restaurantes se facturan mensualmente a la misma tarifa plana." }
+          { question: "¿Puedo cancelar en cualquier momento?", answer: "Sí. Sin contratos, sin gastos de cancelación. Tu suscripción termina al final del periodo de facturación actual." },
+          { question: "¿Hay descuentos por facturación anual?", answer: "Por el momento no. Todos los restaurantes se facturan mensualmente a la misma tarifa plana." }
         ]
       },
       {
@@ -386,7 +386,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         items: [
           { question: "¿Puedo gestionar varios restaurantes desde una sola cuenta?", answer: "Si. Mesaro admite varios restaurantes bajo un mismo acceso. Cada local tiene sus propias mesas, turnos, personal y reservas." },
           { question: "¿Puede un empleado trabajar en varios locales?", answer: "Si. Un empleado puede pertenecer a varios restaurantes, con un rol propio en cada uno." },
-          { question: "¿Hay limite de restaurantes que puedo anadir?", answer: "Sin limite fijo. Cada restaurante se factura a 49,99 € sin IVA/mes." }
+          { question: "¿Hay límite de restaurantes que puedo añadir?", answer: "Sin límite fijo. Cada restaurante se factura a 49,99 € sin IVA/mes." }
         ]
       },
       {
@@ -395,7 +395,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         items: [
           { question: "¿Cuales son los roles del personal en Mesaro?", answer: "Tres roles: Propietario, Gestor y Personal. El propietario tiene acceso completo. El gestor administra reservas, turnos y personal. El personal ve sus turnos y las reservas del dia." },
           { question: "¿Como invito a un nuevo empleado?", answer: "Invitalo desde el asistente go-live o la pagina Personal. Abre el enlace del correo, elige contrasena si es nuevo, y ve un recorrido corto del floor. En menos de dos minutos." },
-          { question: "¿Puede un empleado ver los datos de facturacion?", answer: "No. La facturacion solo es visible para el rol de Propietario." }
+          { question: "¿Puede un empleado ver los datos de facturación?", answer: "No. La facturación solo es visible para el rol de Propietario." }
         ]
       },
       {

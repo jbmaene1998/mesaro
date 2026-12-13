@@ -361,11 +361,11 @@ const COPY: Record<SupportedLocale, Copy> = {
     exclVat: "HT"
   },
   es: {
-    metaTitle: "Software de Reservas para Restaurantes Sin Comision",
-    metaDescription: "Gestiona reservas, bloqueos de mesa y turnos en un solo lugar. Tarifa fija de 49,99 € sin IVA/mes, sin comision por comensal, prueba gratuita de 14 dias.",
+    metaTitle: "Software de reservas para restaurantes sin comisión",
+    metaDescription: "Gestiona reservas, bloqueos de mesa y turnos en un solo lugar. Tarifa fija de 49,99 € sin IVA/mes, sin comisión por comensal, prueba gratuita de 14 días.",
     heroBadge: "Construido sobre mas de 10 anos de experiencia en hosteleria",
     heroTitle: "Tu recepcion deja de atender llamadas de reserva a las 19h. Mesaro no.",
-    heroLead: "Reservas, bloqueos de mesa y planificacion de turnos — gestionados en un solo lugar, disponibles las 24 horas, por una tarifa fija de 49,99 € sin IVA al mes sin comision por comensal.",
+    heroLead: "Reservas, bloqueos de mesa y planificación de turnos — gestionados en un solo lugar, disponibles las 24 horas, por 49,99 € al mes por restaurante, IVA no incluido, sin comisión por comensal.",
     heroTrustLine: "Sin tarjeta de credito. Sin contrato. Cancelacion en cualquier momento.",
     heroBullets: [
       "14 dias de prueba gratuita, sin tarjeta",
@@ -378,7 +378,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     sideBullets: [
       "Los clientes nunca pueden reservar una mesa que no esta disponible — los bloqueos Redis la aseguran antes de la confirmacion.",
       "Tu sala ve el servicio completo del dia siguiente antes de llegar.",
-      "Pagas 49,99 € sin IVA al mes tanto si atiendes 500 como 5.000 comensales."
+      "Pagas 49,99 € al mes por restaurante, IVA no incluido, tanto si atiendes 500 como 5.000 comensales."
     ],
     trustedBadge: "Producto nuevo — hechos honestos",
     trustedTitle: "Lo que es cierto hoy",
@@ -417,7 +417,7 @@ const COPY: Record<SupportedLocale, Copy> = {
       { title: "Registro de auditoria completo", description: "Cada cambio en una reserva — creacion, edicion, cancelacion — queda registrado con marca de tiempo y nombre del empleado." }
     ],
     pricingTeaserTitle: "Un plan. Sin sorpresas.",
-    pricingTeaserBody: "49,99 € sin IVA por restaurante al mes. Cubre cada mesa, cada reserva, cada empleado. Sin comision por comensal. Sin compromiso anual.",
+    pricingTeaserBody: "49,99 € al mes por restaurante, IVA no incluido. Cubre cada mesa, cada reserva, cada empleado. Sin comisión por comensal. Sin compromiso anual.",
     pricingTeaserLink: "Ver que esta incluido →",
     faqTitle: "Antes de empezar",
     faqLead: "Las preguntas que los operadores hacen primero.",
@@ -446,7 +446,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     walkthroughLead: "Respondemos en un dia laborable. Sin respuestas automaticas, sin guiones de ventas.",
     trustItems: [
       { title: "Prueba 14 dias", body: "Acceso completo para probar Mesaro con tu restaurante. Sin tarjeta de credito." },
-      { title: "49,99 € sin IVA / mes", body: "Una tarifa fija por restaurante. Sin comision por comensal." },
+      { title: "49,99 € sin IVA / mes", body: "Una tarifa fija por restaurante. Sin comisión por comensal." },
       { title: "Tu URL de reservas", body: "Los clientes reservan en tu pagina o widget — no en un marketplace." },
       { title: "Soporte", body: "Respondemos por el formulario de contacto en un dia laborable." }
     ],
@@ -454,7 +454,7 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Bloqueos en tiempo real",
       "URL propia",
       "Turnos",
-      "Sin comision",
+      "Sin comisión",
       "Widget",
       "Multi-local",
       "Auditoria",

@@ -958,9 +958,9 @@ const COPY = {
     collapse: "Contraer",
     expandToCreateLocation: "Expande esta seccion para crear una ubicacion adicional.",
     localeLabel: "Locale",
-    billing: "Facturacion",
+    billing: "Facturación",
     createRestaurant: "Crear restaurante",
-    increaseCapacity: "Anadir plaza de restaurante (+49,99 € sin IVA/mes)",
+    increaseCapacity: "Añadir plaza de restaurante (+49,99 € sin IVA/mes)",
     capacityIncreased: "Capacidad de restaurantes aumentada. Ya puedes crear otra ubicacion.",
     quotaExceeded: "Has alcanzado tu limite de restaurantes. Aumenta primero la capacidad de la suscripcion (+1) y luego crea la nueva ubicacion."
   }

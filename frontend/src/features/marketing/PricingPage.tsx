@@ -216,63 +216,63 @@ const COPY: Record<SupportedLocale, {
     ctaLead: "Pas de carte requise. Si ca ne convient pas a votre restaurant, vous n'avez rien depense."
   },
   es: {
-    metaTitle: "Precios — 49,99 € sin IVA/mes, Sin Comision",
-    description: "Una tarifa mensual fija. Sin comision por comensal. Reservas y cuentas de personal ilimitadas. Prueba gratuita de 14 dias, sin tarjeta de credito.",
+    metaTitle: "Precios — 49,99 € sin IVA/mes, sin comisión",
+    description: "Una tarifa mensual fija. Sin comisión por comensal. Reservas y cuentas de personal ilimitadas. Prueba gratuita de 14 días, sin tarjeta de crédito.",
     heroBadge: "Precios",
-    heroTitle: "49,99 € sin IVA al mes. Todo incluido.",
-    heroLead: "Una tarifa fija. Sin comision por comensal. Sin cargo adicional por mas personal, mas reservas o soporte.",
+    heroTitle: "49,99 € al mes por restaurante, IVA no incluido. Todo incluido.",
+    heroLead: "Una tarifa fija. Sin comisión por comensal. Sin cargo adicional por más personal, más reservas o soporte.",
     comparisonEyebrow: "Por que la tarifa plana gana",
     comparisonTitle: "Lo que obtienes vs. lo que pagarias en otro lugar",
-    comparisonHeaders: ["", "Mesaro", "Alternativa con comision"],
+    comparisonHeaders: ["", "Mesaro", "Alternativa con comisión"],
     comparisonRows: [
-      ["Coste mensual base", "49,99 € HT", "0–30 €"],
-      ["Comision por comensal", "Ninguna", "1,00–2,00 € por comensal"],
-      ["1.000 comensales/mes — coste total", "49,99 € HT", "1.000–2.030 €"],
-      ["3.000 comensales/mes — coste total", "49,99 € HT", "3.000–6.030 €"],
+      ["Coste mensual base", "49,99 € sin IVA", "0–30 €"],
+      ["Comisión por comensal", "Ninguna", "1,00–2,00 € por comensal"],
+      ["1.000 comensales/mes — coste total", "49,99 € sin IVA", "1.000–2.030 €"],
+      ["3.000 comensales/mes — coste total", "49,99 € sin IVA", "3.000–6.030 €"],
       ["Compartir datos de clientes", "Ninguno — tus datos", "Compartido con la plataforma"],
       ["Listado en marketplace", "No — reservas directas", "Si — junto a competidores"],
       ["URL de reserva personalizada", "Si (/r/tu-slug)", "Raramente"]
     ],
     planName: "Plan Restaurante",
-    planPrice: "49,99 € HT",
+    planPrice: "49,99 € sin IVA",
     exclVat: "sin IVA",
-    planPriceNote: "/ mes — menos de 1,70 € al dia",
+    planPriceNote: "/ mes — menos de 1,70 € al día",
     planHighlights: [
-      "Reservas ilimitadas — sin comision por comensal, nunca",
+      "Reservas ilimitadas — sin comisión por comensal, nunca",
       "Cuentas de personal ilimitadas con acceso por roles",
       "Widget de reserva integrable en tu web",
       "Bloqueos de mesa en tiempo real (sin dobles reservas)",
-      "Gestion de turnos, horarios y cierres",
-      "Panel de control con estadisticas semanales y mensuales",
+      "Gestión de turnos, horarios y cierres",
+      "Panel de control con estadísticas semanales y mensuales",
       "Historial completo de cada cambio de reserva",
       "Confirmaciones por email con archivo ICS adjunto",
-      "14 dias de prueba gratuita — sin tarjeta de credito",
-      "Sin contrato anual — cancelacion en cualquier momento"
+      "14 días de prueba gratuita — sin tarjeta de crédito",
+      "Sin contrato anual — cancelación en cualquier momento"
     ],
-    planCta: "Empieza tu prueba gratuita de 14 dias",
+    planCta: "Empieza tu prueba gratuita de 14 días",
     planTrustItems: [
-      "Sin tarjeta de credito",
-      "Cancelacion en cualquier momento, sin costes",
-      "Todas las funciones desde el primer dia"
+      "Sin tarjeta de crédito",
+      "Cancelación en cualquier momento, sin costes",
+      "Todas las funciones desde el primer día"
     ],
-    onboardingEyebrow: "Como empezar",
+    onboardingEyebrow: "Cómo empezar",
     onboardingTitle: "Operativo en menos de 30 minutos.",
     onboardingItems: [
-      { step: "1", title: "Crea tu cuenta", description: "Sin tarjeta de credito. Tarda 2 minutos." },
-      { step: "2", title: "Anade tu restaurante", description: "Configura tus mesas, plano, turnos y horarios de apertura." },
-      { step: "3", title: "Integra el widget de reservas", description: "Una linea de HTML en tu web. Cinco minutos en cualquier CMS." },
-      { step: "4", title: "Sal en directo", description: "Tu primera reserva en linea puede llegar el mismo dia." }
+      { step: "1", title: "Crea tu cuenta", description: "Sin tarjeta de crédito. Tarda 2 minutos." },
+      { step: "2", title: "Añade tu restaurante", description: "Configura tus mesas, plano, turnos y horarios de apertura." },
+      { step: "3", title: "Integra el widget de reservas", description: "Una línea de HTML en tu web. Cinco minutos en cualquier CMS." },
+      { step: "4", title: "Sal en directo", description: "Tu primera reserva en línea puede llegar el mismo día." }
     ],
     faqTitle: "Preguntas sobre precios",
-    faqLead: "Respuestas especificas sobre facturacion. Mas en la pagina de FAQ.",
+    faqLead: "Respuestas específicas sobre facturación. Más en la página de FAQ.",
     faqItems: [
-      { question: "¿La prueba de 14 dias es realmente gratuita?", answer: "Si. Sin tarjeta al registrarte. Tienes acceso completo a todas las funciones durante 14 dias. Si decides no suscribirte, no pagas nada." },
-      { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Si — cada restaurante se factura por separado a 49,99 € sin IVA/mes. Los tres se gestionan bajo el mismo acceso. Total: 149,97 €/mes para tres locales." },
-      { question: "¿Puedo cancelar a mitad de mes?", answer: "Si. Sin contratos, sin gastos de cancelacion. Tu suscripcion se mantiene hasta el final del periodo de facturacion actual y luego se detiene." },
+      { question: "¿La prueba de 14 días es realmente gratuita?", answer: "Sí. Sin tarjeta al registrarte. Tienes acceso completo a todas las funciones durante 14 días. Si decides no suscribirte, no pagas nada." },
+      { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Sí — cada restaurante se factura por separado a 49,99 € sin IVA/mes. Los tres se gestionan bajo el mismo acceso. Total: 149,97 €/mes para tres locales." },
+      { question: "¿Puedo cancelar a mitad de mes?", answer: "Sí. Sin contratos, sin gastos de cancelación. Tu suscripción se mantiene hasta el final del periodo de facturación actual y luego se detiene." },
       { question: "¿Hay costes ocultos por soporte o usuarios adicionales?", answer: "No. Cada cuenta de personal, todos los canales de soporte, todas las funciones — mismo precio. Nunca cobraremos por asiento." },
-      { question: "¿Que pasa con mis datos si cancelo?", answer: "Tu historial de reservas permanece accesible durante 30 dias tras la cancelacion. Puedes exportarlo durante ese periodo. Despues de 30 dias, los datos se eliminan permanentemente." }
+      { question: "¿Qué pasa con mis datos si cancelo?", answer: "Tu historial de reservas permanece accesible durante 30 días tras la cancelación. Puedes exportarlo durante ese periodo. Después de 30 días, los datos se eliminan permanentemente." }
     ],
-    ctaTitle: "Pruebalo gratis durante 14 dias.",
+    ctaTitle: "Pruébalo gratis durante 14 días.",
     ctaLead: "Sin tarjeta. Si no funciona para tu restaurante, no has gastado nada."
   }
 };

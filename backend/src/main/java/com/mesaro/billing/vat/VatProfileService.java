@@ -58,8 +58,12 @@ public class VatProfileService {
         return evaluateRequired(countryRaw, vatRaw);
     }
 
-    /** Writes the successful check. Call only after the user row exists, inside the signup transaction. */
-    @Transactional
+    /**
+     * Writes the successful check in the caller's transaction.
+     * {@code REQUIRED} joins {@link com.mesaro.auth.AuthService#register}, so a failure
+     * rolls back the new account and this evidence row together.
+     */
+    @Transactional(propagation = org.springframework.transaction.annotation.Propagation.REQUIRED)
     public void recordSignup(UserAccount owner, SignupTaxCheck check) {
         if (check == null || !check.required()) {
             return;

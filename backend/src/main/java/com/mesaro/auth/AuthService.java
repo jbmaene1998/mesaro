@@ -152,7 +152,11 @@ public class AuthService {
         }
     }
 
-    @Transactional
+    /**
+     * Account, VAT fields and evidence are one transaction. {@code recordSignup} joins it;
+     * if that write fails, the new {@code user_account} row is rolled back.
+     */
+    @Transactional(rollbackFor = Exception.class)
     public RegisterResponse register(RegisterRequest request) {
         String normalizedEmail = normalizeEmail(request.email());
         if (userAccountRepository.findByEmailIgnoreCase(normalizedEmail).isPresent()) {
