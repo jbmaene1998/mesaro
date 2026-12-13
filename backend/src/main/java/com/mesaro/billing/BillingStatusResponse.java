@@ -9,5 +9,6 @@ public record BillingStatusResponse(
         String stripeSubscriptionId,
         boolean accessAllowed,
         int currentQuantity,
-        int activeRestaurantCount
+        int activeRestaurantCount,
+        Instant billingAccessUntil
 ) {}

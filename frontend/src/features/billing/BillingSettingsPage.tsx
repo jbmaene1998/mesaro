@@ -138,8 +138,10 @@ export default function BillingSettingsPage() {
   }
 
   const isSubscribed = billing.stripeSubscriptionId != null;
-  const showSubscribeButton = billing.status === 'TRIALING' || billing.status === 'CANCELED';
-  const showManageButton = isSubscribed && billing.status !== 'CANCELED';
+  const canceledWithRemainingAccess = billing.status === 'CANCELED' && billing.accessAllowed;
+  const showSubscribeButton =
+    billing.status === 'TRIALING' || (billing.status === 'CANCELED' && !canceledWithRemainingAccess);
+  const showManageButton = isSubscribed && (billing.status !== 'CANCELED' || canceledWithRemainingAccess);
   const canDecrease = billing.currentQuantity > Math.max(1, billing.activeRestaurantCount);
   const quantityError = quantityMutation.error as AppError | null;
 
@@ -151,6 +153,15 @@ export default function BillingSettingsPage() {
       {billing.status === 'PAST_DUE' && (
         <div className="rounded-lg border border-yellow-200 bg-yellow-50 p-4">
           <p className="text-sm text-yellow-800">{t('billing.pastDueBanner')}</p>
+        </div>
+      )}
+      {billing.status === 'CANCELED' && billing.accessAllowed && billing.billingAccessUntil && (
+        <div className="rounded-lg border border-gray-200 bg-gray-50 p-4">
+          <p className="text-sm text-gray-800">
+            {interpolateTemplate(t('billing.canceledAccessBanner'), {
+              endsAt: formatDate(billing.billingAccessUntil, locale),
+            })}
+          </p>
         </div>
       )}
 
