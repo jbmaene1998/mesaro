@@ -192,7 +192,7 @@ Guest booking still allowed if `bookingEnabled` when subscription dead.
 1. **Prod email smoke** — provider wiring exists; live Resend/SMTP not verified  
 2. **PAST_DUE / dunning policy** undefined  
 3. **Outbox stubs** — only some events send real email  
-4. **CI parked** — `.github/ci-parked/backend-ci.yml` not active on GitHub yet  
+4. **CI** — backend, frontend, and Playwright workflows are active under `.github/workflows/` (this snapshot does not claim the latest run is green)  
 5. **VPS cutover** — compose/Caddy runbooks exist; secrets/purchase pending
 
 ---

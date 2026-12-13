@@ -101,6 +101,14 @@ public class StripeWebhookController {
                     billingService.handleCheckoutSessionCompleted(
                             requireDeserialized(event, Session.class));
 
+            case "checkout.session.async_payment_succeeded" ->
+                    billingService.handleCheckoutAsyncPaymentSucceeded(
+                            requireDeserialized(event, Session.class));
+
+            case "checkout.session.async_payment_failed" ->
+                    billingService.handleCheckoutAsyncPaymentFailed(
+                            requireDeserialized(event, Session.class));
+
             case "customer.subscription.updated" ->
                     billingService.handleSubscriptionUpdated(
                             requireDeserialized(event, Subscription.class));
