@@ -311,35 +311,18 @@ public class ResendEmailService implements EmailService {
                                          String restaurantName,
                                          String restaurantSlug,
                                          String confirmationCode,
-                                         String cancelledBy) {
-        String subject = "Your reservation was cancelled";
-        String bookUrl = ReservationEmailComposer.bookingPageUrl(emailLayout.frontendUrl(), restaurantSlug);
-        String plainBody = String.format("""
-                Hi %s,
-
-                Your reservation at %s has been cancelled.
-                Confirmation code: %s
-                Cancelled by: %s
-
-                Book again: %s
-                """, guestName, restaurantName, confirmationCode, cancelledBy, bookUrl);
-        LinkedHashMap<String, String> rows = new LinkedHashMap<>();
-        rows.put("Restaurant", restaurantName);
-        rows.put("Confirmation", confirmationCode);
-        rows.put("Cancelled by", cancelledBy);
-        sendHtmlEmail(
-                toEmail, subject, plainBody,
-                EmailDocument.of(
-                        "Reservation cancelled",
-                        "Booking status changed",
-                        EmailBlocks.paragraph(
-                                "Hi <strong>" + EmailBlocks.escape(guestName) + "</strong>, your reservation was cancelled.")
-                                + EmailBlocks.detailRows(rows),
-                        "Book again",
-                        bookUrl,
-                        EmailTone.GUEST
-                )
+                                         String cancelledBy,
+                                         String restaurantLocale) {
+        var composed = ReservationEmailComposer.cancelled(
+                guestName,
+                restaurantName,
+                restaurantSlug,
+                confirmationCode,
+                cancelledBy,
+                restaurantLocale,
+                emailLayout.frontendUrl()
         );
+        sendHtmlEmail(toEmail, composed.subject(), composed.plainBody(), composed.document());
     }
 
     @Override
@@ -347,35 +330,17 @@ public class ResendEmailService implements EmailService {
                                        String guestName,
                                        String restaurantName,
                                        String restaurantSlug,
-                                       String confirmationCode) {
-        String subject = "Your reservation was updated";
-        String bookUrl = ReservationEmailComposer.bookingPageUrl(emailLayout.frontendUrl(), restaurantSlug);
-        String plainBody = String.format("""
-                Hi %s,
-
-                Your reservation at %s was updated.
-                Confirmation code: %s
-
-                View details: %s
-                """, guestName, restaurantName, confirmationCode, bookUrl);
-        LinkedHashMap<String, String> rows = new LinkedHashMap<>();
-        rows.put("Restaurant", restaurantName);
-        rows.put("Confirmation", confirmationCode);
-        sendHtmlEmail(
-                toEmail, subject, plainBody,
-                EmailDocument.of(
-                        "Reservation updated",
-                        "Booking details changed",
-                        EmailBlocks.paragraph(
-                                "Hi <strong>" + EmailBlocks.escape(guestName)
-                                        + "</strong>, your reservation at <strong>"
-                                        + EmailBlocks.escape(restaurantName) + "</strong> was updated.")
-                                + EmailBlocks.detailRows(rows),
-                        "View restaurant",
-                        bookUrl,
-                        EmailTone.GUEST
-                )
+                                       String confirmationCode,
+                                       String restaurantLocale) {
+        var composed = ReservationEmailComposer.updated(
+                guestName,
+                restaurantName,
+                restaurantSlug,
+                confirmationCode,
+                restaurantLocale,
+                emailLayout.frontendUrl()
         );
+        sendHtmlEmail(toEmail, composed.subject(), composed.plainBody(), composed.document());
     }
 
     @Override

@@ -97,9 +97,10 @@ public class LoggingEmailService implements EmailService {
                                          String restaurantName,
                                          String restaurantSlug,
                                          String confirmationCode,
-                                         String cancelledBy) {
-        log.info("Reservation cancelled email to {} for {} ({}) by {}",
-                LogSanitizer.maskEmail(toEmail), confirmationCode, restaurantName, cancelledBy);
+                                         String cancelledBy,
+                                         String restaurantLocale) {
+        log.info("Reservation cancelled email to {} for {} ({}) by {} locale={}",
+                LogSanitizer.maskEmail(toEmail), confirmationCode, restaurantName, cancelledBy, restaurantLocale);
     }
 
     @Override
@@ -107,9 +108,10 @@ public class LoggingEmailService implements EmailService {
                                        String guestName,
                                        String restaurantName,
                                        String restaurantSlug,
-                                       String confirmationCode) {
-        log.info("Reservation updated email to {} for {} ({})",
-                LogSanitizer.maskEmail(toEmail), confirmationCode, restaurantName);
+                                       String confirmationCode,
+                                       String restaurantLocale) {
+        log.info("Reservation updated email to {} for {} ({}) locale={}",
+                LogSanitizer.maskEmail(toEmail), confirmationCode, restaurantName, restaurantLocale);
     }
 
     @Override
