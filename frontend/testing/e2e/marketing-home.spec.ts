@@ -20,12 +20,14 @@ test.describe('Home Page', () => {
   });
 
   test('Request Demo link navigates to /contact', async ({ page }) => {
-    await page.getByRole('link', { name: /request demo/i }).first().click();
+    const demo = page.locator('a[href="/contact"]').last();
+    await demo.scrollIntoViewIfNeeded();
+    await demo.click();
     await expect(page).toHaveURL(/\/contact/);
   });
 
   test('FAQ accordion expands an item', async ({ page }) => {
-    const trigger = page.locator('button[aria-expanded]').first();
+    const trigger = page.locator(".mk-panel button[aria-expanded]").nth(1);
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   });

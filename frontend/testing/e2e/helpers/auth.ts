@@ -41,6 +41,9 @@ export async function loginAs(page: Page, role: Role) {
   const creds = credentialsFor(role);
   test.skip(!creds.email || !creds.password, `Missing E2E credentials for ${role}`);
 
+  await page.addInitScript(() => {
+    localStorage.setItem("mesaro.locale", "en");
+  });
   await page.goto("/login");
   // "Show password" also contains the word Password. Exact match targets the field.
   await page.getByLabel("Email", { exact: true }).fill(creds.email!);

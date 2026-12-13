@@ -9,12 +9,12 @@ test("Guest can book a reservation", { tag: "@smoke" }, async ({ page }) => {
   test.skip(remote && !configuredSlug, "Missing E2E_RESTAURANT_SLUG for remote smoke");
 
   const slug = e2eRestaurantSlug();
-  await page.goto(`/r/${slug}`);
+  await page.goto(`/r/${slug}?lang=en`);
 
   // Prefer tomorrow so we are past min-notice and still inside advance window.
   await page.getByLabel("Date").fill(localDatePlusDays(1));
 
-  const partySizeTrigger = page.getByRole("combobox");
+  const partySizeTrigger = page.getByRole("combobox", { name: "Party Size" });
   await partySizeTrigger.click();
   await page.getByRole("option", { name: "2", exact: true }).click();
 

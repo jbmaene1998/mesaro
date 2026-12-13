@@ -83,7 +83,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         diningTableRepository.save(table);
 
         ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDateTime soon = bookingThatFitsDefaultDuration(utc);
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
@@ -174,7 +174,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         diningTableRepository.save(table);
 
         ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDateTime soon = bookingThatFitsDefaultDuration(utc);
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
@@ -211,6 +211,14 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.status").value("SEATED"))
                 .andExpect(jsonPath("$.data.guestEmail").value(""));
+    }
+
+    /**
+     * Default reservation length is 90 minutes and the fixture shift ends at 23:59.
+     * "Now plus 20 minutes" falls outside that window late in the UTC day.
+     */
+    private static LocalDateTime bookingThatFitsDefaultDuration(ZoneId zone) {
+        return LocalDate.now(zone).plusDays(1).atTime(12, 0);
     }
 
     private Authentication authFor(Long userId, String email, Long restaurantId, RestaurantRole role) {

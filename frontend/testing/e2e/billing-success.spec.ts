@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+import { loginAs } from './helpers/auth';
+
 // NOTE: /billing/success is a Stripe post-checkout callback page. In production,
 // Stripe redirects here with a ?session_id= query param. Tests mock the confirm
 // API to avoid a real Stripe dependency.
@@ -9,14 +11,16 @@ test.describe('Billing Success Page', () => {
     await page.route('**/api/billing/checkout/confirm**', route =>
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
+    await loginAs(page, 'owner');
     await page.goto('/billing/success?session_id=mock-session-123');
-    await expect(page.getByText(/you're all set|subscription is now active/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /you're all set/i })).toBeVisible();
   });
 
   test('Go to dashboard button navigates to /dashboard', async ({ page }) => {
     await page.route('**/api/billing/checkout/confirm**', route =>
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
+    await loginAs(page, 'owner');
     await page.goto('/billing/success?session_id=mock-session-123');
     await page.getByRole('link', { name: /go to dashboard|dashboard/i }).click();
     await expect(page).toHaveURL(/\/dashboard/);
@@ -24,8 +28,9 @@ test.describe('Billing Success Page', () => {
 
   test('shows error when confirmation API returns 500', async ({ page }) => {
     await page.route('**/api/billing/checkout/confirm**', route => route.fulfill({ status: 500 }));
+    await loginAs(page, 'owner');
     await page.goto('/billing/success?session_id=mock-session-123');
-    await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: /something went wrong/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /retry/i })).toBeVisible();
   });
 

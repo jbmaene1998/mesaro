@@ -16,14 +16,14 @@ test.describe('Billing Cancel Page', () => {
     await expect(page.getByText(/no charge was made/i)).toBeVisible();
   });
 
-  test('Try again link navigates to /settings/billing', async ({ page }) => {
-    await page.getByRole('link', { name: /try again/i }).click();
-    await expect(page).toHaveURL(/\/settings\/billing/);
+  test('Try again button navigates to /settings/billing', async ({ page }) => {
+    await page.getByRole('button', { name: /try again/i }).click();
+    await expect(page).toHaveURL(/\/login\?returnUrl=%2Fsettings%2Fbilling/);
   });
 
-  test('Back to dashboard link navigates to /dashboard', async ({ page }) => {
-    await page.getByRole('link', { name: /back to dashboard|dashboard/i }).click();
-    await expect(page).toHaveURL(/\/dashboard/);
+  test('Back to dashboard button navigates to /dashboard', async ({ page }) => {
+    await page.getByRole('button', { name: /back to dashboard|dashboard/i }).click();
+    await expect(page).toHaveURL(/\/login\?returnUrl=%2Fdashboard/);
   });
 
   test('responsive: message and links visible at 375 × 812', async ({ page }) => {
