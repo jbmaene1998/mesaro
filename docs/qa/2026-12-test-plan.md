@@ -22,7 +22,7 @@
 | Backend integration | `SESSION_STORE_TYPE=none ./mvnw -B -Pdocker-tests verify` | Postgres `localhost:55432` database `mesaro`, user/password `mesaro`. Redis on `6379` if sessions are redis; CI and this pass set `SESSION_STORE_TYPE=none`. Test profile disables the process-wide rate limiter |
 | Frontend unit | `npx vitest run` | Includes `auth-context.test.tsx` |
 | Frontend types | `npx tsc -p tsconfig.json --noEmit --incremental false` | `tsc -b` fails with TS6310 because `tsconfig.node.json` is composite and the root sets `noEmit` |
-| Frontend lint | `npm run lint` | ESLint 9 is installed. There is no `eslint.config.js`, so lint does not start |
+| Frontend lint | `npm run lint` | ESLint 9 flat config is `frontend/eslint.config.js`. The 13 Dec run reported 16 errors and 0 warnings |
 | Playwright | `npx playwright test` | `E2E_BASE_URL` or `PLAYWRIGHT_BASE_URL` targets a remote stack (staging later). Local default starts Vite on `127.0.0.1:3000`. Non-CI projects: Chromium, Firefox, WebKit, Pixel 7, iPhone 14. CI stays Chromium only |
 
 Synthetic identities only: `*@example.com`, `+32000000000`, names such as `QA Guest`. Demo seed (`admin@demo.com` / `demo123`, slug `demo-restaurant`) is local fixture data, not a customer.

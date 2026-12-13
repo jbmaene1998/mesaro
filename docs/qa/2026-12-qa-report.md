@@ -15,12 +15,33 @@ UX and accessibility were not repeated. Those findings stay in PRs #79 and #80 a
 | Backend unit (surefire) | Passed (count hidden) | `./mvnw -q` hides the surefire summary. Failsafe only starts after surefire succeeds. The same tree earlier in the day, before the late-evening failure, was 196 unit tests, 0 failures |
 | Frontend vitest | **23 files, 75 tests, 0 failures** | Includes the auth refresh test (real timers, about 1.6s) and the new timeline service-window tests |
 | Frontend typecheck | Pass | `tsc -p tsconfig.json --noEmit`. `tsc -b` still fails TS6310 because `tsconfig.node.json` is composite and the root sets `noEmit` |
-| Frontend ESLint | **Does not start** | ESLint 9 is installed (`eslint .`) and there is no `eslint.config.js` |
-| Playwright Chromium / Firefox / WebKit / Pixel 7 / iPhone 14 | **Not run** | Projects are configured. Browsers were not launched against a local stack in this pass |
+| Frontend ESLint | **16 errors, 0 warnings** | `eslint.config.js` is in place (`typescript-eslint` v8, `@eslint/js` v9). `npm run lint` exits 1. Errors were not fixed |
+| Playwright, five projects | **567 passed, 218 failed, 785 total** | Local stack, synthetic demo seed, 13 Dec 2026, 23.4 minutes, 2 workers. See the browser table |
 | Physical phone | **Not run** | Checklist is `docs/qa/manual-phone-checklist.md` for staging later |
 | Real email, real Stripe, staging | **Not run** | |
 
 Local Postgres is 16 on port 5432, forwarded to `localhost:55432`. Redis is on 6379. The test profile uses in-memory sessions (`SESSION_STORE_TYPE=none`) and turns the rate limiter off. Docker was not available; Testcontainers were not started. The tests talk to that local Postgres the same way CI talks to its service container.
+
+The browser run used the dev API on port 8080 against `mesaro_dev` (Flyway plus `R__dev_seed_demo_data.sql`), Redis, and Vite on `127.0.0.1:3000`. Rate limiting was off, matching CI, so one address could sign in for the whole suite. `API_CORS_ORIGINS` included `http://127.0.0.1:3000` for this process only. The default in `application.yml` still omits that origin; open PR #73 adds it. Playwright 1.66.0.
+
+| Project | Passed | Failed | Total |
+|---------|-------:|-------:|------:|
+| Chromium (desktop) | 115 | 42 | 157 |
+| Firefox (desktop) | 116 | 41 | 157 |
+| WebKit (desktop) | 114 | 43 | 157 |
+| Pixel 7 (`mobile-chrome`) | 114 | 43 | 157 |
+| iPhone 14 (`mobile-safari`) | 108 | 49 | 157 |
+
+157 tests per project. 37 tests failed on every project. The guest booking smoke (`Guest can book a reservation`) passed on all five. Marketing home, pricing, features, and the billing-cancel buttons passed on all five after the specs were pointed at the current copy and button roles.
+
+Failure causes, grouped:
+
+1. **Account fields have no accessible name** (#98). Email, name, phone, and password inputs are not tied to their labels. Four account tests fail on every browser.
+2. **Loose locators match more than one element** (Playwright strict mode). The text is on the page. Examples: billing success copy, dashboard and settings error copy, vacation headings, the onboarding "Step N of M" line (it is rendered twice), reset-password messages.
+3. **Specs name controls the screen does not expose that way.** The timeline date input has no label (already #88; the fix is in open PR #79). Settings restaurant-name labelling is the same issue. Reports cards say "Reservations", not "Total reservations". The walk-in dialog has no checkbox. Reservation rows are not a `<tr>` whose text is `CONFIRMED`. The marketing FAQ specs wait for a closed `button[aria-expanded="false"]` that is not in the DOM. The mocked guest-cancel flow did not show "Reservation cancelled successfully".
+4. **Mobile only.** The register page's login link, and the dashboard "View Timeline" link, failed on Pixel 7 and iPhone 14 and passed on the desktop browsers. iPhone 14 also failed four reset-password cases that passed elsewhere.
+
+No new issue was filed for #88, because PR #79 already covers the timeline date and settings labels and is not merged here.
 
 ## CI on the test-infra PR
 
@@ -48,6 +69,7 @@ The 15-minute duration fixture that makes those two tests pass after 22:00 UTC i
 | #94 Outbox payloads keep guest PII after the 365-day job | P1 | Open. Not fixed |
 | #95 Setup banner stuck at 5/6 | P2 | Fixed on this branch (share counts as done when booking is on) |
 | #96 Timeline opens at midnight | P2 | Fixed on this branch (scroll to earliest service start) |
+| #98 Account profile fields are not labelled | P2 | Open. Confirmed on all five Playwright projects |
 | #82–#88 | as filed | Left to the UX/accessibility PRs. Not duplicated |
 
 ## Flows
@@ -85,7 +107,7 @@ Source: the 13 December FAQ and onboarding checklist. **[OPEN]** and **[CONFIRM]
 | Product name Agasari, €49.99 per restaurant per month | Billing copy and `BillingService` | PASS on the price constant and copy. Live charge BLOCKED |
 | 14-day trial, no card **[CONFIRM]** | `UserAccount` sets `trialEndsAt` to now + 14 days | PASS in code. Founder confirmation still open |
 | Email verification before first sign-in | `AuthService` | PASS |
-| Languages EN/NL/FR/ES | UI locales exist; emails do not | FAIL #90 for emails. UI locale switch not clicked this pass |
+| Languages EN/NL/FR/ES | UI locales exist; emails do not | FAIL #90 for emails. Guest booking starts in Spanish (`es-ES` seed) and the spec switches the header control to English; that booking passed |
 | Hold about 3 minutes | `HoldService` default | PASS |
 | Guests cannot modify or reschedule | No guest modify API | PASS as a current limitation. #84 tracks the UX gap |
 | Reminder about 2 hours before **[CONFIRM]** | Reminder job exists | BLOCKED on the production switch |
@@ -115,13 +137,12 @@ Both readings were checked in code only.
 
 ## What was not tested
 
-- Chromium, Firefox, WebKit, Pixel 7, and iPhone 14 in Playwright (configured, not executed).
-- A real phone. Use `docs/qa/manual-phone-checklist.md` on staging after merge.
+- A physical phone. Pixel 7 and iPhone 14 above are emulated. Use `docs/qa/manual-phone-checklist.md` on staging after merge.
 - Real email delivery and spam placement.
-- Stripe test mode with a key, Stripe Tax, and any live charge.
+- Stripe test mode with a key, Stripe Tax, and any live charge. Checkout success was mocked.
 - Staging.
 - A full log grep after a 365-day erasure on a long-running server.
-- ESLint, because the flat config file is missing.
+- A brand-new owner with zero restaurants. Demo users already have a restaurant inside the access token, and signup cannot finish without the verification email.
 - Screenshots of every page. The accessibility audit already covered the UI in #79 and #80.
 
 ## Fixes on this branch
@@ -130,3 +151,5 @@ Both readings were checked in code only.
 - Timeline scrolls to the earliest service start for the selected day (#96).
 - Admin lifecycle fixture uses a 15-minute duration so a late UTC evening still fits the shift.
 - Playwright reads `E2E_BASE_URL` (then `PLAYWRIGHT_BASE_URL`) and adds Pixel 7 and iPhone 14 projects outside CI.
+- `eslint.config.js` so `npm run lint` runs. 16 errors, left as they are.
+- E2E specs follow the current English copy, button roles, and the seeded restaurant. The demo UI is pinned to English in `loginAs` because the seed restaurant locale is `es-ES`.

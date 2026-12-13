@@ -10,7 +10,7 @@ test.describe('FAQ Page', () => {
   });
 
   test('accordion items expand on click', async ({ page }) => {
-    const trigger = page.locator('button[aria-expanded]').first();
+    const trigger = page.locator('button[aria-expanded="false"]').first();
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
   });

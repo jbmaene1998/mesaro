@@ -10,7 +10,7 @@ Owner, manager, and staff are separate roles. Billing writes are owner-scoped in
 
 ## Evidence
 
-AuthFlowIntegrationTest; frontend auth-context.test.tsx (3 passed).
+AuthFlowIntegrationTest; frontend auth-context.test.tsx (3 passed). Playwright signed in as owner, manager, and staff on all five projects. Account profile fields fail `getByLabel` on every project (#98).
 
 ## Linked issues
 

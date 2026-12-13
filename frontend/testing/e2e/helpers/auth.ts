@@ -37,10 +37,40 @@ function credentialsFor(role: Role) {
   };
 }
 
+/** Keep the admin UI in English. The demo restaurant locale is es-ES and would otherwise replace it. */
+export async function pinEnglish(page: Page) {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("mesaro.locale", "en");
+  });
+}
+
+/**
+ * Public booking copies the restaurant locale once the restaurant loads.
+ * Specs assert the English copy, so switch after that copy lands.
+ */
+export async function chooseEnglishBookingUi(page: Page) {
+  const language = page.locator("header select");
+  await expect(language).toBeVisible();
+  // Public booking copies the restaurant locale after the page paints. Switch once that lands.
+  await expect
+    .poll(async () => {
+      const first = await language.inputValue();
+      await page.waitForTimeout(200);
+      const second = await language.inputValue();
+      return first === second ? first : "";
+    })
+    .not.toBe("");
+  if ((await language.inputValue()) !== "en") {
+    await language.selectOption("en");
+  }
+  await expect(language).toHaveValue("en");
+}
+
 export async function loginAs(page: Page, role: Role) {
   const creds = credentialsFor(role);
   test.skip(!creds.email || !creds.password, `Missing E2E credentials for ${role}`);
 
+  await pinEnglish(page);
   await page.goto("/login");
   // "Show password" also contains the word Password. Exact match targets the field.
   await page.getByLabel("Email", { exact: true }).fill(creds.email!);

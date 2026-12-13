@@ -10,7 +10,7 @@ Tables, combinations, and the floor timeline. The grid is 24 hours and previousl
 
 ## Evidence
 
-serviceWindow.test.ts (3 passed). Desktop browsers not launched.
+serviceWindow.test.ts (3 passed). Playwright: the Timeline heading passed on all five projects. The date input has no accessible name, so `getByLabel(/date/)` failed on all five. That labelling gap is #88 and is addressed in open PR #79, which is not in this branch.
 
 ## Linked issues
 

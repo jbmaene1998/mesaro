@@ -10,7 +10,7 @@ Guest cancel with code plus cancel token is implemented. Guests cannot modify or
 
 ## Evidence
 
-BookingFlowIntegrationTest covers cancel. Modify gap is already #84. Cancel link is already #85. Not refiled.
+BookingFlowIntegrationTest covers cancel. The Playwright spec `Guest can cancel their reservation` failed on all five browsers: after the mocked cancel, "Reservation cancelled successfully" was not visible. Modify gap is already #84. Cancel link is already #85. Not refiled.
 
 ## Linked issues
 

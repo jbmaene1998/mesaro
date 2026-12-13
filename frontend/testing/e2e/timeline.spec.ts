@@ -28,7 +28,7 @@ test.describe('Timeline Page', () => {
     });
 
     test('renders Timeline heading', async ({ page }) => {
-      await expect(page.getByRole('heading', { name: /timeline/i })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: 'Timeline' })).toBeVisible();
     });
 
     test('date picker is visible', async ({ page }) => {
@@ -47,7 +47,7 @@ test.describe('Timeline Page', () => {
 
     test('responsive: heading and date controls visible at 375 × 812', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
-      await expect(page.getByRole('heading', { name: /timeline/i })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: 'Timeline' })).toBeVisible();
     });
   });
 });
