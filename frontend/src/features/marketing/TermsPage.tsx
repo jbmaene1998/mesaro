@@ -113,46 +113,46 @@ const COPY: Record<SupportedLocale, {
   },
   fr: {
     metaTitle: "Conditions d'utilisation — Mesaro",
-    description: "Conditions d'utilisation de la plateforme de reservations Mesaro.",
+    description: "Conditions d'utilisation de la plateforme de réservations Mesaro.",
     title: "Conditions d'utilisation",
-    lead: "Mesaro est un produit en phase initiale. Ces conditions decrivent comment vous pouvez utiliser le service aujourd'hui. Questions : support@mesaro.com.",
+    lead: "Mesaro est un produit en phase initiale. Ces conditions décrivent comment vous pouvez utiliser le service aujourd'hui. Questions : support@mesaro.com.",
     sections: [
       {
         heading: "Le service",
         body: [
-          "Mesaro fournit un logiciel de reservations et d'operations en salle. Pas de marketplace, pas de commission par couvert."
+          "Mesaro fournit un logiciel de réservations et d'opérations en salle. Pas de marketplace, pas de commission par couvert."
         ]
       },
       {
         heading: "Comptes",
         body: [
-          "Informations exactes et identifiants securises. Les proprietaires sont responsables des acces accords au personnel."
+          "Informations exactes et identifiants sécurisés. Les propriétaires sont responsables des accès accords au personnel."
         ]
       },
       {
         heading: "Abonnement et facturation",
         body: [
-          "Facturation par restaurant actif au tarif publie. Resiliation possible a tout moment; acces jusqu'a la fin de la periode."
+          "Facturation par restaurant actif au tarif publié. Résiliation possible à tout moment; accès jusqu'à la fin de la période."
         ]
       },
       {
         heading: "Usage acceptable",
         body: [
-          "Pas d'abus API ni d'acces non autorise. Suspension possible en cas de menace pour le service."
+          "Pas d'abus API ni d'accès non autorisé. Suspension possible en cas de menace pour le service."
         ]
       },
       {
-        heading: "Donnees et disponibilite",
+        heading: "Données et disponibilité",
         body: [
-          "Nous surveillons le service et effectuons des sauvegardes regulieres, mais Mesaro est en phase initiale : nous ne garantissons pas une disponibilite ininterrompue et n'avons pas publie de SLA formel. L'hebergement de production tourne chez Hostinger dans l'UE; paiement et e-mail peuvent traiter des donnees limitees selon leurs conditions. Contactez support@mesaro.com pour les sous-traitants actuels.",
+          "Nous surveillons le service et effectuons des sauvegardes régulières, mais Mesaro est en phase initiale : nous ne garantissons pas une disponibilité ininterrompue et n'avons pas publié de SLA formel. L'hébergement de production tourne chez Hostinger dans l'UE; paiement et e-mail peuvent traiter des données limitées selon leurs conditions. Contactez support@mesaro.com pour les sous-traitants actuels.",
           "Vous restez responsable des obligations envers vos clients.",
-          "Apres resiliation, l'export peut etre disponible pendant une duree limitee comme decrit dans la politique de confidentialite."
+          "Après résiliation, l'export peut être disponible pendant une durée limitée comme décrit dans la politique de confidentialité."
         ]
       },
       {
-        heading: "Responsabilite",
+        heading: "Responsabilité",
         body: [
-          "Dans les limites de la loi, pas de responsabilite pour pertes de profits hors controle raisonnable."
+          "Dans les limites de la loi, pas de responsabilité pour pertes de profits hors contrôle raisonnable."
         ]
       },
       {
@@ -162,15 +162,15 @@ const COPY: Record<SupportedLocale, {
     ]
   },
   es: {
-    metaTitle: "Terminos del servicio — Mesaro",
-    description: "Terminos de uso de la plataforma de reservas Mesaro.",
-    title: "Terminos del servicio",
-    lead: "Mesaro es un producto en fase inicial. Estos terminos describen como puedes usar el servicio hoy. Preguntas: support@mesaro.com.",
+    metaTitle: "Términos del servicio — Mesaro",
+    description: "Términos de uso de la plataforma de reservas Mesaro.",
+    title: "Términos del servicio",
+    lead: "Mesaro es un producto en fase inicial. Estos términos describen como puedes usar el servicio hoy. Preguntas: support@mesaro.com.",
     sections: [
       {
         heading: "El servicio",
         body: [
-          "Mesaro ofrece software de reservas y operaciones de sala. Sin marketplace ni comision por comensal."
+          "Mesaro ofrece software de reservas y operaciones de sala. Sin marketplace ni comisión por comensal."
         ]
       },
       {
@@ -180,9 +180,9 @@ const COPY: Record<SupportedLocale, {
         ]
       },
       {
-        heading: "Suscripcion y facturacion",
+        heading: "Suscripción y facturación",
         body: [
-          "Facturacion por restaurante activo al precio publicado. Cancelacion en cualquier momento; acceso hasta fin de periodo."
+          "Facturación por restaurante activo al precio publicado. Cancelación en cualquier momento; acceso hasta fin de período."
         ]
       },
       {
@@ -194,9 +194,9 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Datos y disponibilidad",
         body: [
-          "Monitorizamos el servicio y hacemos copias de seguridad regulares, pero Mesaro esta en fase inicial: no garantizamos disponibilidad ininterrumpida y no hemos publicado un SLA formal. El alojamiento de produccion corre en Hostinger en la UE; pago y email pueden tratar datos limitados bajo sus condiciones. Contacta support@mesaro.com para subencargados actuales.",
+          "Monitorizamos el servicio y hacemos copias de seguridad regulares, pero Mesaro está en fase inicial: no garantizamos disponibilidad ininterrumpida y no hemos publicado un SLA formal. El alojamiento de producción corre en Hostinger en la UE; pago y email pueden tratar datos limitados bajo sus condiciones. Contacta support@mesaro.com para subencargados actuales.",
           "Tu sigues siendo responsable frente a tus comensales.",
-          "Tras cancelar, la exportacion puede estar disponible durante un plazo limitado segun la politica de privacidad."
+          "Tras cancelar, la exportación puede estar disponible durante un plazo limitado según la política de privacidad."
         ]
       },
       {

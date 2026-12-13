@@ -74,18 +74,18 @@ const COPY = {
     general: "Algemeen"
   },
   fr: {
-    reservation: "Reservation",
+    reservation: "Réservation",
     statusSr: "Statut :",
     dateTime: "Date et heure :",
     partySize: "Taille du groupe :",
     shift: "Service :",
-    general: "General"
+    general: "Général"
   },
   es: {
     reservation: "Reserva",
     statusSr: "Estado:",
     dateTime: "Fecha y hora:",
-    partySize: "Tamano del grupo:",
+    partySize: "Tamaño del grupo:",
     shift: "Turno:",
     general: "General"
   }

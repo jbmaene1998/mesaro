@@ -220,5 +220,5 @@ const COPY = {
   en: { closeMenu: "Close menu", openMenu: "Open menu" },
   nl: { closeMenu: "Menu sluiten", openMenu: "Menu openen" },
   fr: { closeMenu: "Fermer le menu", openMenu: "Ouvrir le menu" },
-  es: { closeMenu: "Cerrar menu", openMenu: "Abrir menu" }
+  es: { closeMenu: "Cerrar menú", openMenu: "Abrir menú" }
 } as const;

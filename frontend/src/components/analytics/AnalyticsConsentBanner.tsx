@@ -19,16 +19,16 @@ const BANNER_COPY = {
     accept: "Analytics accepteren"
   },
   fr: {
-    body: "Nous utilisons des cookies analytiques optionnels pour ameliorer le produit. Vous pouvez accepter ou refuser.",
-    privacy: "Politique de confidentialite",
+    body: "Nous utilisons des cookies analytiques optionnels pour améliorer le produit. Vous pouvez accepter ou refuser.",
+    privacy: "Politique de confidentialité",
     decline: "Refuser",
     accept: "Accepter l'analytique"
   },
   es: {
-    body: "Usamos cookies analiticas opcionales para mejorar el producto. Puedes aceptar o rechazar.",
-    privacy: "Politica de privacidad",
+    body: "Usamos cookies analíticas opcionales para mejorar el producto. Puedes aceptar o rechazar.",
+    privacy: "Política de privacidad",
     decline: "Rechazar",
-    accept: "Aceptar analitica"
+    accept: "Aceptar analítica"
   }
 } as const;
 

@@ -127,75 +127,75 @@ const COPY: Record<SupportedLocale, {
     ]
   },
   fr: {
-    metaTitle: "Politique de confidentialite — Mesaro",
-    description: "Comment Mesaro collecte, utilise et protege les donnees restaurants et clients.",
-    title: "Politique de confidentialite",
-    lead: "Mesaro est un produit en phase initiale. Cette politique decrit comment nous traitons les donnees aujourd'hui. Pour toute question de confidentialite ou juridique : support@mesaro.com.",
+    metaTitle: "Politique de confidentialité — Mesaro",
+    description: "Comment Mesaro collecte, utilise et protège les données restaurants et clients.",
+    title: "Politique de confidentialité",
+    lead: "Mesaro est un produit en phase initiale. Cette politique décrit comment nous traitons les données aujourd'hui. Pour toute question de confidentialité ou juridique : support@mesaro.com.",
     sections: [
       {
         heading: "Qui nous sommes",
         body: [
-          "Mesaro fournit un logiciel de reservations pour restaurants. Les restaurants sont responsables des donnees clients; Mesaro est sous-traitant pour ces donnees et responsable pour comptes et facturation.",
-          "Mesaro n'est pas encore exploite par une societe enregistree. Jusqu'a creation d'une entite, les demandes privacy et support vont a support@mesaro.com."
+          "Mesaro fournit un logiciel de réservations pour restaurants. Les restaurants sont responsables des données clients; Mesaro est sous-traitant pour ces données et responsable pour comptes et facturation.",
+          "Mesaro n'est pas encore exploité par une société enregistrée. Jusqu'à création d'une entité, les demandes privacy et support vont à support@mesaro.com."
         ]
       },
       {
-        heading: "Donnees traitees",
+        heading: "Données traitées",
         body: [
-          "Compte: nom, e-mail, role, rattachement restaurant.",
-          "Reservations: nom, e-mail, taille du groupe, date/heure, notes.",
+          "Compte: nom, e-mail, rôle, rattachement restaurant.",
+          "Réservations: nom, e-mail, taille du groupe, date/heure, notes.",
           "Facturation: identifiants Stripe (cartes chez Stripe).",
-          "Journaux techniques de securite."
+          "Journaux techniques de sécurité."
         ]
       },
       {
-        heading: "Finalites",
+        heading: "Finalités",
         body: [
-          "Fournir reservations, outils equipe et e-mails de confirmation.",
-          "Facturer et prevenir les abus.",
-          "Obligations legales."
+          "Fournir réservations, outils équipe et e-mails de confirmation.",
+          "Facturer et prévenir les abus.",
+          "Obligations légales."
         ]
       },
       {
         heading: "Conservation",
         body: [
-          "Selon besoins operationnels et tâches de retention.",
-          "Apres resiliation: export 30 jours puis suppression."
+          "Selon besoins opérationnels et tâches de rétention.",
+          "Après résiliation: export 30 jours puis suppression."
         ]
       },
       {
-        heading: "Hebergement & sous-traitants",
+        heading: "Hébergement & sous-traitants",
         body: [
-          "Les donnees de reservation clients sont stockees dans PostgreSQL pour gerer vos reservations. Nous ne vendons pas les donnees clients.",
-          "L'infrastructure de production est hebergee chez Hostinger dans l'Union europeenne. Le paiement (Stripe) et les fournisseurs d'e-mail peuvent traiter des donnees limitees selon leurs conditions, parfois hors UE. Contactez support@mesaro.com pour la liste actuelle et un accord de traitement (DPA)."
+          "Les données de réservation clients sont stockées dans PostgreSQL pour gérer vos réservations. Nous ne vendons pas les données clients.",
+          "L'infrastructure de production est hébergée chez Hostinger dans l'Union européenne. Le paiement (Stripe) et les fournisseurs d'e-mail peuvent traiter des données limitées selon leurs conditions, parfois hors UE. Contactez support@mesaro.com pour la liste actuelle et un accord de traitement (DPA)."
         ]
       },
       {
         heading: "Droits",
         body: [
-          "Droits d'acces, rectification, effacement, portabilite pour l'UE/EEE.",
+          "Droits d'accès, rectification, effacement, portabilité pour l'UE/EEE.",
           "Contact: support@mesaro.com."
         ]
       },
       {
         heading: "Cookies et analytique",
         body: [
-          "Cookies essentiels pour la session. Analytique optionnelle apres consentement."
+          "Cookies essentiels pour la session. Analytique optionnelle après consentement."
         ]
       }
     ]
   },
   es: {
-    metaTitle: "Politica de privacidad — Mesaro",
-    description: "Como Mesaro recoge, usa y protege datos de restaurantes y clientes.",
-    title: "Politica de privacidad",
-    lead: "Mesaro es un producto en fase inicial. Esta politica describe como tratamos los datos hoy. Para preguntas de privacidad o legales: support@mesaro.com.",
+    metaTitle: "Política de privacidad — Mesaro",
+    description: "Cómo Mesaro recoge, usa y protege datos de restaurantes y clientes.",
+    title: "Política de privacidad",
+    lead: "Mesaro es un producto en fase inicial. Esta política describe como tratamos los datos hoy. Para preguntas de privacidad o legales: support@mesaro.com.",
     sections: [
       {
         heading: "Quienes somos",
         body: [
-          "Mesaro ofrece software de reservas para restaurantes. El restaurante es responsable del tratamiento de datos de clientes; Mesaro actúa como encargado para esos datos y como responsable para cuentas y facturacion.",
-          "Mesaro aun no es operado por una empresa registrada. Hasta constituir una entidad, las solicitudes de privacidad y soporte van a support@mesaro.com."
+          "Mesaro ofrece software de reservas para restaurantes. El restaurante es responsable del tratamiento de datos de clientes; Mesaro actúa como encargado para esos datos y como responsable para cuentas y facturación.",
+          "Mesaro aún no es operado por una empresa registrada. Hasta constituir una entidad, las solicitudes de privacidad y soporte van a support@mesaro.com."
         ]
       },
       {
@@ -203,43 +203,43 @@ const COPY: Record<SupportedLocale, {
         body: [
           "Cuenta: nombre, email, rol, pertenencia al restaurante.",
           "Reservas: nombre, email, comensales, fecha/hora, notas.",
-          "Facturacion: IDs de Stripe (tarjetas en Stripe).",
-          "Registros tecnicos de seguridad."
+          "Facturación: IDs de Stripe (tarjetas en Stripe).",
+          "Registros técnicos de seguridad."
         ]
       },
       {
         heading: "Finalidades",
         body: [
-          "Prestar reservas, herramientas de equipo y emails de confirmacion.",
+          "Prestar reservas, herramientas de equipo y emails de confirmación.",
           "Facturar y prevenir abusos.",
           "Cumplir obligaciones legales."
         ]
       },
       {
-        heading: "Conservacion",
+        heading: "Conservación",
         body: [
-          "Segun necesidad operativa y trabajos de retencion.",
-          "Tras cancelar: exportacion 30 dias y luego borrado."
+          "Según necesidad operativa y trabajos de retención.",
+          "Tras cancelar: exportación 30 días y luego borrado."
         ]
       },
       {
         heading: "Alojamiento y subencargados",
         body: [
           "Los datos de reserva de clientes se almacenan en PostgreSQL para gestionar tus reservas. No vendemos datos de clientes.",
-          "La infraestructura de produccion esta alojada en Hostinger en la Union Europea. El pago (Stripe) y los proveedores de email pueden tratar datos limitados bajo sus propias condiciones, a veces fuera de la UE. Contacta support@mesaro.com para la lista actual y un DPA."
+          "La infraestructura de producción está alojada en Hostinger en la Unión Europea. El pago (Stripe) y los proveedores de email pueden tratar datos limitados bajo sus propias condiciones, a veces fuera de la UE. Contacta support@mesaro.com para la lista actual y un DPA."
         ]
       },
       {
         heading: "Derechos",
         body: [
-          "Acceso, rectificacion, supresion y portabilidad en UE/EEE.",
+          "Acceso, rectificación, supresión y portabilidad en UE/EEE.",
           "Contacto: support@mesaro.com."
         ]
       },
       {
-        heading: "Cookies y analitica",
+        heading: "Cookies y analítica",
         body: [
-          "Cookies esenciales de sesion. Analitica opcional solo con consentimiento."
+          "Cookies esenciales de sesión. Analítica opcional solo con consentimiento."
         ]
       }
     ]

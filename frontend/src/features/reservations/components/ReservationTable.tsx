@@ -175,7 +175,7 @@ const COPY = {
     view: "Ver",
     time: "Hora",
     guestName: "Nombre del cliente",
-    partySize: "Tamano del grupo",
+    partySize: "Tamaño del grupo",
     tables: "Mesa(s)",
     actions: "Acciones"
   }

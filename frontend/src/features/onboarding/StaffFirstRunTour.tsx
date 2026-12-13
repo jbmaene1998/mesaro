@@ -147,15 +147,15 @@ const CHROME = {
     title: {
       STAFF: "Votre visite de la salle",
       MANAGER: "Visite: tables, services et salle",
-      OWNER: "Visite proprietaire: tables, services et compte"
+      OWNER: "Visite propriétaire: tables, services et compte"
     },
     dismiss: "Passer la visite",
-    stepOf: "Etape {current} sur {total}",
+    stepOf: "Étape {current} sur {total}",
     open: "Ouvrir",
     back: "Retour",
     next: "Suivant",
     done: "Compris",
-    goToStep: "Aller a l'etape {n}"
+    goToStep: "Aller à l'étape {n}"
   },
   es: {
     title: {
@@ -166,7 +166,7 @@ const CHROME = {
     dismiss: "Saltar recorrido",
     stepOf: "Paso {current} de {total}",
     open: "Abrir",
-    back: "Atras",
+    back: "Atrás",
     next: "Siguiente",
     done: "Entendido",
     goToStep: "Ir al paso {n}"
