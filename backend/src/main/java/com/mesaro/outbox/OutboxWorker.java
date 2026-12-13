@@ -3,9 +3,12 @@ package com.mesaro.outbox;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mesaro.billing.BillingPaymentProblemEmail;
 import com.mesaro.email.EmailSendLogService;
 import com.mesaro.email.ReservationConfirmationEmailSender;
 import com.mesaro.email.ReservationEmailData;
+import com.mesaro.email.layout.BillingPaymentEmailComposer;
+import com.mesaro.infra.EmailService;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,6 +44,7 @@ public class OutboxWorker {
     private final ObjectMapper objectMapper;
     private final ReservationConfirmationEmailSender reservationConfirmationEmailSender;
     private final EmailSendLogService emailSendLogService;
+    private final EmailService emailService;
     private final MeterRegistry meterRegistry;
     private final OutboxRetryPolicy retryPolicy;
     private final TransactionTemplate transactionTemplate;
@@ -52,6 +56,7 @@ public class OutboxWorker {
                         ObjectMapper objectMapper,
                         ReservationConfirmationEmailSender reservationConfirmationEmailSender,
                         EmailSendLogService emailSendLogService,
+                        EmailService emailService,
                         MeterRegistry meterRegistry,
                         OutboxRetryPolicy retryPolicy,
                         PlatformTransactionManager transactionManager) {
@@ -59,6 +64,7 @@ public class OutboxWorker {
                 objectMapper,
                 reservationConfirmationEmailSender,
                 emailSendLogService,
+                emailService,
                 meterRegistry,
                 retryPolicy,
                 transactionManager,
@@ -70,6 +76,7 @@ public class OutboxWorker {
                  ObjectMapper objectMapper,
                  ReservationConfirmationEmailSender reservationConfirmationEmailSender,
                  EmailSendLogService emailSendLogService,
+                 EmailService emailService,
                  MeterRegistry meterRegistry,
                  OutboxRetryPolicy retryPolicy,
                  PlatformTransactionManager transactionManager,
@@ -79,6 +86,7 @@ public class OutboxWorker {
         this.objectMapper = objectMapper;
         this.reservationConfirmationEmailSender = reservationConfirmationEmailSender;
         this.emailSendLogService = emailSendLogService;
+        this.emailService = emailService;
         this.meterRegistry = meterRegistry;
         this.retryPolicy = retryPolicy;
         this.clock = clock;
@@ -222,10 +230,41 @@ public class OutboxWorker {
         JsonNode payload = objectMapper.readTree(row.payload());
         switch (row.eventType()) {
             case "ReservationConfirmed" -> handleReservationConfirmed(row, payload);
+            case BillingPaymentProblemEmail.EVENT_TYPE -> handleBillingPaymentFailed(row, payload);
             default -> log.warn(
                     "OUTBOX_UNKNOWN_EVENT eventId={} eventType={} aggregateType={} aggregateId={} has no handler and will be marked processed",
                     row.id(), row.eventType(), row.aggregateType(), row.aggregateId()
             );
+        }
+    }
+
+    private void handleBillingPaymentFailed(OutboxRow row, JsonNode payload) throws Exception {
+        BillingPaymentProblemEmail email = objectMapper.treeToValue(payload, BillingPaymentProblemEmail.class);
+        if (email == null || email.toEmail() == null || email.toEmail().isBlank()) {
+            throw new IllegalArgumentException("BillingPaymentFailed payload missing owner email");
+        }
+        String subject = BillingPaymentEmailComposer.subjectFor(email.kind());
+        try {
+            emailService.sendBillingPaymentProblem(email.toEmail(), email.fullName(), email.kind(), email.graceDays());
+            emailSendLogService.logSent(
+                    null,
+                    email.toEmail(),
+                    "BILLING_PAYMENT_FAILED",
+                    subject,
+                    "USER",
+                    row.aggregateId()
+            );
+        } catch (Exception ex) {
+            emailSendLogService.logFailed(
+                    null,
+                    email.toEmail(),
+                    "BILLING_PAYMENT_FAILED",
+                    subject,
+                    "USER",
+                    row.aggregateId(),
+                    ex.getMessage()
+            );
+            throw ex;
         }
     }
 

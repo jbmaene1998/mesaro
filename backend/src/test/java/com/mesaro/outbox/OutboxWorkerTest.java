@@ -12,6 +12,8 @@ import com.mesaro.email.EmailSendException;
 import com.mesaro.email.EmailSendLogService;
 import com.mesaro.email.ReservationConfirmationEmailSender;
 import com.mesaro.email.ReservationEmailData;
+import com.mesaro.email.layout.BillingPaymentEmailComposer;
+import com.mesaro.infra.EmailService;
 import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -41,6 +43,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -57,6 +60,8 @@ class OutboxWorkerTest {
     private ReservationConfirmationEmailSender sender;
     @Mock
     private EmailSendLogService emailSendLogService;
+    @Mock
+    private EmailService emailService;
 
     private final ObjectMapper objectMapper = new ObjectMapper()
             .registerModule(new JavaTimeModule())
@@ -84,6 +89,7 @@ class OutboxWorkerTest {
                 objectMapper,
                 sender,
                 emailSendLogService,
+                emailService,
                 meterRegistry,
                 retryPolicy,
                 new ImmediateTransactionManager(),
@@ -264,7 +270,7 @@ class OutboxWorkerTest {
     void alreadySentConfirmationIsNotSentAgain() throws Exception {
         UUID id = UUID.randomUUID();
         nextRows.set(List.of(row(id, "ReservationConfirmed", payload(emailData), 2)));
-        when(emailSendLogService.wasSent("RESERVATION_CONFIRMATION", "RESERVATION", 42L)).thenReturn(true);
+        when(emailSendLogService.wasSent("RESERVATION_CONFIRMATION", "RESERVATION", 9L)).thenReturn(true);
 
         worker.processBatch();
 
@@ -290,13 +296,42 @@ class OutboxWorkerTest {
         assertThat(sends.get()).isEqualTo(1);
     }
 
+    @Test
+    void billingPaymentFailedSendsThroughEmailService() {
+        UUID id = UUID.randomUUID();
+        nextRows.set(List.of(row(id, "BillingPaymentFailed", """
+                {"toEmail":"owner@example.com","fullName":"Ada","kind":"PAST_DUE","graceDays":7}
+                """, 0)));
+
+        worker.processBatch();
+
+        verify(emailService).sendBillingPaymentProblem(
+                "owner@example.com",
+                "Ada",
+                BillingPaymentEmailComposer.KIND_PAST_DUE,
+                7);
+        verify(emailSendLogService).logSent(
+                isNull(),
+                eq("owner@example.com"),
+                eq("BILLING_PAYMENT_FAILED"),
+                eq("Your Mesaro payment failed"),
+                eq("USER"),
+                eq(9L)
+        );
+        verify(jdbcTemplate).update(
+                org.mockito.ArgumentMatchers.contains("SET processed_at = ?"),
+                eq(Timestamp.from(NOW)),
+                eq(id)
+        );
+    }
+
     private void workerProcess(OutboxWorker.OutboxRow row) {
         nextRows.set(List.of(row));
         worker.processBatch();
     }
 
     private OutboxWorker.OutboxRow row(UUID id, String eventType, String payload, int attempts) {
-        return new OutboxWorker.OutboxRow(id, "RESERVATION", 42L, eventType, payload, attempts);
+        return new OutboxWorker.OutboxRow(id, "RESERVATION", 9L, eventType, payload, attempts);
     }
 
     private String payload(ReservationEmailData data) throws Exception {

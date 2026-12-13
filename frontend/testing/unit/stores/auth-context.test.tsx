@@ -1,9 +1,10 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
-import { useContext, useEffect } from "react";
+import { useContext } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { AuthTokens } from "@/api/types";
+import { I18nProvider } from "@/i18n";
 import { ProtectedRoute } from "@/routes/ProtectedRoute";
 import { AuthProvider, AuthContext } from "@/stores/auth-context";
 import { getAccessToken } from "@/stores/auth-session";
@@ -28,14 +29,13 @@ function createJwt(payload: Record<string, unknown>) {
   return `${header}.${body}.signature`;
 }
 
-function TokenSetter({ tokens }: { tokens: AuthTokens }) {
+function ApplyTokens({ tokens }: { tokens: AuthTokens }) {
   const auth = useContext(AuthContext);
-
-  useEffect(() => {
-    auth?.setAuthTokens(tokens);
-  }, [auth, tokens]);
-
-  return null;
+  return (
+    <button type="button" onClick={() => auth?.setAuthTokens(tokens)}>
+      Apply tokens
+    </button>
+  );
 }
 
 describe("AuthProvider", () => {
@@ -52,21 +52,23 @@ describe("AuthProvider", () => {
 
   it("redirects to login when not authenticated", async () => {
     render(
-      <MemoryRouter initialEntries={["/secure"]}>
-        <AuthProvider>
-          <Routes>
-            <Route path="/login" element={<div>Login Page</div>} />
-            <Route
-              path="/secure"
-              element={
-                <ProtectedRoute>
-                  <div>Secure Page</div>
-                </ProtectedRoute>
-              }
-            />
-          </Routes>
-        </AuthProvider>
-      </MemoryRouter>
+      <I18nProvider>
+        <MemoryRouter initialEntries={["/secure"]}>
+          <AuthProvider>
+            <Routes>
+              <Route path="/login" element={<div>Login Page</div>} />
+              <Route
+                path="/secure"
+                element={
+                  <ProtectedRoute>
+                    <div>Secure Page</div>
+                  </ProtectedRoute>
+                }
+              />
+            </Routes>
+          </AuthProvider>
+        </MemoryRouter>
+      </I18nProvider>
     );
 
     expect(await screen.findByText("Login Page")).toBeInTheDocument();
@@ -86,16 +88,20 @@ describe("AuthProvider", () => {
     };
 
     render(
-      <MemoryRouter>
-        <AuthProvider>
-          <TokenSetter tokens={tokens} />
-        </AuthProvider>
-      </MemoryRouter>
+      <I18nProvider>
+        <MemoryRouter>
+          <AuthProvider>
+            <ApplyTokens tokens={tokens} />
+          </AuthProvider>
+        </MemoryRouter>
+      </I18nProvider>
     );
 
-    await waitFor(() => {
-      expect(getAccessToken()).toBe(tokens.accessToken);
-    });
+    // Click after mount so the bootstrap effect has already run with an empty
+    // session. Applying tokens from an effect that depends on the auth value
+    // loops: setAuthTokens stores a new user object, which changes that value.
+    fireEvent.click(screen.getByRole("button", { name: "Apply tokens" }));
+    expect(getAccessToken()).toBe(tokens.accessToken);
 
     expect(localStorage.getItem("mesaro.refreshToken")).toBe("refresh-1");
     expect(localStorage.getItem("mesaro.accessToken")).toBeNull();
@@ -128,24 +134,25 @@ describe("AuthProvider", () => {
     });
 
     render(
-      <MemoryRouter>
-        <AuthProvider>
-          <TokenSetter tokens={initialTokens} />
-        </AuthProvider>
-      </MemoryRouter>
+      <I18nProvider>
+        <MemoryRouter>
+          <AuthProvider>
+            <ApplyTokens tokens={initialTokens} />
+          </AuthProvider>
+        </MemoryRouter>
+      </I18nProvider>
     );
 
-    await waitFor(() => {
-      expect(getAccessToken()).toBe(initialTokens.accessToken);
+    fireEvent.click(screen.getByRole("button", { name: "Apply tokens" }));
+    expect(getAccessToken()).toBe(initialTokens.accessToken);
+
+    // waitFor polls with setInterval. Under fake timers that interval never
+    // fires, so the worker spins until it exhausts the heap.
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1_500);
     });
 
-    act(() => {
-      vi.advanceTimersByTime(1_500);
-    });
-
-    await waitFor(() => {
-      expect(refreshMock).toHaveBeenCalledWith("refresh-before-expiry");
-    });
+    expect(refreshMock).toHaveBeenCalledWith("refresh-before-expiry");
   });
 
 });

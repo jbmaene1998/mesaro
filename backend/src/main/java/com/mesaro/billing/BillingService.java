@@ -10,7 +10,9 @@ import com.mesaro.audit.AuditService;
 import com.mesaro.common.exception.ConflictException;
 import com.mesaro.common.exception.ValidationException;
 import com.mesaro.common.exception.BillingAccessBlockedException;
+import com.mesaro.email.layout.BillingPaymentEmailComposer;
 import com.mesaro.infra.EmailService;
+import com.mesaro.outbox.OutboxService;
 import com.mesaro.restaurant.Restaurant;
 import com.mesaro.restaurant.RestaurantStatus;
 import com.mesaro.security.RestaurantRole;
@@ -27,9 +29,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -58,6 +63,7 @@ public class BillingService {
     private final UserRestaurantRepository userRestaurantRepository;
     private final UserAccountRepository userAccountRepository;
     private final EmailService emailService;
+    private final OutboxService outboxService;
     private final JdbcTemplate jdbcTemplate;
     private final AuditService auditService;
 
@@ -65,12 +71,14 @@ public class BillingService {
                           UserRestaurantRepository userRestaurantRepository,
                           UserAccountRepository userAccountRepository,
                           EmailService emailService,
+                          OutboxService outboxService,
                           JdbcTemplate jdbcTemplate,
                           AuditService auditService) {
         this.stripeService = stripeService;
         this.userRestaurantRepository = userRestaurantRepository;
         this.userAccountRepository = userAccountRepository;
         this.emailService = emailService;
+        this.outboxService = outboxService;
         this.jdbcTemplate = jdbcTemplate;
         this.auditService = auditService;
     }
@@ -88,13 +96,8 @@ public class BillingService {
         UserAccount owner = resolveOwnerForRestaurant(restaurant.getId());
 
         // Enforce owner trial expiry in real-time for guarded write operations.
-        if (owner.getBillingStatus() == SubscriptionStatus.TRIALING
-                && owner.getTrialEndsAt() != null
-                && owner.getTrialEndsAt().isBefore(Instant.now())) {
-            owner.setBillingStatus(SubscriptionStatus.CANCELED);
-            userAccountRepository.save(owner);
-            log.info("Trial expired in-request for owner {} — billing_status set to CANCELED", owner.getId());
-        }
+        // Reconcile with Stripe first so a paid subscription is never locked out.
+        cancelExpiredTrialIfUnpaid(owner, Instant.now());
 
         if (!ownerAllowsBillingAccess(owner, Instant.now())) {
             throw new BillingAccessBlockedException(
@@ -146,6 +149,9 @@ public class BillingService {
             owner.setStripeSubscriptionId(subscription.getId());
             SubscriptionStatus newStatus = mapStripeStatus(subscription.getStatus());
             owner.setBillingStatus(newStatus);
+            if (newStatus != SubscriptionStatus.CANCELED) {
+                owner.setBillingAccessUntil(null);
+            }
             applyPastDueTimestampTransition(owner, newStatus, Instant.now());
             owner.setMaxRestaurants(Math.max(1, resolveSubscriptionQuantity(subscription)));
             if (owner.getBillingStatus() == SubscriptionStatus.ACTIVE && owner.getTrialEndsAt() != null) {
@@ -246,17 +252,48 @@ public class BillingService {
         List<UserAccount> expired = userAccountRepository
                 .findByBillingStatusAndTrialEndsAtBefore(SubscriptionStatus.TRIALING, now);
         for (UserAccount owner : expired) {
-            owner.setBillingStatus(SubscriptionStatus.CANCELED);
+            cancelExpiredTrialIfUnpaid(owner, now);
+        }
+        finalizeExpiredCancellationAccess(now);
+    }
+
+    /**
+     * Sets TRIALING owners whose trial has ended to CANCELED only when Stripe has
+     * no live paid subscription. A Stripe error on an already-linked subscription
+     * skips cancellation so a paying owner is not locked out.
+     */
+    private void cancelExpiredTrialIfUnpaid(UserAccount owner, Instant now) {
+        if (owner.getBillingStatus() != SubscriptionStatus.TRIALING
+                || owner.getTrialEndsAt() == null
+                || !owner.getTrialEndsAt().isBefore(now)) {
+            return;
+        }
+        if (reconcileBeforeTrialCancel(owner, now)) {
+            return;
+        }
+        owner.setBillingStatus(SubscriptionStatus.CANCELED);
+        owner.setBillingAccessUntil(null);
+        userAccountRepository.save(owner);
+        log.info("Trial expired for owner {} — billing_status set to CANCELED", owner.getId());
+        auditService.record(
+                AuditEventType.BILLING_TRIAL_EXPIRED,
+                null,
+                owner.getId(),
+                owner.getId(),
+                "BILLING",
+                Map.of("billingStatus", SubscriptionStatus.CANCELED.name())
+        );
+    }
+
+    private void finalizeExpiredCancellationAccess(Instant now) {
+        List<UserAccount> expiredAccess = userAccountRepository
+                .findByBillingStatusAndBillingAccessUntilBefore(SubscriptionStatus.CANCELED, now);
+        for (UserAccount owner : expiredAccess) {
+            owner.setBillingAccessUntil(null);
+            owner.setStripeSubscriptionId(null);
+            owner.setMaxRestaurants(1);
             userAccountRepository.save(owner);
-            log.info("Trial expired for owner {} — billing_status set to CANCELED", owner.getId());
-            auditService.record(
-                    AuditEventType.BILLING_TRIAL_EXPIRED,
-                    null,
-                    owner.getId(),
-                    owner.getId(),
-                    "BILLING",
-                    Map.of("billingStatus", SubscriptionStatus.CANCELED.name())
-            );
+            log.info("Paid period ended for canceled owner {} — access closed", owner.getId());
         }
     }
 
@@ -285,35 +322,142 @@ public class BillingService {
 
     /**
      * Handles {@code checkout.session.completed}.
-     * Stores owner subscription ID, marks ACTIVE, ends trial, and syncs quota.
+     * Activates the owner only when Stripe reports the payment as paid, or the
+     * subscription itself is {@code active}. A completed session with a pending
+     * payment stores the subscription id and leaves the current status in place.
      */
     @Transactional
     public void handleCheckoutSessionCompleted(Session session) {
+        applyCheckoutSession(session, false, "checkout.session.completed");
+    }
+
+    /**
+     * Handles {@code checkout.session.async_payment_succeeded}.
+     * The event itself is Stripe confirming a delayed payment method succeeded.
+     */
+    @Transactional
+    public void handleCheckoutAsyncPaymentSucceeded(Session session) {
+        applyCheckoutSession(session, true, "checkout.session.async_payment_succeeded");
+    }
+
+    /**
+     * Handles {@code checkout.session.async_payment_failed}.
+     * Does not activate billing. Emails the owner so they can subscribe again.
+     */
+    @Transactional
+    public void handleCheckoutAsyncPaymentFailed(Session session) {
+        String customerId = session.getCustomer();
+        Optional<UserAccount> ownerOpt = userAccountRepository.findByStripeCustomerId(customerId);
+        if (ownerOpt.isEmpty()) {
+            log.warn("checkout.session.async_payment_failed: no owner for Stripe customer {}", customerId);
+            return;
+        }
+        UserAccount owner = ownerOpt.get();
+        String subscriptionId = session.getSubscription();
+        if (subscriptionId != null && !subscriptionId.isBlank()) {
+            owner.setStripeSubscriptionId(subscriptionId);
+        }
+        userAccountRepository.save(owner);
+        log.warn("Checkout async payment failed for owner {} session {}", owner.getId(), session.getId());
+        auditService.record(
+                AuditEventType.BILLING_INVOICE_FAILED,
+                null,
+                owner.getId(),
+                owner.getId(),
+                "BILLING",
+                Map.of(
+                        "billingStatus", owner.getBillingStatus().name(),
+                        "source", "checkout.session.async_payment_failed"
+                )
+        );
+        String reference = session.getId() != null ? session.getId() : "owner-" + owner.getId();
+        enqueueCheckoutFailedEmail(owner, reference);
+    }
+
+    private void applyCheckoutSession(Session session, boolean paymentConfirmedByEvent, String source) {
         String customerId = session.getCustomer();
         String subscriptionId = session.getSubscription();
 
         Optional<UserAccount> ownerOpt = userAccountRepository.findByStripeCustomerId(customerId);
         if (ownerOpt.isEmpty()) {
-            log.warn("checkout.session.completed: no owner found for Stripe customer {}", customerId);
+            log.warn("{}: no owner found for Stripe customer {}", source, customerId);
             return;
         }
         UserAccount owner = ownerOpt.get();
-        owner.setStripeSubscriptionId(subscriptionId);
+        if (subscriptionId != null && !subscriptionId.isBlank()) {
+            owner.setStripeSubscriptionId(subscriptionId);
+        }
+
+        boolean paid = paymentConfirmedByEvent || isCheckoutPaymentConfirmed(session);
+        if (!paid) {
+            userAccountRepository.save(owner);
+            log.info("Checkout for owner {} stored subscription {} without activating; payment_status={}",
+                    owner.getId(), subscriptionId, session.getPaymentStatus());
+            auditService.record(
+                    AuditEventType.BILLING_SUBSCRIPTION_UPDATED,
+                    null,
+                    owner.getId(),
+                    owner.getId(),
+                    "BILLING",
+                    Map.of(
+                            "billingStatus", owner.getBillingStatus().name(),
+                            "source", source,
+                            "paymentStatus", session.getPaymentStatus() == null ? "unknown" : session.getPaymentStatus()
+                    )
+            );
+            return;
+        }
+
+        activatePaidOwner(owner, subscriptionId, source);
+    }
+
+    private void activatePaidOwner(UserAccount owner, String subscriptionId, String source) {
+        String auditType = source != null && source.startsWith("invoice.payment_succeeded")
+                ? AuditEventType.BILLING_INVOICE_PAID
+                : AuditEventType.BILLING_SUBSCRIPTION_UPDATED;
+        if (subscriptionId != null && !subscriptionId.isBlank()) {
+            owner.setStripeSubscriptionId(subscriptionId);
+        }
         owner.setBillingStatus(SubscriptionStatus.ACTIVE);
         owner.setTrialEndsAt(Instant.now());
         owner.setPastDueSince(null);
+        owner.setBillingAccessUntil(null);
         userAccountRepository.save(owner);
-        log.info("Owner {} subscription activated: {}", owner.getId(), subscriptionId);
+        log.info("Owner {} subscription activated via {} ({})", owner.getId(), source, subscriptionId);
         auditService.record(
-                AuditEventType.BILLING_SUBSCRIPTION_UPDATED,
+                auditType,
                 null,
                 owner.getId(),
                 owner.getId(),
                 "BILLING",
-                Map.of("billingStatus", SubscriptionStatus.ACTIVE.name(), "source", "checkout.session.completed")
+                Map.of("billingStatus", SubscriptionStatus.ACTIVE.name(), "source", source)
         );
+        if (owner.getStripeSubscriptionId() != null && !owner.getStripeSubscriptionId().isBlank()) {
+            syncOwnerQuotaFromStripe(owner, owner.getStripeSubscriptionId());
+        }
+    }
 
-        syncOwnerQuotaFromStripe(owner, subscriptionId);
+    /**
+     * True when the Checkout session is paid, or the linked subscription is active
+     * (Stripe only moves a subscription to {@code active} after the invoice is paid).
+     */
+    private boolean isCheckoutPaymentConfirmed(Session session) {
+        if (session != null && "paid".equalsIgnoreCase(session.getPaymentStatus())) {
+            return true;
+        }
+        if (session == null) {
+            return false;
+        }
+        String subscriptionId = session.getSubscription();
+        if (subscriptionId == null || subscriptionId.isBlank()) {
+            return false;
+        }
+        try {
+            Subscription subscription = stripeService.retrieveSubscription(subscriptionId);
+            return subscription != null && "active".equalsIgnoreCase(subscription.getStatus());
+        } catch (StripeException e) {
+            throw new RuntimeException("Failed to confirm checkout payment with Stripe", e);
+        }
     }
 
     /**
@@ -331,9 +475,20 @@ public class BillingService {
         }
 
         UserAccount owner = ownerOpt.get();
+        if (isIncompleteStripeStatus(subscription.getStatus())) {
+            applyIncompleteSubscription(owner, subscription, "customer.subscription.updated");
+            return;
+        }
+        if ("canceled".equalsIgnoreCase(subscription.getStatus())) {
+            applyCancellation(owner, subscription, Instant.now(), "customer.subscription.updated",
+                    AuditEventType.BILLING_SUBSCRIPTION_UPDATED);
+            return;
+        }
+
         SubscriptionStatus newStatus = mapStripeStatus(subscription.getStatus());
         owner.setBillingStatus(newStatus);
         owner.setStripeSubscriptionId(subscription.getId());
+        owner.setBillingAccessUntil(null);
         applyPastDueTimestampTransition(owner, newStatus, Instant.now());
         if (newStatus == SubscriptionStatus.ACTIVE && owner.getTrialEndsAt() != null) {
             owner.setTrialEndsAt(Instant.now());
@@ -360,7 +515,7 @@ public class BillingService {
         String subscriptionId = owner.getStripeSubscriptionId();
         if (subscriptionId != null && !subscriptionId.isBlank()) {
             try {
-                stripeService.cancelSubscriptionAtPeriodEnd(subscriptionId);
+                stripeService.cancelSubscriptionImmediately(subscriptionId);
                 log.info("Canceled Stripe subscription {} for deleted owner {}", subscriptionId, owner.getId());
             } catch (StripeException ex) {
                 log.warn(
@@ -376,6 +531,7 @@ public class BillingService {
         owner.setStripeSubscriptionId(null);
         owner.setStripeCustomerId(null);
         owner.setPastDueSince(null);
+        owner.setBillingAccessUntil(null);
         owner.setMaxRestaurants(1);
         auditService.record(
                 AuditEventType.BILLING_SUBSCRIPTION_DELETED,
@@ -402,19 +558,8 @@ public class BillingService {
         }
 
         UserAccount owner = ownerOpt.get();
-        owner.setBillingStatus(SubscriptionStatus.CANCELED);
-        owner.setStripeSubscriptionId(null);
-        owner.setMaxRestaurants(1);
-        userAccountRepository.save(owner);
-        log.info("Owner {} subscription canceled; quota reset to 1", owner.getId());
-        auditService.record(
-                AuditEventType.BILLING_SUBSCRIPTION_DELETED,
-                null,
-                owner.getId(),
-                owner.getId(),
-                "BILLING",
-                Map.of("billingStatus", SubscriptionStatus.CANCELED.name())
-        );
+        applyCancellation(owner, subscription, Instant.now(), "customer.subscription.deleted",
+                AuditEventType.BILLING_SUBSCRIPTION_DELETED);
     }
 
     /**
@@ -432,10 +577,36 @@ public class BillingService {
 
         UserAccount owner = ownerOpt.get();
         Instant now = Instant.now();
-        owner.setBillingStatus(SubscriptionStatus.PAST_DUE);
-        if (owner.getPastDueSince() == null) {
-            owner.setPastDueSince(now);
+        String subscriptionId = invoice.getSubscription();
+        if (subscriptionId != null && !subscriptionId.isBlank()) {
+            owner.setStripeSubscriptionId(subscriptionId);
         }
+
+        // A declined first invoice must not open the past-due grace window.
+        // That grace is for a subscription that was already paid.
+        if ("subscription_create".equals(invoice.getBillingReason())
+                && owner.getBillingStatus() == SubscriptionStatus.TRIALING) {
+            userAccountRepository.save(owner);
+            log.warn("Owner {} first invoice payment failed — subscription not activated", owner.getId());
+            auditService.record(
+                    AuditEventType.BILLING_INVOICE_FAILED,
+                    null,
+                    owner.getId(),
+                    owner.getId(),
+                    "BILLING",
+                    Map.of(
+                            "billingStatus", owner.getBillingStatus().name(),
+                            "source", "invoice.payment_failed",
+                            "billingReason", "subscription_create"
+                    )
+            );
+            String reference = invoice.getId() != null ? invoice.getId() : "owner-" + owner.getId();
+            enqueueCheckoutFailedEmail(owner, reference);
+            return;
+        }
+
+        owner.setBillingStatus(SubscriptionStatus.PAST_DUE);
+        applyPastDueTimestampTransition(owner, SubscriptionStatus.PAST_DUE, now);
         userAccountRepository.save(owner);
         log.warn("Owner {} payment failed — billing_status set to PAST_DUE", owner.getId());
         auditService.record(
@@ -453,31 +624,24 @@ public class BillingService {
      */
     @Transactional
     public void handleInvoicePaymentSucceeded(Invoice invoice) {
-        String customerId = invoice.getCustomer();
-        if ("subscription_create".equals(invoice.getBillingReason())) {
+        if (!invoiceIsPaid(invoice)) {
+            log.info("invoice.payment_succeeded ignored; invoice {} is not paid", invoice.getId());
             return;
         }
+        String customerId = invoice.getCustomer();
         Optional<UserAccount> ownerOpt = userAccountRepository.findByStripeCustomerId(customerId);
         if (ownerOpt.isEmpty()) {
+            log.warn("invoice.payment_succeeded: no owner for customer {}", customerId);
             return;
         }
 
         UserAccount owner = ownerOpt.get();
-        if (owner.getBillingStatus() == SubscriptionStatus.PAST_DUE
-                || owner.getBillingStatus() == SubscriptionStatus.UNPAID) {
-            owner.setBillingStatus(SubscriptionStatus.ACTIVE);
-            owner.setPastDueSince(null);
-            userAccountRepository.save(owner);
-            log.info("Owner {} payment recovered — billing_status set to ACTIVE", owner.getId());
-            auditService.record(
-                    AuditEventType.BILLING_INVOICE_PAID,
-                    null,
-                    owner.getId(),
-                    owner.getId(),
-                    "BILLING",
-                    Map.of("billingStatus", SubscriptionStatus.ACTIVE.name())
-            );
+        String subscriptionId = invoice.getSubscription();
+        String source = "invoice.payment_succeeded";
+        if (invoice.getBillingReason() != null && !invoice.getBillingReason().isBlank()) {
+            source = source + ":" + invoice.getBillingReason();
         }
+        activatePaidOwner(owner, subscriptionId, source);
     }
 
     // -------------------------------------------------------------------------
@@ -567,14 +731,17 @@ public class BillingService {
                 userAccountRepository.save(owner);
             }
 
-            if (session.getSubscription() == null || session.getSubscription().isBlank()) {
-                // Fallback: reconcile via customer subscriptions if Stripe did not
-                // populate the subscription field on this session retrieval.
-                reconcileOwnerFromStripe(owner);
-                if (owner.getStripeSubscriptionId() == null || owner.getStripeSubscriptionId().isBlank()) {
-                    throw new IllegalStateException("Checkout session is not completed yet");
+            if (!isCheckoutPaymentConfirmed(session)) {
+                if (session.getSubscription() != null && !session.getSubscription().isBlank()) {
+                    owner.setStripeSubscriptionId(session.getSubscription());
+                    userAccountRepository.save(owner);
+                } else {
+                    reconcileOwnerFromStripe(owner);
                 }
-                return;
+                throw new ValidationException(
+                        "Stripe has not confirmed this payment yet. "
+                                + "If you used a delayed payment method, billing stays inactive until the payment succeeds."
+                );
             }
 
             handleCheckoutSessionCompleted(session);
@@ -633,7 +800,8 @@ public class BillingService {
                 owner.getStripeSubscriptionId(),
                 ownerAllowsBillingAccess(owner, Instant.now()),
                 Math.max(1, owner.getMaxRestaurants()),
-                activeRestaurantCount
+                activeRestaurantCount,
+                owner.getBillingAccessUntil()
         );
     }
 
@@ -647,9 +815,20 @@ public class BillingService {
                 return;
             }
 
+            if (isIncompleteStripeStatus(subscription.getStatus())) {
+                applyIncompleteSubscription(owner, subscription, null);
+                return;
+            }
+            if ("canceled".equalsIgnoreCase(subscription.getStatus())) {
+                applyCancellation(owner, subscription, Instant.now(), "stripe-reconcile",
+                        AuditEventType.BILLING_SUBSCRIPTION_UPDATED);
+                return;
+            }
+
             owner.setStripeSubscriptionId(subscription.getId());
             SubscriptionStatus reconciledStatus = mapStripeStatus(subscription.getStatus());
             owner.setBillingStatus(reconciledStatus);
+            owner.setBillingAccessUntil(null);
             applyPastDueTimestampTransition(owner, reconciledStatus, Instant.now());
             if (owner.getBillingStatus() == SubscriptionStatus.ACTIVE && owner.getTrialEndsAt() != null) {
                 owner.setTrialEndsAt(Instant.now());
@@ -667,6 +846,10 @@ public class BillingService {
      */
     boolean ownerAllowsBillingAccess(UserAccount owner, Instant now) {
         SubscriptionStatus status = owner.getBillingStatus();
+        if (status == SubscriptionStatus.CANCELED) {
+            Instant until = owner.getBillingAccessUntil();
+            return until != null && now.isBefore(until);
+        }
         if (!status.allowsAccess()) {
             return false;
         }
@@ -685,6 +868,7 @@ public class BillingService {
             owner.setPastDueSince(null);
         } else if (newStatus == SubscriptionStatus.PAST_DUE && owner.getPastDueSince() == null) {
             owner.setPastDueSince(now);
+            enqueuePastDueEmail(owner, now);
         }
     }
 
@@ -738,6 +922,10 @@ public class BillingService {
         if (owner.getStripeSubscriptionId() == null || owner.getStripeSubscriptionId().isBlank()) {
             return false;
         }
+        if (owner.getBillingStatus() == SubscriptionStatus.CANCELED
+                && hasRemainingPaidAccess(owner, Instant.now())) {
+            return true;
+        }
         SubscriptionStatus status = owner.getBillingStatus();
         return status == SubscriptionStatus.ACTIVE
                 || status == SubscriptionStatus.PAST_DUE
@@ -759,6 +947,10 @@ public class BillingService {
     }
 
     private SubscriptionStatus mapStripeStatus(String stripeStatus) {
+        if (stripeStatus == null) {
+            log.warn("Stripe subscription status was null");
+            return SubscriptionStatus.PAST_DUE;
+        }
         return switch (stripeStatus) {
             case "active" -> SubscriptionStatus.ACTIVE;
             case "trialing" -> SubscriptionStatus.TRIALING;
@@ -766,10 +958,247 @@ public class BillingService {
             case "canceled" -> SubscriptionStatus.CANCELED;
             case "unpaid" -> SubscriptionStatus.UNPAID;
             case "paused" -> SubscriptionStatus.PAUSED;
+            // First invoice never collected. Must not use the past-due grace window.
+            case "incomplete", "incomplete_expired" -> SubscriptionStatus.UNPAID;
             default -> {
                 log.warn("Unrecognised Stripe subscription status: {}", stripeStatus);
                 yield SubscriptionStatus.PAST_DUE;
             }
         };
+    }
+
+    private boolean invoiceIsPaid(Invoice invoice) {
+        if (invoice == null) {
+            return false;
+        }
+        if (Boolean.TRUE.equals(invoice.getPaid())) {
+            return true;
+        }
+        return "paid".equalsIgnoreCase(invoice.getStatus());
+    }
+
+    private boolean isIncompleteStripeStatus(String stripeStatus) {
+        return "incomplete".equalsIgnoreCase(stripeStatus)
+                || "incomplete_expired".equalsIgnoreCase(stripeStatus);
+    }
+
+    private boolean hasRemainingPaidAccess(UserAccount owner, Instant now) {
+        Instant until = owner.getBillingAccessUntil();
+        return until != null && until.isAfter(now);
+    }
+
+    /**
+     * @return true when the expired trial must not be flipped to a hard cancel
+     */
+    private boolean reconcileBeforeTrialCancel(UserAccount owner, Instant now) {
+        boolean hasCustomer = owner.getStripeCustomerId() != null && !owner.getStripeCustomerId().isBlank();
+        boolean hasSubscription = owner.getStripeSubscriptionId() != null && !owner.getStripeSubscriptionId().isBlank();
+        if (!hasCustomer && !hasSubscription) {
+            return false;
+        }
+        try {
+            Subscription subscription = resolveCurrentOwnerSubscription(owner);
+            if (subscription == null || subscription.getStatus() == null) {
+                return false;
+            }
+            String status = subscription.getStatus();
+            if ("active".equalsIgnoreCase(status)) {
+                adoptLivePaidSubscription(owner, subscription, now);
+                return true;
+            }
+            if ("past_due".equalsIgnoreCase(status)) {
+                owner.setStripeSubscriptionId(subscription.getId());
+                owner.setBillingStatus(SubscriptionStatus.PAST_DUE);
+                owner.setBillingAccessUntil(null);
+                applyPastDueTimestampTransition(owner, SubscriptionStatus.PAST_DUE, now);
+                owner.setMaxRestaurants(Math.max(1, resolveSubscriptionQuantity(subscription)));
+                userAccountRepository.save(owner);
+                log.info("Trial expiry kept owner {} on PAST_DUE from Stripe subscription {}",
+                        owner.getId(), subscription.getId());
+                auditService.record(
+                        AuditEventType.BILLING_SUBSCRIPTION_UPDATED,
+                        null,
+                        owner.getId(),
+                        owner.getId(),
+                        "BILLING",
+                        Map.of(
+                                "billingStatus", SubscriptionStatus.PAST_DUE.name(),
+                                "source", "trial-expiry-reconcile"
+                        )
+                );
+                return true;
+            }
+            Instant periodEnd = paidPeriodEnd(subscription);
+            if ("canceled".equalsIgnoreCase(status) && periodEnd != null && periodEnd.isAfter(now)) {
+                applyCancellation(owner, subscription, now, "trial-expiry-reconcile",
+                        AuditEventType.BILLING_SUBSCRIPTION_UPDATED);
+                return true;
+            }
+            return false;
+        } catch (StripeException e) {
+            log.warn("Stripe reconcile failed during trial expiry for owner {}: {}",
+                    owner.getId(), e.getMessage());
+            // A linked subscription may already be paid. Do not lock the owner out
+            // when Stripe cannot be reached.
+            return hasSubscription;
+        }
+    }
+
+    private void adoptLivePaidSubscription(UserAccount owner, Subscription subscription, Instant now) {
+        owner.setStripeSubscriptionId(subscription.getId());
+        owner.setBillingStatus(SubscriptionStatus.ACTIVE);
+        owner.setPastDueSince(null);
+        owner.setBillingAccessUntil(null);
+        if (owner.getTrialEndsAt() != null) {
+            owner.setTrialEndsAt(now);
+        }
+        owner.setMaxRestaurants(Math.max(1, resolveSubscriptionQuantity(subscription)));
+        userAccountRepository.save(owner);
+        log.info("Trial expiry skipped for owner {} — Stripe subscription {} is active",
+                owner.getId(), subscription.getId());
+        auditService.record(
+                AuditEventType.BILLING_SUBSCRIPTION_UPDATED,
+                null,
+                owner.getId(),
+                owner.getId(),
+                "BILLING",
+                Map.of(
+                        "billingStatus", SubscriptionStatus.ACTIVE.name(),
+                        "source", "trial-expiry-reconcile"
+                )
+        );
+    }
+
+    private void applyIncompleteSubscription(UserAccount owner, Subscription subscription, String auditSource) {
+        if (subscription.getId() != null && !subscription.getId().isBlank()) {
+            owner.setStripeSubscriptionId(subscription.getId());
+        }
+        if (owner.getBillingStatus() != SubscriptionStatus.TRIALING) {
+            owner.setBillingStatus(SubscriptionStatus.UNPAID);
+            owner.setBillingAccessUntil(null);
+        }
+        userAccountRepository.save(owner);
+        log.info("Owner {} Stripe subscription {} is {} — not activated",
+                owner.getId(), subscription.getId(), subscription.getStatus());
+        if (auditSource != null) {
+            auditService.record(
+                    AuditEventType.BILLING_SUBSCRIPTION_UPDATED,
+                    null,
+                    owner.getId(),
+                    owner.getId(),
+                    "BILLING",
+                    Map.of(
+                            "billingStatus", owner.getBillingStatus().name(),
+                            "source", auditSource,
+                            "stripeStatus", subscription.getStatus() == null ? "unknown" : subscription.getStatus()
+                    )
+            );
+        }
+    }
+
+    /**
+     * Customer cancellation keeps access until {@code current_period_end} when that
+     * instant is still in the future. Terms: access continues until the end of the
+     * current billing period.
+     */
+    private void applyCancellation(UserAccount owner,
+                                   Subscription subscription,
+                                   Instant now,
+                                   String source,
+                                   String auditEventType) {
+        Instant periodEnd = paidPeriodEnd(subscription);
+        Instant previousUntil = owner.getBillingAccessUntil();
+        SubscriptionStatus previousStatus = owner.getBillingStatus();
+        boolean keepAccess = periodEnd != null && periodEnd.isAfter(now);
+
+        owner.setBillingStatus(SubscriptionStatus.CANCELED);
+        owner.setPastDueSince(null);
+        if (keepAccess) {
+            owner.setBillingAccessUntil(periodEnd);
+            if (subscription.getId() != null && !subscription.getId().isBlank()) {
+                owner.setStripeSubscriptionId(subscription.getId());
+            }
+            log.info("Owner {} subscription canceled; access continues until {}", owner.getId(), periodEnd);
+        } else {
+            owner.setBillingAccessUntil(null);
+            owner.setStripeSubscriptionId(null);
+            owner.setMaxRestaurants(1);
+            log.info("Owner {} subscription canceled; paid period already ended", owner.getId());
+        }
+        userAccountRepository.save(owner);
+
+        boolean changed = previousStatus != SubscriptionStatus.CANCELED
+                || !Objects.equals(previousUntil, owner.getBillingAccessUntil());
+        if (!changed && "stripe-reconcile".equals(source)) {
+            return;
+        }
+        auditService.record(
+                auditEventType,
+                null,
+                owner.getId(),
+                owner.getId(),
+                "BILLING",
+                Map.of(
+                        "billingStatus", SubscriptionStatus.CANCELED.name(),
+                        "source", source,
+                        "accessUntil", keepAccess ? periodEnd.toString() : ""
+                )
+        );
+    }
+
+    private Instant paidPeriodEnd(Subscription subscription) {
+        if (subscription == null || subscription.getCurrentPeriodEnd() == null) {
+            return null;
+        }
+        long epochSeconds = subscription.getCurrentPeriodEnd();
+        if (epochSeconds <= 0) {
+            return null;
+        }
+        return Instant.ofEpochSecond(epochSeconds);
+    }
+
+    private void enqueuePastDueEmail(UserAccount owner, Instant now) {
+        String day = LocalDate.ofInstant(now, ZoneOffset.UTC).toString();
+        enqueueBillingPaymentProblem(
+                owner,
+                BillingPaymentEmailComposer.KIND_PAST_DUE,
+                (int) PAST_DUE_GRACE_PERIOD.toDays(),
+                dedupKey("billing-past-due-" + owner.getId() + "-" + day)
+        );
+    }
+
+    private void enqueueCheckoutFailedEmail(UserAccount owner, String reference) {
+        String safeRef = reference == null || reference.isBlank() ? "owner-" + owner.getId() : reference;
+        enqueueBillingPaymentProblem(
+                owner,
+                BillingPaymentEmailComposer.KIND_CHECKOUT_FAILED,
+                0,
+                dedupKey("billing-checkout-failed-" + safeRef)
+        );
+    }
+
+    private void enqueueBillingPaymentProblem(UserAccount owner, String kind, int graceDays, String dedupKey) {
+        if (owner.getId() == null) {
+            log.warn("Skipping billing payment email — owner id is missing");
+            return;
+        }
+        if (owner.getEmail() == null || owner.getEmail().isBlank()) {
+            log.warn("Skipping billing payment email for owner {} — no email address", owner.getId());
+            return;
+        }
+        outboxService.enqueue(
+                "BILLING",
+                owner.getId(),
+                BillingPaymentProblemEmail.EVENT_TYPE,
+                new BillingPaymentProblemEmail(owner.getEmail(), owner.getFullName(), kind, graceDays),
+                dedupKey
+        );
+    }
+
+    private String dedupKey(String raw) {
+        if (raw == null) {
+            return "billing-payment-problem";
+        }
+        return raw.length() <= 128 ? raw : raw.substring(0, 128);
     }
 }

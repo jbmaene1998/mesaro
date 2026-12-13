@@ -9,7 +9,7 @@
 
 Parent overview: [../README.md](../README.md)
 
-> The 2026-10-09 probe table is **historical**. Phase 0–2 fixed STAFF RBAC, billing gate, webhook durability, seed quota, and select/accept-invite. Current company scores: [../README.md](../README.md).
+> The 2026-10-09 probe table is **historical**. Phase 0–2 fixed STAFF RBAC, billing gate, webhook durability, seed quota, and select/accept-invite. Percentages below are the 2026-10-12 snapshot, not a current launch score. Repo layout and CI: [../README.md](../README.md).
 
 ---
 
@@ -47,7 +47,7 @@ See doctrine “Explicitly out of scope” and 2026-10-09 decision log.
 
 The backend is a **strong multi-tenant booking API**: holds, DST-aware availability, overlap guards, RBAC (STAFF floor autonomy), Stripe owner billing with durable webhooks, guest billing gate, GDPR retention, outbox email, audit logging, and serious concurrency tests. Prod fail-fast for insecure secrets / log email is implemented.
 
-**Remaining for unsupervised paid scale:** real email smoke, PAST_DUE/dunning policy, active GitHub Actions (workflows parked), VPS cutover + TLS/backups, counsel/legal entity.
+**Remaining for unsupervised paid scale (as of this snapshot):** real email smoke, PAST_DUE/dunning policy, VPS cutover + TLS/backups, counsel/legal entity. GitHub Actions for backend tests, frontend unit tests, and Playwright are active under `.github/workflows/`.
 
 **Scores (2026-10-12):** booking ~90% · floor RBAC ~85% · monetization ~80% · security/compliance ~75% · ops ~55% · **vision fit ~75%**
 
@@ -93,7 +93,7 @@ The backend is a **strong multi-tenant booking API**: holds, DST-aware availabil
 | **billing / Stripe** | Partial / Risky | `BillingService`, `StripeWebhookController` | Critical retry bug; guest path ungated |
 | **gdpr** | Partial | retention + purge | **No DSAR export API** |
 | **audit** | Done | `AuditService`, event types | Redaction + GDPR delete |
-| **outbox** | Partial | `OutboxWorker` | `ReservationConfirmed` real; others log-only |
+| **outbox** | Partial | `OutboxWorker` | `ReservationConfirmed` and `BillingPaymentFailed` send email; unknown types warn |
 | **email** | Partial | default `LoggingEmailService` | Must set `EMAIL_PROVIDER` |
 | **ratelimit** | Done | Redis token bucket | `/api/admin.*` group rarely matches real paths |
 | **logging / health** | Partial | ES publisher, Actuator `:9090` | Soft-fail ES |
@@ -129,7 +129,7 @@ STAFF cancel/switch + STAFF self-vacation create aligned with doctrine.
 
 ### P2 — Outbox incomplete
 
-`OutboxWorker`: `ReservationConfirmed` sends email. Unknown types log `OUTBOX_UNKNOWN_EVENT` and are marked processed. Failures retry with exponential backoff (about 1 minute, doubling to a 4-hour cap, ±20% jitter, 10 attempts, ~8 hours) and then log `OUTBOX_DEAD_LETTER`. A worker holds `FOR UPDATE SKIP LOCKED` for the send. No replay API.
+`OutboxWorker`: `ReservationConfirmed` and `BillingPaymentFailed` send email. Unknown types log `OUTBOX_UNKNOWN_EVENT` and are marked processed. Failures retry with exponential backoff (about 1 minute, doubling to a 4-hour cap, ±20% jitter, 10 attempts, ~8 hours) and then log `OUTBOX_DEAD_LETTER`. A worker holds `FOR UPDATE SKIP LOCKED` for the send. No replay API.
 
 ### P2 — Token denylist fail-open
 
@@ -239,8 +239,8 @@ Residual: trigger-based overlap is race-resistant under row locks but needs cont
 
 | Item | State |
 |------|-------|
-| Backend CI (`mvn test` + Testcontainers) | **Authored, parked** at `.github/ci-parked/backend-ci.yml` |
-| E2E CI backend startup | **Authored, parked** at `.github/ci-parked/e2e.yml` (starts API) |
+| Backend CI (`mvn test` + Testcontainers) | **Active** at `.github/workflows/backend-ci.yml` |
+| E2E CI backend startup | **Active** at `.github/workflows/e2e.yml` (starts API, then Playwright) |
 | HTTPS / reverse proxy docs | Present — [../deploy-hostinger-vps.md](../deploy-hostinger-vps.md), Caddyfiles |
 | Backups / PITR | Not defined |
 | Monitoring alerts | Prometheus endpoint only; no alert rules |
