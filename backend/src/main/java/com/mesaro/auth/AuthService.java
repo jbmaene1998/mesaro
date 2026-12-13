@@ -3,6 +3,9 @@ package com.mesaro.auth;
 import com.mesaro.audit.AuditEventType;
 import com.mesaro.audit.AuditService;
 import com.mesaro.billing.BillingService;
+import com.mesaro.billing.vat.SignupTaxCheck;
+import com.mesaro.billing.vat.VatProfileService;
+import com.mesaro.billing.vat.VatValidationStatus;
 import com.mesaro.common.exception.ConflictException;
 import com.mesaro.common.exception.EmailNotVerifiedException;
 import com.mesaro.common.exception.NotFoundException;
@@ -63,6 +66,7 @@ public class AuthService {
     private final EmailVerificationService emailVerificationService;
     private final AuditService auditService;
     private final TokenDenylistService tokenDenylistService;
+    private final VatProfileService vatProfileService;
     private final long refreshTokenTtlDays;
 
     public AuthService(UserAccountRepository userAccountRepository,
@@ -82,6 +86,7 @@ public class AuthService {
                        EmailVerificationService emailVerificationService,
                        AuditService auditService,
                        TokenDenylistService tokenDenylistService,
+                       VatProfileService vatProfileService,
                        @Value("${app.security.jwt.refresh-token-ttl-days}") long refreshTokenTtlDays) {
         this.userAccountRepository = userAccountRepository;
         this.userRestaurantRepository = userRestaurantRepository;
@@ -100,6 +105,7 @@ public class AuthService {
         this.emailVerificationService = emailVerificationService;
         this.auditService = auditService;
         this.tokenDenylistService = tokenDenylistService;
+        this.vatProfileService = vatProfileService;
         this.refreshTokenTtlDays = refreshTokenTtlDays;
     }
 
@@ -153,11 +159,14 @@ public class AuthService {
             throw new ConflictException("Account with this email already exists", "email");
         }
         try {
+            SignupTaxCheck taxCheck = vatProfileService.evaluateSignup(
+                    request.billingCountry(), request.vatNumber());
             UserAccount user = new UserAccount(normalizedEmail, passwordEncoder.encode(request.password()));
             user.markEmailUnverified();
             user.setFullName(trimToNull(request.ownerName()));
             user.setPhone(trimToNull(request.ownerPhone()));
             UserAccount savedUser = userAccountRepository.save(user);
+            vatProfileService.recordSignup(savedUser, taxCheck);
             emailVerificationService.sendVerification(savedUser);
             auditAuthEvent(AuditEventType.USER_REGISTERED, savedUser.getId(), savedUser.getEmail(),
                     Map.of("outcome", "SUCCESS", "verificationRequired", true));
@@ -378,6 +387,13 @@ public class AuthService {
         user.setPhone(null);
         user.setPasswordHash(passwordEncoder.encode("deleted-" + UUID.randomUUID()));
         user.setEmail("deleted-user-" + userId + "@anonymized.invalid");
+        user.setBillingCountry(null);
+        user.setBillingLegalName(null);
+        user.setBillingAddressLine(null);
+        user.setBillingCity(null);
+        user.setBillingPostalCode(null);
+        user.setVatNumber(null);
+        user.setVatValidationStatus(VatValidationStatus.NONE);
         userAccountRepository.save(user);
 
         log.info("Soft deleted account for user {}", userId);

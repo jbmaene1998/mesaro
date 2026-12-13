@@ -750,7 +750,7 @@ const COPY = {
     localeLabel: "Locale",
     billing: "Billing",
     createRestaurant: "Create restaurant",
-    increaseCapacity: "Add restaurant seat (+€49.99/mo)",
+    increaseCapacity: "Add restaurant seat (+€49.99 excl. VAT/mo)",
     capacityIncreased: "Restaurant capacity increased. You can create another location now.",
     quotaExceeded: "You have reached your restaurant limit. Add a seat to your subscription (Upgrade +1 on Billing, or use the button below), then create the new location."
   },
@@ -820,7 +820,7 @@ const COPY = {
     localeLabel: "Locale",
     billing: "Facturatie",
     createRestaurant: "Restaurant aanmaken",
-    increaseCapacity: "Restaurantstoel toevoegen (+€49,99/maand)",
+    increaseCapacity: "Restaurantstoel toevoegen (+€49,99 excl. btw/maand)",
     capacityIncreased: "Restaurantcapaciteit verhoogd. U kunt nu een nieuwe locatie aanmaken.",
     quotaExceeded: "U heeft uw restaurantlimiet bereikt. Verhoog eerst de capaciteit van uw abonnement (+1), maak daarna de nieuwe locatie aan."
   },
@@ -890,7 +890,7 @@ const COPY = {
     localeLabel: "Locale",
     billing: "Facturation",
     createRestaurant: "Creer un restaurant",
-    increaseCapacity: "Ajouter un siege restaurant (+49,99 €/mois)",
+    increaseCapacity: "Ajouter un siege restaurant (+49,99 € HT/mois)",
     capacityIncreased: "Capacite restaurants augmentee. Vous pouvez creer un nouvel etablissement.",
     quotaExceeded: "Vous avez atteint votre limite de restaurants. Augmentez d'abord la capacite de l'abonnement (+1), puis creez le nouvel etablissement."
   },
@@ -960,7 +960,7 @@ const COPY = {
     localeLabel: "Locale",
     billing: "Facturacion",
     createRestaurant: "Crear restaurante",
-    increaseCapacity: "Anadir plaza de restaurante (+49,99 €/mes)",
+    increaseCapacity: "Anadir plaza de restaurante (+49,99 € sin IVA/mes)",
     capacityIncreased: "Capacidad de restaurantes aumentada. Ya puedes crear otra ubicacion.",
     quotaExceeded: "Has alcanzado tu limite de restaurantes. Aumenta primero la capacidad de la suscripcion (+1) y luego crea la nueva ubicacion."
   }

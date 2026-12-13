@@ -29,7 +29,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Subscription & billing",
         body: [
-          "Paid plans are billed per active restaurant at the published price (currently €49.99/month unless otherwise agreed). Trials, if offered, convert to paid only when you subscribe via Stripe.",
+          "Paid plans are billed per active restaurant at the published price (currently €49.99 excl. VAT/month unless otherwise agreed). Trials, if offered, convert to paid only when you subscribe via Stripe.",
           "You can cancel anytime; access continues until the end of the current billing period unless otherwise stated."
         ]
       },

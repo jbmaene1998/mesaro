@@ -47,15 +47,16 @@ type Copy = {
   trustItems: Array<{ title: string; body: string }>;
   marquee: string[];
   monthlyPrice: string;
+  exclVat: string;
 };
 
 const COPY: Record<SupportedLocale, Copy> = {
   en: {
     metaTitle: "Restaurant Reservation Software Without Commission",
-    metaDescription: "Manage restaurant reservations, table holds, and shifts in one place. Flat €49.99/month, no per-cover fees, 14-day free trial. No credit card required.",
+    metaDescription: "Manage restaurant reservations, table holds, and shifts in one place. Flat €49.99 excl. VAT/month, no per-cover fees, 14-day free trial. No credit card required.",
     heroBadge: "Built on 10+ years of hospitality experience",
     heroTitle: "Your front desk stops taking reservation calls at 7pm. Mesaro doesn't.",
-    heroLead: "Reservations, table holds, and shift planning — managed in one place, available 24 hours a day, at a flat €49.99 per month with no per-cover commission.",
+    heroLead: "Reservations, table holds, and shift planning — managed in one place, available 24 hours a day, at a flat €49.99 excl. VAT per month with no per-cover commission.",
     heroTrustLine: "No credit card required. No contracts. Cancel anytime.",
     heroBullets: [
       "14-day free trial, no card required",
@@ -68,7 +69,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     sideBullets: [
       "Guests never book a table that isn't actually available — Redis holds lock it before confirmation.",
       "Your front-of-house sees tomorrow's full service before they arrive.",
-      "You pay €49.99 a month whether you seat 500 or 5,000 covers."
+      "You pay €49.99 excl. VAT a month whether you seat 500 or 5,000 covers."
     ],
     trustedBadge: "Early product — honest facts",
     trustedTitle: "What is true today",
@@ -107,7 +108,7 @@ const COPY: Record<SupportedLocale, Copy> = {
       { title: "Full audit log", description: "Every reservation change — creation, edit, cancellation — is recorded with a timestamp and the name of the staff member who made it." }
     ],
     pricingTeaserTitle: "One plan. No surprises.",
-    pricingTeaserBody: "€49.99 per restaurant per month. Covers every table, every reservation, every staff member. No per-cover fees. No annual lock-in.",
+    pricingTeaserBody: "€49.99 excl. VAT per restaurant per month. Covers every table, every reservation, every staff member. No per-cover fees. No annual lock-in.",
     pricingTeaserLink: "See what's included →",
     faqTitle: "Before you start",
     faqLead: "The questions operators usually ask first.",
@@ -136,7 +137,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     walkthroughLead: "We respond within one business day. No auto-replies, no sales scripts.",
     trustItems: [
       { title: "14-day trial", body: "Full product access to try with your restaurant. No credit card required." },
-      { title: "€49.99 / month", body: "One flat fee per restaurant. No per-cover commission." },
+      { title: "€49.99 excl. VAT / month", body: "One flat fee per restaurant. No per-cover commission." },
       { title: "Your booking URL", body: "Guests book on your page or widget — not a marketplace listing." },
       { title: "Support", body: "We reply via the contact form within one business day." }
     ],
@@ -150,14 +151,15 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Audit trail",
       "Role access"
     ],
-    monthlyPrice: "€49.99 / month"
+    monthlyPrice: "€49.99 excl. VAT / month",
+    exclVat: "excl. VAT"
   },
   nl: {
     metaTitle: "Restaurantreserveringssoftware Zonder Commissie",
-    metaDescription: "Beheer restaurantreserveringen, tafelblokkeringen en shifts op één plek. Vast tarief €49,99/maand, geen commissie per couvert, 14 dagen gratis proefperiode.",
+    metaDescription: "Beheer restaurantreserveringen, tafelblokkeringen en shifts op één plek. Vast tarief €49,99 excl. btw/maand, geen commissie per couvert, 14 dagen gratis proefperiode.",
     heroBadge: "Gebouwd op 10+ jaar horecaervaring",
     heroTitle: "Je front desk stopt met reservatietelefoontjes om 19u. Mesaro niet.",
-    heroLead: "Reserveringen, tafelblokkades en shiftplanning — beheerd op één plek, 24 uur per dag beschikbaar, voor een vast tarief van €49,99 per maand zonder commissie.",
+    heroLead: "Reserveringen, tafelblokkades en shiftplanning — beheerd op één plek, 24 uur per dag beschikbaar, voor een vast tarief van €49,99 excl. btw per maand zonder commissie.",
     heroTrustLine: "Geen creditcard vereist. Geen contract. Altijd opzegbaar.",
     heroBullets: [
       "14 dagen gratis proefperiode, geen kaart nodig",
@@ -170,7 +172,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     sideBullets: [
       "Gasten kunnen nooit een tafel boeken die niet echt beschikbaar is — Redis-blokkades vergrendelen die voor bevestiging.",
       "Je front-of-house ziet de volledige service van morgen al voor ze aankomen.",
-      "Je betaalt €49,99 per maand, of je nu 500 of 5.000 couverts bedient."
+      "Je betaalt €49,99 excl. btw per maand, of je nu 500 of 5.000 couverts bedient."
     ],
     trustedBadge: "Vroeg product — eerlijke feiten",
     trustedTitle: "Wat vandaag klopt",
@@ -209,7 +211,7 @@ const COPY: Record<SupportedLocale, Copy> = {
       { title: "Volledig auditlogboek", description: "Elke reserveringswijziging — aanmaak, aanpassing, annulering — wordt geregistreerd met tijdstempel en naam van het personeelslid." }
     ],
     pricingTeaserTitle: "Één plan. Geen verrassingen.",
-    pricingTeaserBody: "€49,99 per restaurant per maand. Dekt elke tafel, elke reservering, elk personeelslid. Geen commissie per couvert. Geen jaarlijkse verplichting.",
+    pricingTeaserBody: "€49,99 excl. btw per restaurant per maand. Dekt elke tafel, elke reservering, elk personeelslid. Geen commissie per couvert. Geen jaarlijkse verplichting.",
     pricingTeaserLink: "Bekijk wat inbegrepen is →",
     faqTitle: "Voor je begint",
     faqLead: "Vragen die operators als eerste stellen.",
@@ -238,7 +240,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     walkthroughLead: "We antwoorden binnen één werkdag. Geen automatische antwoorden, geen verkoopscripts.",
     trustItems: [
       { title: "14 dagen proef", body: "Volledige toegang om Mesaro met jouw restaurant te testen. Geen creditcard vereist." },
-      { title: "€49,99 / maand", body: "Eén vast tarief per restaurant. Geen commissie per couvert." },
+      { title: "€49,99 excl. btw / maand", body: "Eén vast tarief per restaurant. Geen commissie per couvert." },
       { title: "Jouw boekings-URL", body: "Gasten boeken via jouw pagina of widget — geen marketplace." },
       { title: "Support", body: "We antwoorden via het contactformulier binnen één werkdag." }
     ],
@@ -252,14 +254,15 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Auditlog",
       "Rollen"
     ],
-    monthlyPrice: "€49,99 / maand"
+    monthlyPrice: "€49,99 excl. btw / maand",
+    exclVat: "excl. btw"
   },
   fr: {
     metaTitle: "Logiciel de Reservation Restaurant Sans Commission",
-    metaDescription: "Gerez reservations, blocages de tables et services depuis un seul endroit. Forfait fixe 49,99 €/mois, sans commission par couvert, essai gratuit 14 jours.",
+    metaDescription: "Gerez reservations, blocages de tables et services depuis un seul endroit. Forfait fixe 49,99 € HT/mois, sans commission par couvert, essai gratuit 14 jours.",
     heroBadge: "Construit sur plus de 10 ans d'experience en restauration",
     heroTitle: "Votre accueil arrete de prendre des reservations par telephone a 19h. Mesaro, non.",
-    heroLead: "Reservations, blocages de tables et planification des services — geres depuis un seul endroit, disponibles 24h/24, a 49,99 € par mois sans commission par couvert.",
+    heroLead: "Reservations, blocages de tables et planification des services — geres depuis un seul endroit, disponibles 24h/24, a 49,99 € HT par mois sans commission par couvert.",
     heroTrustLine: "Pas de carte bancaire requise. Pas de contrat. Resiliation possible a tout moment.",
     heroBullets: [
       "Essai gratuit 14 jours, sans carte",
@@ -272,7 +275,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     sideBullets: [
       "Les clients ne peuvent jamais reserver une table qui n'est pas reellement disponible — les blocages Redis la verrouillent avant confirmation.",
       "Votre salle voit le service complet du lendemain avant d'arriver.",
-      "Vous payez 49,99 € par mois que vous serviez 500 ou 5 000 couverts."
+      "Vous payez 49,99 € HT par mois que vous serviez 500 ou 5 000 couverts."
     ],
     trustedBadge: "Produit recent — faits verifies",
     trustedTitle: "Ce qui est vrai aujourd'hui",
@@ -311,7 +314,7 @@ const COPY: Record<SupportedLocale, Copy> = {
       { title: "Journal d'audit complet", description: "Chaque modification de reservation — creation, edition, annulation — est enregistree avec horodatage et nom du membre du personnel." }
     ],
     pricingTeaserTitle: "Un seul forfait. Aucune surprise.",
-    pricingTeaserBody: "49,99 € par restaurant et par mois. Couvre chaque table, chaque reservation, chaque membre du personnel. Aucune commission par couvert. Aucun engagement annuel.",
+    pricingTeaserBody: "49,99 € HT par restaurant et par mois. Couvre chaque table, chaque reservation, chaque membre du personnel. Aucune commission par couvert. Aucun engagement annuel.",
     pricingTeaserLink: "Voir ce qui est inclus →",
     faqTitle: "Avant de commencer",
     faqLead: "Les questions que les exploitants posent en premier.",
@@ -340,7 +343,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     walkthroughLead: "Nous repondons sous un jour ouvre. Pas de reponse automatique, pas de script de vente.",
     trustItems: [
       { title: "Essai 14 jours", body: "Acces complet pour tester Mesaro avec votre restaurant. Pas de carte requise." },
-      { title: "49,99 € / mois", body: "Un forfait fixe par restaurant. Aucune commission par couvert." },
+      { title: "49,99 € HT / mois", body: "Un forfait fixe par restaurant. Aucune commission par couvert." },
       { title: "Votre URL de reservation", body: "Les clients reservent sur votre page ou widget — pas une marketplace." },
       { title: "Support", body: "Nous repondons via le formulaire de contact sous un jour ouvre." }
     ],
@@ -354,14 +357,15 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Journal d'audit",
       "Roles"
     ],
-    monthlyPrice: "49,99 € / mois"
+    monthlyPrice: "49,99 € HT / mois",
+    exclVat: "HT"
   },
   es: {
     metaTitle: "Software de Reservas para Restaurantes Sin Comision",
-    metaDescription: "Gestiona reservas, bloqueos de mesa y turnos en un solo lugar. Tarifa fija de 49,99 €/mes, sin comision por comensal, prueba gratuita de 14 dias.",
+    metaDescription: "Gestiona reservas, bloqueos de mesa y turnos en un solo lugar. Tarifa fija de 49,99 € sin IVA/mes, sin comision por comensal, prueba gratuita de 14 dias.",
     heroBadge: "Construido sobre mas de 10 anos de experiencia en hosteleria",
     heroTitle: "Tu recepcion deja de atender llamadas de reserva a las 19h. Mesaro no.",
-    heroLead: "Reservas, bloqueos de mesa y planificacion de turnos — gestionados en un solo lugar, disponibles las 24 horas, por una tarifa fija de 49,99 € al mes sin comision por comensal.",
+    heroLead: "Reservas, bloqueos de mesa y planificacion de turnos — gestionados en un solo lugar, disponibles las 24 horas, por una tarifa fija de 49,99 € sin IVA al mes sin comision por comensal.",
     heroTrustLine: "Sin tarjeta de credito. Sin contrato. Cancelacion en cualquier momento.",
     heroBullets: [
       "14 dias de prueba gratuita, sin tarjeta",
@@ -374,7 +378,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     sideBullets: [
       "Los clientes nunca pueden reservar una mesa que no esta disponible — los bloqueos Redis la aseguran antes de la confirmacion.",
       "Tu sala ve el servicio completo del dia siguiente antes de llegar.",
-      "Pagas 49,99 € al mes tanto si atiendes 500 como 5.000 comensales."
+      "Pagas 49,99 € sin IVA al mes tanto si atiendes 500 como 5.000 comensales."
     ],
     trustedBadge: "Producto nuevo — hechos honestos",
     trustedTitle: "Lo que es cierto hoy",
@@ -413,7 +417,7 @@ const COPY: Record<SupportedLocale, Copy> = {
       { title: "Registro de auditoria completo", description: "Cada cambio en una reserva — creacion, edicion, cancelacion — queda registrado con marca de tiempo y nombre del empleado." }
     ],
     pricingTeaserTitle: "Un plan. Sin sorpresas.",
-    pricingTeaserBody: "49,99 € por restaurante al mes. Cubre cada mesa, cada reserva, cada empleado. Sin comision por comensal. Sin compromiso anual.",
+    pricingTeaserBody: "49,99 € sin IVA por restaurante al mes. Cubre cada mesa, cada reserva, cada empleado. Sin comision por comensal. Sin compromiso anual.",
     pricingTeaserLink: "Ver que esta incluido →",
     faqTitle: "Antes de empezar",
     faqLead: "Las preguntas que los operadores hacen primero.",
@@ -442,7 +446,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     walkthroughLead: "Respondemos en un dia laborable. Sin respuestas automaticas, sin guiones de ventas.",
     trustItems: [
       { title: "Prueba 14 dias", body: "Acceso completo para probar Mesaro con tu restaurante. Sin tarjeta de credito." },
-      { title: "49,99 € / mes", body: "Una tarifa fija por restaurante. Sin comision por comensal." },
+      { title: "49,99 € sin IVA / mes", body: "Una tarifa fija por restaurante. Sin comision por comensal." },
       { title: "Tu URL de reservas", body: "Los clientes reservan en tu pagina o widget — no en un marketplace." },
       { title: "Soporte", body: "Respondemos por el formulario de contacto en un dia laborable." }
     ],
@@ -456,7 +460,8 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Auditoria",
       "Roles"
     ],
-    monthlyPrice: "49,99 € / mes"
+    monthlyPrice: "49,99 € sin IVA / mes",
+    exclVat: "sin IVA"
   }
 };
 
@@ -718,7 +723,7 @@ export function HomePage() {
               <p className="mt-4 text-[var(--mk-pewter)]">{copy.pricingTeaserBody}</p>
               <p className="mk-display mt-8 text-5xl text-[var(--mk-brass)]">
                 <NumberFlow value={49.99} prefix="€" format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} />
-                <span className="ml-2 text-lg text-[var(--mk-pewter)]">/ mo</span>
+                <span className="ml-2 text-lg text-[var(--mk-pewter)]">/ mo · {copy.exclVat}</span>
               </p>
               <Link
                 to="/pricing"
