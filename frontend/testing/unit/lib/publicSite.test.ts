@@ -64,6 +64,12 @@ describe("public site config", () => {
     expect(robots).not.toContain("mesaro.com");
     expect(robots).not.toContain("mesaro.app");
   });
+
+  it("escapes quotes in sitemap attributes", () => {
+    const sitemap = renderSitemap('https://www.example.test/"><script>');
+    expect(sitemap).toContain("https://www.example.test/&quot;&gt;&lt;script&gt;/");
+    expect(sitemap).not.toContain('href="https://www.example.test/">');
+  });
 });
 
 describe("guest retention copy", () => {

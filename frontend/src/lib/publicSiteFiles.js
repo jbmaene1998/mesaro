@@ -24,7 +24,12 @@ var SITEMAP_PAGES = [
 ];
 var HREFLANGS = ["en", "nl", "fr", "es"];
 function xmlEscape(value) {
-    return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return value
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&apos;");
 }
 export function pageUrl(marketingUrl, path) {
     var origin = stripTrailingSlash(marketingUrl);
