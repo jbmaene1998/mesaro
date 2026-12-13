@@ -66,23 +66,23 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "staff-dashboard",
         category: "dashboard",
         title: "Dashboard is your floor view",
-        body: "Start every shift here. You’ll see who’s arriving, walk-ins, and which tables are free or occupied right now.",
+        body: "Start every shift here. You’ll see who’s arriving, Walk-ins, and which tables are free or occupied right now.",
         bullets: [
-          "Tonight’s reservation counts and no-shows",
+          "Tonight’s reservation counts and No-shows",
           "Live table strip: available, arriving soon, occupied",
-          "Quick actions for walk-ins when the door gets busy"
+          "Quick actions for Walk-ins when the door gets busy"
         ],
         href: "/dashboard"
       },
       {
         id: "staff-reservations",
         category: "service",
-        title: "Seat, move, complete, or no-show",
+        title: "Seat, move, complete, or No-show",
         body: "Open a reservation to run the table through service without leaving the floor flow.",
         bullets: [
           "Seat guests when they arrive",
           "Switch tables if the party needs a different size",
-          "Mark complete or no-show so the room stays accurate"
+          "Mark complete or No-show so the room stays accurate"
         ],
         href: "/reservations"
       },
@@ -210,7 +210,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-service",
         category: "service",
         title: "Run the floor from reservations",
-        body: "During service, seat parties, switch tables, complete covers, and take walk-ins from the same flows.",
+        body: "During service, seat parties, switch tables, complete covers, and take Walk-ins from the same flows.",
         bullets: [
           "Walk-in when someone arrives without a booking",
           "Switch tables if the party size changes",

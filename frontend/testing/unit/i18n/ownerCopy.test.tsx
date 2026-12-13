@@ -1,7 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { I18nProvider } from "@/i18n";
+import { ReservationStatusCard } from "@/features/booking/components/ReservationStatusCard";
+import { I18nProvider, type SupportedLocale } from "@/i18n";
 import { messages } from "@/i18n/messages";
 import { reservationStatusLabel } from "@/i18n/reservationStatus";
 
@@ -75,5 +76,33 @@ describe("owner copy", () => {
     expect(screen.getByText("Español")).toBeInTheDocument();
     expect(screen.queryByText("Francais")).not.toBeInTheDocument();
     expect(screen.queryByText("Espanol")).not.toBeInTheDocument();
+  });
+
+  it.each<[SupportedLocale, string]>([
+    ["en", "Confirmed"],
+    ["nl", "Bevestigd"],
+    ["fr", "Confirmée"],
+    ["es", "Confirmada"]
+  ])("shows the %s guest confirmation badge as %s", (locale, label) => {
+    localStorage.setItem("mesaro.locale", locale);
+    render(
+      <I18nProvider>
+        <ReservationStatusCard
+          reservation={{
+            confirmationCode: "RES-1",
+            partySize: 2,
+            date: "2026-12-14",
+            time: "11:30",
+            timezone: "Europe/Brussels",
+            status: "CONFIRMED",
+            shiftName: "Dinner",
+            tableLabels: []
+          }}
+        />
+      </I18nProvider>
+    );
+
+    expect(screen.getByText(label)).toBeInTheDocument();
+    expect(screen.queryByText("CONFIRMED")).not.toBeInTheDocument();
   });
 });

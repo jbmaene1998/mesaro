@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { GuestReservation } from "@/features/booking/api";
 import { useI18n } from "@/i18n";
+import { reservationStatusLabel } from "@/i18n/reservationStatus";
 
 interface ReservationStatusCardProps {
   reservation: GuestReservation;
@@ -42,7 +43,7 @@ export function ReservationStatusCard({ reservation }: ReservationStatusCardProp
           <CardTitle className="text-xl">{copy.reservation}</CardTitle>
           <Badge className={statusBadgeClasses(reservation.status)}>
             <span className="sr-only">{copy.statusSr} </span>
-            {reservation.status}
+            {reservationStatusLabel(reservation.status, locale)}
           </Badge>
         </div>
         <p className="text-2xl font-bold tracking-wider">{reservation.confirmationCode}</p>
