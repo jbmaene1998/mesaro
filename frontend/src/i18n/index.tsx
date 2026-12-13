@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type PropsWith
 
 import { RestaurantContext } from "@/stores/restaurant-context";
 import { messages, type SupportedLocale } from "@/i18n/messages";
+import { applyProductName } from "@/lib/publicSite";
 
 const STORAGE_KEY = "mesaro.locale";
 
@@ -81,7 +82,7 @@ export function I18nProvider({ children }: PropsWithChildren) {
     locale,
     setLocale,
     syncLocale,
-    t: (key) => messages[locale][key] ?? messages.en[key]
+    t: (key) => applyProductName(messages[locale][key] ?? messages.en[key])
   }), [locale]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;

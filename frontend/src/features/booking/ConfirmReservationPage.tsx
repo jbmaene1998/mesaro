@@ -17,6 +17,7 @@ import { clearHoldSession, readHoldSession, saveCancelToken, type HoldSessionSta
 import { useHoldTimer } from "@/features/booking/hooks/useHoldTimer";
 import { useI18n } from "@/i18n";
 import { toLocalDateTime } from "@/lib/date";
+import { PRODUCT_NAME, senderDomain } from "@/lib/publicSite";
 import { showApiError } from "@/lib/toast";
 
 type HoldState = Partial<HoldSessionState>;
@@ -52,9 +53,9 @@ function buildIcsContent(input: {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Mesaro//Reservation//EN",
+    `PRODID:-//${PRODUCT_NAME}//Reservation//EN`,
     "BEGIN:VEVENT",
-    `UID:${input.confirmationCode}@mesaro.com`,
+    `UID:${input.confirmationCode}@${senderDomain()}`,
     `DTSTAMP:${dtStamp}`,
     `DTSTART:${dtStart}`,
     `DTEND:${dtEnd}`,

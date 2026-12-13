@@ -125,6 +125,27 @@ class ProductionSecurityValidatorTest {
     }
 
     @Test
+    void prodProfile_rejectsUnownedMesaroDomains() {
+        environment.setActiveProfiles("prod");
+        appProperties.getEmail().setProvider("resend");
+        appProperties.getEmail().getResend().setApiKey("re_test_key");
+        appProperties.getEmail().setFromAddress("noreply@mesaro.com");
+        appProperties.getEmail().setSupportAddress("support@mesaro.app");
+        appProperties.setFrontendUrl("https://app.mesaro.app");
+        appProperties.setMarketingUrl("https://mesaro.com");
+
+        ProductionSecurityValidator validator =
+                new ProductionSecurityValidator(environment, appProperties, stripeProperties);
+
+        assertThatThrownBy(() -> validator.run(new DefaultApplicationArguments()))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("EMAIL_FROM")
+                .hasMessageContaining("EMAIL_SUPPORT_ADDRESS")
+                .hasMessageContaining("FRONTEND_URL")
+                .hasMessageContaining("MARKETING_URL");
+    }
+
+    @Test
     void prodProfile_rejectsLogProvider() {
         environment.setActiveProfiles("prod");
         appProperties.getEmail().setProvider("log");

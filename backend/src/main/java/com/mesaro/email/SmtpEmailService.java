@@ -41,6 +41,7 @@ public class SmtpEmailService implements EmailService {
     private final String fromAddress;
     private final String supportAddress;
     private final String fromName;
+    private final String productName;
 
     public SmtpEmailService(JavaMailSender mailSender,
                             AppProperties appProperties,
@@ -55,6 +56,7 @@ public class SmtpEmailService implements EmailService {
         this.supportAddress = configuredSupport == null || configuredSupport.isBlank()
                 ? null
                 : configuredSupport.trim();
+        this.productName = appProperties.getProductName();
     }
 
     @Override
@@ -410,8 +412,10 @@ public class SmtpEmailService implements EmailService {
             // Always multipart so the logo can be embedded as an inline CID part.
             var helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
             helper.setTo(to);
-            helper.setSubject(subject);
-            helper.setText(textBody, htmlBody);
+            helper.setSubject(AppProperties.applyProductName(subject, productName));
+            helper.setText(
+                    AppProperties.applyProductName(textBody, productName),
+                    AppProperties.applyProductName(htmlBody, productName));
             helper.setFrom(resolveFromAddress());
             if (replyTo != null && !replyTo.isBlank()) {
                 helper.setReplyTo(replyTo);

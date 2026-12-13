@@ -13,7 +13,7 @@ class EmailLayoutTest {
 
     @BeforeEach
     void setUp() {
-        layout = new EmailLayout("http://localhost:3000/", "support@mesaro.com");
+        layout = new EmailLayout("http://localhost:3000/", "support@example.test");
     }
 
     @Test
@@ -40,7 +40,7 @@ class EmailLayoutTest {
         assertThat(html).contains("Welcome to Mesaro");
         assertThat(html).contains("Start Setup");
         assertThat(html).contains("http://localhost:3000/onboarding");
-        assertThat(html).contains("mailto:support@mesaro.com");
+        assertThat(html).contains("mailto:support@example.test");
         assertThat(html).contains("Sent by Mesaro");
     }
 
@@ -93,6 +93,22 @@ class EmailLayoutTest {
         assertThat(html).contains("Envoyé par Mesaro");
         assertThat(html).contains("Ouvrir Mesaro");
         assertThat(html).contains("Annuler la réservation");
+    }
+
+    @Test
+    void render_usesConfiguredProductName() {
+        EmailLayout branded = new EmailLayout("http://localhost:3000", "support@example.test", "Northstar");
+        String html = branded.render(EmailDocument.of(
+                "Hello",
+                "Hi",
+                EmailBlocks.plainParagraph("Body"),
+                null,
+                null,
+                EmailTone.DEFAULT
+        ));
+        assertThat(html).contains("Sent by Northstar");
+        assertThat(html).contains("Open Northstar");
+        assertThat(html).contains("alt=\"Northstar\"");
     }
 
     @Test

@@ -12,6 +12,7 @@ import { usePageMeta } from "@/features/marketing/hooks/usePageMeta";
 import { Reveal } from "@/features/marketing/motion/Reveal";
 import { useI18n, type SupportedLocale } from "@/i18n";
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
+import { fillSupportEmail, PRODUCT_NAME } from "@/lib/publicSite";
 
 const COPY: Record<SupportedLocale, {
   title: string;
@@ -202,7 +203,7 @@ type ContactFormValues = {
 
 export function ContactPage() {
   const { locale, t } = useI18n();
-  const copy = COPY[locale];
+  const copy = fillSupportEmail(COPY[locale]);
   const [submitState, setSubmitState] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   const contactSchema = useMemo(() => z.object({
@@ -269,7 +270,7 @@ export function ContactPage() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
           >
-            <p className="mk-display text-[clamp(3rem,10vw,6rem)] leading-[1.05] text-[var(--mk-mist)]">Mesaro</p>
+            <p className="mk-display text-[clamp(3rem,10vw,6rem)] leading-[1.05] text-[var(--mk-mist)]">{PRODUCT_NAME}</p>
             <h1 className="mt-6 text-2xl font-medium text-[var(--mk-stone)] sm:text-3xl">{copy.heroTitle}</h1>
             <p className="mt-4 max-w-xl text-[var(--mk-pewter)]">{copy.heroLead}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

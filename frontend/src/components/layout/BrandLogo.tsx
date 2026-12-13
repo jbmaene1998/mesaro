@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from "@/lib/publicSite";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
@@ -10,7 +11,7 @@ interface BrandLogoProps {
 export function BrandLogo({
   className,
   imageClassName,
-  alt = "Mesaro",
+  alt = PRODUCT_NAME,
   variant = "default"
 }: BrandLogoProps) {
   return (

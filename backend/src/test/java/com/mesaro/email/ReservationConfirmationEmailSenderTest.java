@@ -30,7 +30,7 @@ class ReservationConfirmationEmailSenderTest {
                 emailService,
                 icsService,
                 "http://localhost:3000",
-                "noreply@mesaro.com"
+                "noreply@example.test"
         );
     }
 
@@ -45,7 +45,7 @@ class ReservationConfirmationEmailSenderTest {
                 data.startAtUtc(),
                 data.endAtUtc(),
                 data.getTimezoneId(),
-                "noreply@mesaro.com"
+                "noreply@example.test"
         )).thenReturn("BEGIN:VCALENDAR".getBytes());
         org.mockito.Mockito.doThrow(new RuntimeException("smtp down"))
                 .when(emailService)
@@ -73,7 +73,7 @@ class ReservationConfirmationEmailSenderTest {
                 data.startAtUtc(),
                 data.endAtUtc(),
                 data.getTimezoneId(),
-                "noreply@mesaro.com"
+                "noreply@example.test"
         )).thenReturn("BEGIN:VCALENDAR".getBytes());
         org.mockito.Mockito.doThrow(new RuntimeException("smtp down"))
                 .when(emailService)

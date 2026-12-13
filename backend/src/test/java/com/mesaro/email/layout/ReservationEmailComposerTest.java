@@ -40,7 +40,7 @@ class ReservationEmailComposerTest {
         );
 
         var composed = ReservationEmailComposer.confirmation(data, "http://localhost:3000");
-        EmailLayout layout = new EmailLayout("http://localhost:3000", "support@mesaro.com");
+        EmailLayout layout = new EmailLayout("http://localhost:3000", "support@example.test");
         String html = layout.render(composed.document());
 
         assertThat(composed.subject()).contains("RES-2026-ABCD1234");

@@ -1,5 +1,6 @@
 package com.mesaro.email.layout;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -19,14 +20,22 @@ public class EmailLayout {
 
     private final String frontendUrl;
     private final String supportAddress;
+    private final String productName;
 
+    @Autowired
     public EmailLayout(
             @Value("${app.frontend-url:http://localhost:3000}") String frontendUrl,
-            @Value("${app.email.support-address:support@mesaro.com}") String supportAddress) {
+            @Value("${app.email.support-address:support@example.test}") String supportAddress,
+            @Value("${app.product-name:Mesaro}") String productName) {
         this.frontendUrl = trimTrailingSlash(frontendUrl);
         this.supportAddress = supportAddress == null || supportAddress.isBlank()
                 ? null
                 : supportAddress.trim();
+        this.productName = productName == null || productName.isBlank() ? "Mesaro" : productName.trim();
+    }
+
+    public EmailLayout(String frontendUrl, String supportAddress) {
+        this(frontendUrl, supportAddress, "Mesaro");
     }
 
     public String frontendUrl() {
@@ -54,15 +63,16 @@ public class EmailLayout {
     }
 
     public String render(EmailDocument doc) {
-        String title = EmailBlocks.escape(doc.title() == null ? "Mesaro" : doc.title());
+        String safeName = EmailBlocks.escape(productName);
+        String title = EmailBlocks.escape(doc.title() == null ? productName : doc.title());
         String preheader = EmailBlocks.escape(doc.preheader() == null ? "" : doc.preheader());
         String accent = accentColor(doc.tone());
         String logo = EmailBlocks.escape(logoUrl());
         String year = String.valueOf(Year.now().getValue());
         String lang = EmailBlocks.escape(doc.language());
         String questions = EmailBlocks.escape(GuestEmailMessages.text(doc.language(), "chrome.questions"));
-        String sentBy = EmailBlocks.escape(GuestEmailMessages.text(doc.language(), "chrome.sentBy"));
-        String openMesaro = EmailBlocks.escape(GuestEmailMessages.text(doc.language(), "chrome.open"));
+        String sentBy = EmailBlocks.escape(GuestEmailMessages.format(doc.language(), "chrome.sentBy", productName));
+        String openProduct = EmailBlocks.escape(GuestEmailMessages.format(doc.language(), "chrome.open", productName));
 
         String lead = "";
         if (doc.leadHtml() != null && !doc.leadHtml().isBlank()) {
@@ -99,7 +109,7 @@ public class EmailLayout {
                 + "style=\"width:100%;max-width:600px;background:" + WHITE + ";border:1px solid " + BORDER + ";\">"
                 // Logo header
                 + "<tr><td style=\"padding:24px 32px;background:" + SAND + ";border-bottom:1px solid " + BORDER + ";\">"
-                + "<img src=\"" + logo + "\" alt=\"Mesaro\" width=\"160\" height=\"37\" "
+                + "<img src=\"" + logo + "\" alt=\"" + safeName + "\" width=\"160\" height=\"37\" "
                 + "style=\"display:block;border:0;height:37px;width:160px;\"/>"
                 + "</td></tr>"
                 // Accent bar
@@ -121,7 +131,7 @@ public class EmailLayout {
                 + footerSupport
                 + sentBy + " &middot; " + year + "<br/>"
                 + "<a href=\"" + EmailBlocks.escape(frontendUrl) + "\" style=\"color:" + OLIVE
-                + ";text-decoration:underline;\">" + openMesaro + "</a>"
+                + ";text-decoration:underline;\">" + openProduct + "</a>"
                 + "</td></tr>"
                 + "</table>"
                 + "</td></tr></table>"

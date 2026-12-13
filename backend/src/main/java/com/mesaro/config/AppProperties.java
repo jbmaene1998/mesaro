@@ -39,10 +39,22 @@ public class AppProperties {
     private String apiBaseUrl = "http://localhost:8080";
 
     /**
-     * Frontend application URL (used for CORS and redirect links)
+     * Frontend application URL (used for CORS, email links, and the booking widget).
      */
     @NotBlank
     private String frontendUrl = "http://localhost:3000";
+
+    /**
+     * Public marketing site origin (canonical URLs, sitemap). Not a product domain.
+     */
+    @NotBlank
+    private String marketingUrl = "https://www.example.test";
+
+    /**
+     * User-facing product name. Packages, classes, and stored data keep the code name.
+     */
+    @NotBlank
+    private String productName = "Mesaro";
 
     @NotNull
     private Cors cors = new Cors();
@@ -92,6 +104,33 @@ public class AppProperties {
 
     public void setFrontendUrl(String frontendUrl) {
         this.frontendUrl = frontendUrl;
+    }
+
+    public String getMarketingUrl() {
+        return marketingUrl;
+    }
+
+    public void setMarketingUrl(String marketingUrl) {
+        this.marketingUrl = marketingUrl;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    /**
+     * Replaces the default product name in user-facing copy. A single pass, so the
+     * replacement text is not scanned again.
+     */
+    public static String applyProductName(String text, String productName) {
+        if (text == null || productName == null || productName.isBlank()) {
+            return text;
+        }
+        return text.replace("Mesaro", productName);
     }
 
     public Cors getCors() {
@@ -195,10 +234,10 @@ public class AppProperties {
         private String provider = "log";
 
         @NotBlank
-        private String fromAddress = "noreply@mesaro.com";
+        private String fromAddress = "noreply@example.test";
 
         private String fromName = "Mesaro";
-        private String supportAddress = "support@mesaro.com";
+        private String supportAddress = "support@example.test";
 
         @NotNull
         private Resend resend = new Resend();
@@ -240,6 +279,25 @@ public class AppProperties {
                 return fromName + " <" + fromAddress + ">";
             }
             return fromAddress;
+        }
+
+        /**
+         * Host part of {@link #fromAddress}, used for calendar UIDs. Falls back to the
+         * placeholder domain when the address has no host.
+         */
+        public String fromDomain() {
+            return domainOf(fromAddress);
+        }
+
+        public static String domainOf(String email) {
+            if (email == null) {
+                return "example.test";
+            }
+            int at = email.lastIndexOf('@');
+            if (at < 0 || at >= email.length() - 1) {
+                return "example.test";
+            }
+            return email.substring(at + 1).trim().toLowerCase();
         }
 
         public Resend getResend() {
