@@ -246,8 +246,10 @@ export function useOnboardingStatus(enabled = true) {
         id: "share" as const,
         title: copy.shareTitle,
         description: copy.shareDescription,
-        isComplete: bookingEnabled && shareSeen,
-        status: bookingEnabled && shareSeen ? "done" : bookingEnabled ? "in_progress" : "not_started",
+        // A live booking page is the shareable link. A per-browser "share seen"
+        // flag left a finished restaurant stuck at 5/6 on every new browser.
+        isComplete: bookingEnabled,
+        status: bookingEnabled ? "done" : "not_started",
         linkLabel: copy.shareLink,
         linkTo: "/onboarding?step=share"
       },

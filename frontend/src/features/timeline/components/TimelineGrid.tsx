@@ -1,10 +1,11 @@
 import { format } from "date-fns";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { TimelineReservation, TimelineShift, TimelineTable } from "@/features/timeline/api";
 import { TimelineReservationBlock } from "@/features/timeline/components/TimelineReservationBlock";
+import { earliestServiceStartMinutes, scrollLeftForServiceStart } from "@/features/timeline/serviceWindow";
 
 const LEFT_COLUMN_WIDTH = 168;
 const HEADER_HEIGHT = 44;
@@ -83,6 +84,20 @@ export function TimelineGrid({
     const minutes = now.getHours() * 60 + now.getMinutes();
     return LEFT_COLUMN_WIDTH + (minutes / safeSlotMinutes) * CELL_WIDTH;
   }, [date, now, safeSlotMinutes]);
+
+  const serviceStartMinutes = useMemo(() => earliestServiceStartMinutes(shifts), [shifts]);
+
+  useLayoutEffect(() => {
+    if (serviceStartMinutes === null || !containerRef.current) {
+      return;
+    }
+    containerRef.current.scrollLeft = scrollLeftForServiceStart(
+      serviceStartMinutes,
+      safeSlotMinutes,
+      CELL_WIDTH,
+      LEFT_COLUMN_WIDTH
+    );
+  }, [date, safeSlotMinutes, serviceStartMinutes]);
 
   useEffect(() => {
     if (!scrollToNowSignal || currentLineOffset === null || !containerRef.current) {

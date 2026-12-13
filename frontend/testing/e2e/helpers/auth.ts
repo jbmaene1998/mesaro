@@ -11,7 +11,7 @@ const SEED_DEFAULTS: Record<Role, { email: string; password: string }> = {
 
 function allowSeedFallback(): boolean {
   // Remote targets (staging smoke) must use Environment secrets — never demo seed.
-  return !process.env.PLAYWRIGHT_BASE_URL?.trim();
+  return !(process.env.E2E_BASE_URL || process.env.PLAYWRIGHT_BASE_URL || "").trim();
 }
 
 function credentialsFor(role: Role) {

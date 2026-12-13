@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { format, parseISO } from "date-fns";
+import { format, getISODay, parseISO } from "date-fns";
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import type { TimelineReservation, TimelineTable } from "@/features/timeline/api";
-import { getTimeline } from "@/features/timeline/api";
+import { getTimeline, type TimelineShift } from "@/features/timeline/api";
+import { getShifts } from "@/features/shifts/api";
 import { TimelineControls } from "@/features/timeline/components/TimelineControls";
 import { TimelineGrid } from "@/features/timeline/components/TimelineGrid";
 import { Badge } from "@/components/ui/badge";
@@ -135,6 +136,12 @@ export function TimelinePage() {
   const [scrollToNowSignal, setScrollToNowSignal] = useState(0);
   const isMobile = useIsMobile();
 
+  const shiftsQuery = useQuery({
+    queryKey: ["shifts", selectedRestaurantId],
+    queryFn: getShifts,
+    enabled: Boolean(selectedRestaurantId)
+  });
+
   const timelineQuery = useQuery({
     queryKey: ["timeline", selectedRestaurantId, selectedDate],
     queryFn: () => getTimeline(selectedDate),
@@ -142,6 +149,21 @@ export function TimelinePage() {
     staleTime: 0,
     refetchInterval: 30_000
   });
+
+  const serviceShifts = useMemo<TimelineShift[]>(() => {
+    const fromTimeline = timelineQuery.data?.shifts ?? [];
+    if (fromTimeline.length > 0) {
+      return fromTimeline;
+    }
+    const isoDay = getISODay(parseISO(selectedDate));
+    return (shiftsQuery.data ?? [])
+      .filter((shift) => shift.status === "ACTIVE" && shift.dayOfWeek === isoDay)
+      .map((shift) => ({
+        name: shift.name,
+        startTime: shift.startTime,
+        endTime: shift.endTime
+      }));
+  }, [selectedDate, shiftsQuery.data, timelineQuery.data?.shifts]);
 
   const slotMinutes = useMemo<15 | 30 | 60>(() => {
     if (slotMinutesOverride) {
@@ -216,7 +238,7 @@ export function TimelinePage() {
                     date={selectedDate}
                     tables={timelineQuery.data?.tables ?? []}
                     reservations={timelineQuery.data?.reservations ?? []}
-                    shifts={timelineQuery.data?.shifts ?? []}
+                    shifts={serviceShifts}
                     slotMinutes={slotMinutes}
                     scrollToNowSignal={scrollToNowSignal}
                   />
