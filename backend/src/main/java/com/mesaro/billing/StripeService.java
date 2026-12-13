@@ -18,6 +18,7 @@ import com.stripe.param.checkout.SessionCreateParams;
 import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -40,6 +41,9 @@ public class StripeService {
     private static final Logger log = LoggerFactory.getLogger(StripeService.class);
 
     private final StripeProperties properties;
+
+    @Value("${app.product-name:Agasari}")
+    private String productName = "Agasari";
 
     public StripeService(StripeProperties properties) {
         this.properties = properties;
@@ -65,7 +69,7 @@ public class StripeService {
                 .setEmail(email)
                 .setName(name)
                 .putMetadata("mesaro_restaurant_id", String.valueOf(restaurantId))
-                .putMetadata("mesaro_product", "Mesaro")
+                .putMetadata("mesaro_product", productName)
                 .build();
         return Customer.create(params);
     }

@@ -17,7 +17,7 @@ export function BrandLogo({
   return (
     <span className={cn("inline-flex items-center justify-center", className)}>
       <img
-        src={variant === "onDark" ? "/brand/mesaro-wordmark-on-dark.svg" : "/brand/mesaro-wordmark.svg"}
+        src={variant === "onDark" ? "/brand/agasari-wordmark-on-dark.svg" : "/brand/agasari-wordmark.svg"}
         alt={alt}
         className={cn("mx-auto h-12 w-auto max-w-full object-contain object-center", imageClassName)}
       />

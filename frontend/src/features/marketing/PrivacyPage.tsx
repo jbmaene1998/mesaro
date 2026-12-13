@@ -11,16 +11,16 @@ const COPY: Record<SupportedLocale, {
   sections: Array<{ heading: string; body: string[] }>;
 }> = {
   en: {
-    metaTitle: "Privacy Policy — Mesaro",
-    description: "How Mesaro collects, uses, and protects restaurant and guest data.",
+    metaTitle: "Privacy Policy — Agasari",
+    description: "How Agasari collects, uses, and protects restaurant and guest data.",
     title: "Privacy Policy",
-    lead: "Mesaro is an early-stage product. This policy describes how we handle data today. For privacy or legal questions, contact {supportEmail}.",
+    lead: "Agasari is an early-stage product. This policy describes how we handle data today. For privacy or legal questions, contact {supportEmail}.",
     sections: [
       {
         heading: "Who we are",
         body: [
-          "Mesaro provides reservation and floor operations software for restaurants. Controllers of personal data are the restaurant operators who use Mesaro; Mesaro acts as a processor for guest reservation data and as a controller for account and billing data.",
-          "Mesaro is not yet operated by a registered company. Until a legal entity is formed, privacy and support requests go to {supportEmail}."
+          "Agasari provides reservation and floor operations software for restaurants. Controllers of personal data are the restaurant operators who use Agasari; Agasari acts as a processor for guest reservation data and as a controller for account and billing data.",
+          "Agasari is not yet operated by a registered company. Until a legal entity is formed, privacy and support requests go to {supportEmail}."
         ]
       },
       {
@@ -67,16 +67,16 @@ const COPY: Record<SupportedLocale, {
     ]
   },
   nl: {
-    metaTitle: "Privacybeleid — Mesaro",
-    description: "Hoe Mesaro restaurant- en gastgegevens verzamelt, gebruikt en beschermt.",
+    metaTitle: "Privacybeleid — Agasari",
+    description: "Hoe Agasari restaurant- en gastgegevens verzamelt, gebruikt en beschermt.",
     title: "Privacybeleid",
-    lead: "Mesaro is een product in een vroege fase. Dit beleid beschrijft hoe we gegevens vandaag behandelen. Voor privacy- of juridische vragen: {supportEmail}.",
+    lead: "Agasari is een product in een vroege fase. Dit beleid beschrijft hoe we gegevens vandaag behandelen. Voor privacy- of juridische vragen: {supportEmail}.",
     sections: [
       {
         heading: "Wie we zijn",
         body: [
-          "Mesaro levert reserverings- en zaalsoftware voor restaurants. Restaurants zijn verwerkingsverantwoordelijke voor gastgegevens; Mesaro is verwerker daarvoor en verantwoordelijke voor account- en facturatiegegevens.",
-          "Mesaro wordt nog niet door een geregistreerde vennootschap geëxploiteerd. Tot er een entiteit is, gaan privacy- en supportvragen naar {supportEmail}."
+          "Agasari levert reserverings- en zaalsoftware voor restaurants. Restaurants zijn verwerkingsverantwoordelijke voor gastgegevens; Agasari is verwerker daarvoor en verantwoordelijke voor account- en facturatiegegevens.",
+          "Agasari wordt nog niet door een geregistreerde vennootschap geëxploiteerd. Tot er een entiteit is, gaan privacy- en supportvragen naar {supportEmail}."
         ]
       },
       {
@@ -123,16 +123,16 @@ const COPY: Record<SupportedLocale, {
     ]
   },
   fr: {
-    metaTitle: "Politique de confidentialite — Mesaro",
-    description: "Comment Mesaro collecte, utilise et protege les donnees restaurants et clients.",
+    metaTitle: "Politique de confidentialite — Agasari",
+    description: "Comment Agasari collecte, utilise et protege les donnees restaurants et clients.",
     title: "Politique de confidentialite",
-    lead: "Mesaro est un produit en phase initiale. Cette politique decrit comment nous traitons les donnees aujourd'hui. Pour toute question de confidentialite ou juridique : {supportEmail}.",
+    lead: "Agasari est un produit en phase initiale. Cette politique decrit comment nous traitons les donnees aujourd'hui. Pour toute question de confidentialite ou juridique : {supportEmail}.",
     sections: [
       {
         heading: "Qui nous sommes",
         body: [
-          "Mesaro fournit un logiciel de reservations pour restaurants. Les restaurants sont responsables des donnees clients; Mesaro est sous-traitant pour ces donnees et responsable pour comptes et facturation.",
-          "Mesaro n'est pas encore exploite par une societe enregistree. Jusqu'a creation d'une entite, les demandes privacy et support vont a {supportEmail}."
+          "Agasari fournit un logiciel de reservations pour restaurants. Les restaurants sont responsables des donnees clients; Agasari est sous-traitant pour ces donnees et responsable pour comptes et facturation.",
+          "Agasari n'est pas encore exploite par une societe enregistree. Jusqu'a creation d'une entite, les demandes privacy et support vont a {supportEmail}."
         ]
       },
       {
@@ -179,16 +179,16 @@ const COPY: Record<SupportedLocale, {
     ]
   },
   es: {
-    metaTitle: "Politica de privacidad — Mesaro",
-    description: "Como Mesaro recoge, usa y protege datos de restaurantes y clientes.",
+    metaTitle: "Politica de privacidad — Agasari",
+    description: "Como Agasari recoge, usa y protege datos de restaurantes y clientes.",
     title: "Politica de privacidad",
-    lead: "Mesaro es un producto en fase inicial. Esta politica describe como tratamos los datos hoy. Para preguntas de privacidad o legales: {supportEmail}.",
+    lead: "Agasari es un producto en fase inicial. Esta politica describe como tratamos los datos hoy. Para preguntas de privacidad o legales: {supportEmail}.",
     sections: [
       {
         heading: "Quienes somos",
         body: [
-          "Mesaro ofrece software de reservas para restaurantes. El restaurante es responsable del tratamiento de datos de clientes; Mesaro actúa como encargado para esos datos y como responsable para cuentas y facturacion.",
-          "Mesaro aun no es operado por una empresa registrada. Hasta constituir una entidad, las solicitudes de privacidad y soporte van a {supportEmail}."
+          "Agasari ofrece software de reservas para restaurantes. El restaurante es responsable del tratamiento de datos de clientes; Agasari actúa como encargado para esos datos y como responsable para cuentas y facturacion.",
+          "Agasari aun no es operado por una empresa registrada. Hasta constituir una entidad, las solicitudes de privacidad y soporte van a {supportEmail}."
         ]
       },
       {

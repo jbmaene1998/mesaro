@@ -17,7 +17,7 @@ function useRestaurantNameFromSlug() {
   const params = useParams();
   const [searchParams] = useSearchParams();
 
-  const slug = params.slug ?? searchParams.get("restaurantSlug") ?? searchParams.get("slug") ?? "mesaro";
+  const slug = params.slug ?? searchParams.get("restaurantSlug") ?? searchParams.get("slug") ?? "";
 
   return useMemo(() => formatSlugName(slug), [slug]);
 }

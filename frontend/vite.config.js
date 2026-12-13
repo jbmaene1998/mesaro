@@ -33,7 +33,7 @@ function escapeJsString(value) {
 }
 function publicSiteFilesPlugin(marketingUrl, productName) {
     var origin = stripTrailingSlash(marketingUrl || DEFAULT_MARKETING_URL);
-    var safeName = productName.trim() || "Mesaro";
+    var safeName = productName.trim() || "Agasari";
     var widgetPath = path.resolve(__dirname, "public/widget.js");
     var writeWidget = function (contents) { return contents.split("__PRODUCT_NAME__").join(escapeJsString(safeName)); };
     return {
@@ -65,7 +65,7 @@ function publicSiteFilesPlugin(marketingUrl, productName) {
             this.emitFile({ type: "asset", fileName: "robots.txt", source: renderRobots(origin) });
         },
         transformIndexHtml: function (html) {
-            return html.replace("<title>Mesaro</title>", "<title>".concat(escapeHtml(safeName), "</title>"));
+            return html.replace("<title>Agasari</title>", "<title>".concat(escapeHtml(safeName), "</title>"));
         },
         closeBundle: function () {
             var built = path.resolve(__dirname, "dist/widget.js");
@@ -80,7 +80,7 @@ export default defineConfig(function (_a) {
     var command = _a.command, mode = _a.mode;
     var fileEnv = loadEnv(mode, path.resolve(__dirname), "VITE_");
     var marketingUrl = ((_b = process.env.VITE_MARKETING_URL) === null || _b === void 0 ? void 0 : _b.trim()) || ((_c = fileEnv.VITE_MARKETING_URL) === null || _c === void 0 ? void 0 : _c.trim()) || DEFAULT_MARKETING_URL;
-    var productName = ((_d = process.env.VITE_PRODUCT_NAME) === null || _d === void 0 ? void 0 : _d.trim()) || ((_e = fileEnv.VITE_PRODUCT_NAME) === null || _e === void 0 ? void 0 : _e.trim()) || "Mesaro";
+    var productName = ((_d = process.env.VITE_PRODUCT_NAME) === null || _d === void 0 ? void 0 : _d.trim()) || ((_e = fileEnv.VITE_PRODUCT_NAME) === null || _e === void 0 ? void 0 : _e.trim()) || "Agasari";
     if (command === "build" && mode === "production") {
         assertProductionApiUrl();
     }

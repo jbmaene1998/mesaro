@@ -67,7 +67,7 @@ export function AccountPage() {
       passwordMismatch: "Passwords do not match.",
       submitPassword: "Change password",
       deleteAccount: "Delete account",
-      deleteAccountDesc: "Permanently close your Mesaro account. This cannot be undone.",
+      deleteAccountDesc: "Permanently close your Agasari account. This cannot be undone.",
       deleteAccountWarning:
         "Your account is deactivated immediately. Staff memberships are removed and any active subscription is cancelled.",
       deleteOwnerWarning:
@@ -102,7 +102,7 @@ export function AccountPage() {
       passwordMismatch: "Wachtwoorden komen niet overeen.",
       submitPassword: "Wachtwoord wijzigen",
       deleteAccount: "Account verwijderen",
-      deleteAccountDesc: "Sluit je Mesaro-account permanent. Dit kan niet ongedaan worden gemaakt.",
+      deleteAccountDesc: "Sluit je Agasari-account permanent. Dit kan niet ongedaan worden gemaakt.",
       deleteAccountWarning:
         "Je account wordt meteen gedeactiveerd. Lidmaatschappen worden verwijderd en een actief abonnement wordt geannuleerd.",
       deleteOwnerWarning:
@@ -137,7 +137,7 @@ export function AccountPage() {
       passwordMismatch: "Les mots de passe ne correspondent pas.",
       submitPassword: "Changer le mot de passe",
       deleteAccount: "Supprimer le compte",
-      deleteAccountDesc: "Fermez definitivement votre compte Mesaro. Action irreversible.",
+      deleteAccountDesc: "Fermez definitivement votre compte Agasari. Action irreversible.",
       deleteAccountWarning:
         "Votre compte est desactive immediatement. Les appartenances sont retirees et tout abonnement actif est annule.",
       deleteOwnerWarning:
@@ -172,7 +172,7 @@ export function AccountPage() {
       passwordMismatch: "Las contrasenas no coinciden.",
       submitPassword: "Cambiar contrasena",
       deleteAccount: "Eliminar cuenta",
-      deleteAccountDesc: "Cierra tu cuenta de Mesaro de forma permanente. No se puede deshacer.",
+      deleteAccountDesc: "Cierra tu cuenta de Agasari de forma permanente. No se puede deshacer.",
       deleteAccountWarning:
         "Tu cuenta se desactiva de inmediato. Se eliminan membresias y se cancela cualquier suscripcion activa.",
       deleteOwnerWarning:

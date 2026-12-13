@@ -30,12 +30,12 @@ public class IcsService {
      * @param uidDomain host appended to calendar UIDs, taken from the sender address in production
      */
     public IcsService(String uidDomain) {
-        this(uidDomain, "Mesaro");
+        this(uidDomain, "Agasari");
     }
 
     public IcsService(String uidDomain, String productName) {
         this.uidDomain = uidDomain == null || uidDomain.isBlank() ? "example.test" : uidDomain.trim();
-        this.productName = productName == null || productName.isBlank() ? "Mesaro" : productName.trim();
+        this.productName = productName == null || productName.isBlank() ? "Agasari" : productName.trim();
     }
 
     /**

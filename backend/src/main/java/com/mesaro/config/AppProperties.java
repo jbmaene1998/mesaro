@@ -7,7 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
 /**
- * Type-safe configuration properties for the Mesaro application.
+ * Type-safe configuration properties for the application.
  *
  * Binds to the 'app' prefix in application.yml.
  * All properties are validated at startup.
@@ -54,7 +54,7 @@ public class AppProperties {
      * User-facing product name. Packages, classes, and stored data keep the code name.
      */
     @NotBlank
-    private String productName = "Mesaro";
+    private String productName = "Agasari";
 
     @NotNull
     private Cors cors = new Cors();
@@ -123,14 +123,33 @@ public class AppProperties {
     }
 
     /**
-     * Replaces the default product name in user-facing copy. A single pass, so the
-     * replacement text is not scanned again.
+     * Replaces product-name tokens in user-facing copy. One left-to-right pass, so
+     * the inserted name is not scanned again. {@code {productName}} and {@code Agasari}
+     * are the tokens. {@code Mesaro} remains so leftover copy still follows the setting.
      */
     public static String applyProductName(String text, String productName) {
         if (text == null || productName == null || productName.isBlank()) {
             return text;
         }
-        return text.replace("Mesaro", productName);
+        String name = productName.trim();
+        StringBuilder out = new StringBuilder(text.length());
+        int index = 0;
+        while (index < text.length()) {
+            if (text.startsWith("{productName}", index)) {
+                out.append(name);
+                index += "{productName}".length();
+            } else if (text.startsWith("Agasari", index)) {
+                out.append(name);
+                index += "Agasari".length();
+            } else if (text.startsWith("Mesaro", index)) {
+                out.append(name);
+                index += "Mesaro".length();
+            } else {
+                out.append(text.charAt(index));
+                index++;
+            }
+        }
+        return out.toString();
     }
 
     public Cors getCors() {
@@ -236,7 +255,7 @@ public class AppProperties {
         @NotBlank
         private String fromAddress = "noreply@example.test";
 
-        private String fromName = "Mesaro";
+        private String fromName = "Agasari";
         private String supportAddress = "support@example.test";
 
         @NotNull

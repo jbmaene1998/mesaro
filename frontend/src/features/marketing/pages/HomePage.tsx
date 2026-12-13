@@ -56,7 +56,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     metaTitle: "Restaurant Reservation Software Without Commission",
     metaDescription: "Manage restaurant reservations, table holds, and shifts in one place. Flat €49.99/month, no per-cover fees, 14-day free trial. No credit card required.",
     heroBadge: "Built on 10+ years of hospitality experience",
-    heroTitle: "Your front desk stops taking reservation calls at 7pm. Mesaro doesn't.",
+    heroTitle: "Your front desk stops taking reservation calls at 7pm. Agasari doesn't.",
     heroLead: "Reservations, table holds, and shift planning — managed in one place, available 24 hours a day, at a flat €49.99 per month with no per-cover commission.",
     heroTrustLine: "No credit card required. No contracts. Cancel anytime.",
     heroBullets: [
@@ -81,12 +81,12 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Your booking platform charges €1.50 per cover. You seat 3,000 guests a month. That's €4,500 gone — every month.",
       "A guest books online for Saturday at 8pm. Another calls and gets the same table. One of them leaves angry. Neither comes back."
     ],
-    benefitEyebrow: "How Mesaro works",
+    benefitEyebrow: "How Agasari works",
     benefitTitle: "Every reservation locked in before it reaches your team.",
     benefits: [
       {
         title: "No reservation can slip through",
-        body: "When a guest starts booking online, Mesaro immediately places a timed hold on that table. No other booking can claim that slot. If the guest doesn't confirm, the hold releases automatically. No manual chasing. No conflicts."
+        body: "When a guest starts booking online, Agasari immediately places a timed hold on that table. No other booking can claim that slot. If the guest doesn't confirm, the hold releases automatically. No manual chasing. No conflicts."
       },
       {
         title: "Your team knows exactly what's coming",
@@ -103,7 +103,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     features: [
       { title: "Real-time availability", description: "Slots update the moment a booking lands or a hold expires. Guests always see what's actually open — not a cached version from an hour ago." },
       { title: "Embeddable booking widget", description: "One iframe on your website. Guests book without leaving your domain, without being redirected to a marketplace. Setup takes two minutes." },
-      { title: "Shift and closures management", description: "Define shifts by day and service. Block closures and holidays. Mesaro only shows bookable slots that match your published shifts — automatically." },
+      { title: "Shift and closures management", description: "Define shifts by day and service. Block closures and holidays. Agasari only shows bookable slots that match your published shifts — automatically." },
       { title: "Role-based staff access", description: "Owners, managers, and front-of-house staff each see exactly what they need. No configuration required beyond assigning the role at invite." },
       { title: "Multi-location under one login", description: "Manage all your restaurants from one account. Each location is separate; you see the full picture from the top level." },
       { title: "Full audit log", description: "Every reservation change — creation, edit, cancellation — is recorded with a timestamp and the name of the staff member who made it." }
@@ -117,7 +117,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     faqItems: [
       {
         question: "Is this safe to use for a fully booked Saturday evening?",
-        answer: "Yes. Mesaro uses real-time table holds backed by Redis — two guests cannot book the same slot simultaneously. The hold either converts to a confirmed reservation or releases automatically. This is not a nice-to-have — it's the core of how the system works."
+        answer: "Yes. Agasari uses real-time table holds backed by Redis — two guests cannot book the same slot simultaneously. The hold either converts to a confirmed reservation or releases automatically. This is not a nice-to-have — it's the core of how the system works."
       },
       {
         question: "Can my front-of-house staff use this without training?",
@@ -128,7 +128,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         answer: GUEST_RETENTION_SUMMARY.en
       },
       {
-        question: "Does Mesaro replace phone reservations?",
+        question: "Does Agasari replace phone reservations?",
         answer: "It handles online bookings automatically. Staff can also create reservations manually for phone bookings — they appear in the same timeline. You don't need to reconcile two separate systems."
       }
     ],
@@ -158,7 +158,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     metaTitle: "Restaurantreserveringssoftware Zonder Commissie",
     metaDescription: "Beheer restaurantreserveringen, tafelblokkeringen en shifts op één plek. Vast tarief €49,99/maand, geen commissie per couvert, 14 dagen gratis proefperiode.",
     heroBadge: "Gebouwd op 10+ jaar horecaervaring",
-    heroTitle: "Je front desk stopt met reservatietelefoontjes om 19u. Mesaro niet.",
+    heroTitle: "Je front desk stopt met reservatietelefoontjes om 19u. Agasari niet.",
     heroLead: "Reserveringen, tafelblokkades en shiftplanning — beheerd op één plek, 24 uur per dag beschikbaar, voor een vast tarief van €49,99 per maand zonder commissie.",
     heroTrustLine: "Geen creditcard vereist. Geen contract. Altijd opzegbaar.",
     heroBullets: [
@@ -183,12 +183,12 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Je boekingsplatform rekent €1,50 per couvert. Je bedient 3.000 gasten per maand. Dat is €4.500 weg — elke maand.",
       "Een gast boekt online voor zaterdag om 20:00. Een andere belt en krijgt dezelfde tafel. Eén van hen gaat boos weg. Geen van beiden komt terug."
     ],
-    benefitEyebrow: "Hoe Mesaro werkt",
+    benefitEyebrow: "Hoe Agasari werkt",
     benefitTitle: "Elke reservatie vastgelegd voor die je team bereikt.",
     benefits: [
       {
         title: "Geen enkele reservatie kan wegvallen",
-        body: "Wanneer een gast online begint te boeken, plaatst Mesaro meteen een tijdgebonden blokkade op die tafel. Geen andere boeking kan dat slot opeisen. Bevestigt de gast niet, dan vrijkomt het slot automatisch. Geen handmatig opvolgen. Geen conflicten."
+        body: "Wanneer een gast online begint te boeken, plaatst Agasari meteen een tijdgebonden blokkade op die tafel. Geen andere boeking kan dat slot opeisen. Bevestigt de gast niet, dan vrijkomt het slot automatisch. Geen handmatig opvolgen. Geen conflicten."
       },
       {
         title: "Je team weet precies wat er komt",
@@ -205,7 +205,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     features: [
       { title: "Realtime beschikbaarheid", description: "Slots worden bijgewerkt zodra een boeking binnenkomt of een blokkade vervalt. Gasten zien altijd wat werkelijk beschikbaar is." },
       { title: "Insluitbare boekingswidget", description: "Één iframe op je website. Gasten boeken zonder jouw domein te verlaten. Installatie duurt twee minuten." },
-      { title: "Shift- en openingstijdenbeheer", description: "Definieer shifts per dag en service. Blokkeer sluitingen en feestdagen. Mesaro toont alleen boekbare slots die overeenkomen met je echte openingstijden." },
+      { title: "Shift- en openingstijdenbeheer", description: "Definieer shifts per dag en service. Blokkeer sluitingen en feestdagen. Agasari toont alleen boekbare slots die overeenkomen met je echte openingstijden." },
       { title: "Rolgebaseerde personeelstoegang", description: "Eigenaars, managers en front-of-house personeel zien elk precies wat ze nodig hebben. Geen configuratie nodig buiten het toewijzen van de rol bij uitnodiging." },
       { title: "Multi-locatie onder één login", description: "Beheer al je restaurants vanuit één account. Elke locatie is afzonderlijk; jij ziet het totaalplaatje." },
       { title: "Volledig auditlogboek", description: "Elke reserveringswijziging — aanmaak, aanpassing, annulering — wordt geregistreerd met tijdstempel en naam van het personeelslid." }
@@ -219,7 +219,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     faqItems: [
       {
         question: "Is dit veilig voor een volledig bezette zaterdagavond?",
-        answer: "Ja. Mesaro gebruikt realtime tafelblokkeringen via Redis — twee gasten kunnen niet tegelijkertijd hetzelfde slot boeken. De blokkade wordt bevestiging of vrijgegeven automatisch. Dit is de kern van hoe het systeem werkt."
+        answer: "Ja. Agasari gebruikt realtime tafelblokkeringen via Redis — twee gasten kunnen niet tegelijkertijd hetzelfde slot boeken. De blokkade wordt bevestiging of vrijgegeven automatisch. Dit is de kern van hoe het systeem werkt."
       },
       {
         question: "Kan mijn front-of-house personeel dit zonder training gebruiken?",
@@ -230,7 +230,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         answer: GUEST_RETENTION_SUMMARY.nl
       },
       {
-        question: "Vervangt Mesaro telefonische reservaties?",
+        question: "Vervangt Agasari telefonische reservaties?",
         answer: "Het verwerkt online boekingen automatisch. Medewerkers kunnen ook handmatig reservaties aanmaken voor telefonische boekingen — die verschijnen in dezelfde tijdlijn."
       }
     ],
@@ -239,7 +239,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     walkthroughTitle: "Heb je eerst een specifieke vraag?",
     walkthroughLead: "We antwoorden binnen één werkdag. Geen automatische antwoorden, geen verkoopscripts.",
     trustItems: [
-      { title: "14 dagen proef", body: "Volledige toegang om Mesaro met jouw restaurant te testen. Geen creditcard vereist." },
+      { title: "14 dagen proef", body: "Volledige toegang om Agasari met jouw restaurant te testen. Geen creditcard vereist." },
       { title: "€49,99 / maand", body: "Eén vast tarief per restaurant. Geen commissie per couvert." },
       { title: "Jouw boekings-URL", body: "Gasten boeken via jouw pagina of widget — geen marketplace." },
       { title: "Support", body: "We antwoorden via het contactformulier binnen één werkdag." }
@@ -260,7 +260,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     metaTitle: "Logiciel de Reservation Restaurant Sans Commission",
     metaDescription: "Gerez reservations, blocages de tables et services depuis un seul endroit. Forfait fixe 49,99 €/mois, sans commission par couvert, essai gratuit 14 jours.",
     heroBadge: "Construit sur plus de 10 ans d'experience en restauration",
-    heroTitle: "Votre accueil arrete de prendre des reservations par telephone a 19h. Mesaro, non.",
+    heroTitle: "Votre accueil arrete de prendre des reservations par telephone a 19h. Agasari, non.",
     heroLead: "Reservations, blocages de tables et planification des services — geres depuis un seul endroit, disponibles 24h/24, a 49,99 € par mois sans commission par couvert.",
     heroTrustLine: "Pas de carte bancaire requise. Pas de contrat. Resiliation possible a tout moment.",
     heroBullets: [
@@ -270,7 +270,7 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Gestion des services et horaires d'ouverture",
       "Acces par role pour toute votre equipe"
     ],
-    sideTitle: "Ce qui change quand vous passez a Mesaro",
+    sideTitle: "Ce qui change quand vous passez a Agasari",
     sideBullets: [
       "Les clients ne peuvent jamais reserver une table qui n'est pas reellement disponible — les blocages Redis la verrouillent avant confirmation.",
       "Votre salle voit le service complet du lendemain avant d'arriver.",
@@ -285,12 +285,12 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Votre plateforme de reservation facture 1,50 € par couvert. Vous accueillez 3 000 clients par mois. C'est 4 500 € perdus — chaque mois.",
       "Un client reserve en ligne pour samedi a 20h. Un autre appelle et obtient la meme table. L'un repart en colere. Aucun des deux ne revient."
     ],
-    benefitEyebrow: "Comment fonctionne Mesaro",
+    benefitEyebrow: "Comment fonctionne Agasari",
     benefitTitle: "Chaque reservation confirmee avant qu'elle n'atteigne votre equipe.",
     benefits: [
       {
         title: "Aucune reservation ne peut passer a la trappe",
-        body: "Quand un client commence a reserver en ligne, Mesaro place immediatement un blocage temporaire sur cette table. Aucune autre reservation ne peut prendre ce creneau. Si le client ne confirme pas, le blocage se libere automatiquement. Sans suivi manuel. Sans conflit."
+        body: "Quand un client commence a reserver en ligne, Agasari place immediatement un blocage temporaire sur cette table. Aucune autre reservation ne peut prendre ce creneau. Si le client ne confirme pas, le blocage se libere automatiquement. Sans suivi manuel. Sans conflit."
       },
       {
         title: "Votre equipe sait exactement ce qui arrive",
@@ -307,7 +307,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     features: [
       { title: "Disponibilite en temps reel", description: "Les creneaux se mettent a jour des qu'une reservation arrive ou qu'un blocage expire. Les clients voient toujours ce qui est vraiment disponible." },
       { title: "Widget de reservation integrable", description: "Un seul iframe sur votre site. Les clients reservent sans quitter votre domaine, sans etre redirige vers une marketplace. Installation en deux minutes." },
-      { title: "Gestion des services et horaires", description: "Definissez des services par jour. Bloquez fermetures et jours feries. Mesaro n'affiche que les creneaux reservables qui correspondent a vos vraies heures d'ouverture." },
+      { title: "Gestion des services et horaires", description: "Definissez des services par jour. Bloquez fermetures et jours feries. Agasari n'affiche que les creneaux reservables qui correspondent a vos vraies heures d'ouverture." },
       { title: "Acces du personnel par role", description: "Proprietaires, managers et personnel de salle voient exactement ce dont ils ont besoin. Aucune configuration necessaire au-dela de l'attribution du role." },
       { title: "Multi-etablissements sous un seul compte", description: "Gerez tous vos restaurants depuis un compte. Chaque etablissement est separe ; vous voyez la vue d'ensemble." },
       { title: "Journal d'audit complet", description: "Chaque modification de reservation — creation, edition, annulation — est enregistree avec horodatage et nom du membre du personnel." }
@@ -321,7 +321,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     faqItems: [
       {
         question: "Est-ce fiable pour un samedi soir complet ?",
-        answer: "Oui. Mesaro utilise des blocages de tables en temps reel via Redis — deux clients ne peuvent pas reserver le meme creneau simultanement. Le blocage se convertit en reservation confirmee ou se libere automatiquement. C'est le coeur du fonctionnement du systeme."
+        answer: "Oui. Agasari utilise des blocages de tables en temps reel via Redis — deux clients ne peuvent pas reserver le meme creneau simultanement. Le blocage se convertit en reservation confirmee ou se libere automatiquement. C'est le coeur du fonctionnement du systeme."
       },
       {
         question: "Mon personnel de salle peut-il utiliser ceci sans formation ?",
@@ -332,7 +332,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         answer: GUEST_RETENTION_SUMMARY.fr
       },
       {
-        question: "Mesaro remplace-t-il les reservations par telephone ?",
+        question: "Agasari remplace-t-il les reservations par telephone ?",
         answer: "Il gere les reservations en ligne automatiquement. Le personnel peut aussi creer des reservations manuellement pour les appels telephoniques — elles apparaissent dans la meme chronologie."
       }
     ],
@@ -341,7 +341,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     walkthroughTitle: "Vous avez d'abord une question specifique ?",
     walkthroughLead: "Nous repondons sous un jour ouvre. Pas de reponse automatique, pas de script de vente.",
     trustItems: [
-      { title: "Essai 14 jours", body: "Acces complet pour tester Mesaro avec votre restaurant. Pas de carte requise." },
+      { title: "Essai 14 jours", body: "Acces complet pour tester Agasari avec votre restaurant. Pas de carte requise." },
       { title: "49,99 € / mois", body: "Un forfait fixe par restaurant. Aucune commission par couvert." },
       { title: "Votre URL de reservation", body: "Les clients reservent sur votre page ou widget — pas une marketplace." },
       { title: "Support", body: "Nous repondons via le formulaire de contact sous un jour ouvre." }
@@ -362,7 +362,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     metaTitle: "Software de Reservas para Restaurantes Sin Comision",
     metaDescription: "Gestiona reservas, bloqueos de mesa y turnos en un solo lugar. Tarifa fija de 49,99 €/mes, sin comision por comensal, prueba gratuita de 14 dias.",
     heroBadge: "Construido sobre mas de 10 anos de experiencia en hosteleria",
-    heroTitle: "Tu recepcion deja de atender llamadas de reserva a las 19h. Mesaro no.",
+    heroTitle: "Tu recepcion deja de atender llamadas de reserva a las 19h. Agasari no.",
     heroLead: "Reservas, bloqueos de mesa y planificacion de turnos — gestionados en un solo lugar, disponibles las 24 horas, por una tarifa fija de 49,99 € al mes sin comision por comensal.",
     heroTrustLine: "Sin tarjeta de credito. Sin contrato. Cancelacion en cualquier momento.",
     heroBullets: [
@@ -372,7 +372,7 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Gestion de turnos y horarios de apertura",
       "Acceso por roles para todo tu equipo"
     ],
-    sideTitle: "Que cambia cuando cambias a Mesaro",
+    sideTitle: "Que cambia cuando cambias a Agasari",
     sideBullets: [
       "Los clientes nunca pueden reservar una mesa que no esta disponible — los bloqueos Redis la aseguran antes de la confirmacion.",
       "Tu sala ve el servicio completo del dia siguiente antes de llegar.",
@@ -387,12 +387,12 @@ const COPY: Record<SupportedLocale, Copy> = {
       "Tu plataforma de reservas cobra 1,50 € por comensal. Atiendes 3.000 clientes al mes. Son 4.500 € perdidos — cada mes.",
       "Un cliente reserva en linea para el sabado a las 20h. Otro llama y consigue la misma mesa. Uno se va enfadado. Ninguno vuelve."
     ],
-    benefitEyebrow: "Como funciona Mesaro",
+    benefitEyebrow: "Como funciona Agasari",
     benefitTitle: "Cada reserva confirmada antes de llegar a tu equipo.",
     benefits: [
       {
         title: "Ninguna reserva puede escaparse",
-        body: "Cuando un cliente empieza a reservar en linea, Mesaro coloca inmediatamente un bloqueo temporal en esa mesa. Ninguna otra reserva puede reclamar ese hueco. Si el cliente no confirma, el bloqueo se libera automaticamente. Sin seguimiento manual. Sin conflictos."
+        body: "Cuando un cliente empieza a reservar en linea, Agasari coloca inmediatamente un bloqueo temporal en esa mesa. Ninguna otra reserva puede reclamar ese hueco. Si el cliente no confirma, el bloqueo se libera automaticamente. Sin seguimiento manual. Sin conflictos."
       },
       {
         title: "Tu equipo sabe exactamente lo que viene",
@@ -409,7 +409,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     features: [
       { title: "Disponibilidad en tiempo real", description: "Los huecos se actualizan en el momento en que llega una reserva o expira un bloqueo. Los clientes siempre ven lo que realmente esta disponible." },
       { title: "Widget de reserva integrable", description: "Un solo iframe en tu web. Los clientes reservan sin salir de tu dominio, sin ser redirigidos a un marketplace. Instalacion en dos minutos." },
-      { title: "Gestion de turnos y horarios", description: "Define turnos por dia y servicio. Bloquea cierres y festivos. Mesaro solo muestra huecos reservables que coincidan con tus horarios reales de apertura." },
+      { title: "Gestion de turnos y horarios", description: "Define turnos por dia y servicio. Bloquea cierres y festivos. Agasari solo muestra huecos reservables que coincidan con tus horarios reales de apertura." },
       { title: "Acceso del personal por roles", description: "Propietarios, gestores y personal de sala ven exactamente lo que necesitan. Sin configuracion adicional mas alla de asignar el rol al invitar." },
       { title: "Multi-local bajo un solo acceso", description: "Gestiona todos tus restaurantes desde una cuenta. Cada local es independiente; tu ves el panorama completo." },
       { title: "Registro de auditoria completo", description: "Cada cambio en una reserva — creacion, edicion, cancelacion — queda registrado con marca de tiempo y nombre del empleado." }
@@ -423,7 +423,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     faqItems: [
       {
         question: "¿Es seguro para un sabado por la noche con el aforo completo?",
-        answer: "Si. Mesaro usa bloqueos de mesa en tiempo real respaldados por Redis — dos clientes no pueden reservar el mismo hueco simultaneamente. El bloqueo se convierte en reserva confirmada o se libera automaticamente. Este es el nucleo de como funciona el sistema."
+        answer: "Si. Agasari usa bloqueos de mesa en tiempo real respaldados por Redis — dos clientes no pueden reservar el mismo hueco simultaneamente. El bloqueo se convierte en reserva confirmada o se libera automaticamente. Este es el nucleo de como funciona el sistema."
       },
       {
         question: "¿Puede usar esto el personal de sala sin formacion?",
@@ -434,7 +434,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         answer: GUEST_RETENTION_SUMMARY.es
       },
       {
-        question: "¿Mesaro reemplaza las reservas telefonicas?",
+        question: "¿Agasari reemplaza las reservas telefonicas?",
         answer: "Gestiona las reservas en linea automaticamente. El personal tambien puede crear reservas manualmente para llamadas telefonicas — aparecen en el mismo cronograma."
       }
     ],
@@ -443,7 +443,7 @@ const COPY: Record<SupportedLocale, Copy> = {
     walkthroughTitle: "¿Tienes primero una pregunta especifica?",
     walkthroughLead: "Respondemos en un dia laborable. Sin respuestas automaticas, sin guiones de ventas.",
     trustItems: [
-      { title: "Prueba 14 dias", body: "Acceso completo para probar Mesaro con tu restaurante. Sin tarjeta de credito." },
+      { title: "Prueba 14 dias", body: "Acceso completo para probar Agasari con tu restaurante. Sin tarjeta de credito." },
       { title: "49,99 € / mes", body: "Una tarifa fija por restaurante. Sin comision por comensal." },
       { title: "Tu URL de reservas", body: "Los clientes reservan en tu pagina o widget — no en un marketplace." },
       { title: "Soporte", body: "Respondemos por el formulario de contacto en un dia laborable." }
@@ -526,7 +526,7 @@ export function HomePage() {
             className="max-w-3xl"
           >
             <p className="mk-display text-[clamp(3.5rem,12vw,7.5rem)] leading-[1.05] text-[var(--mk-mist)]">
-              Mesaro
+              Agasari
             </p>
             <h1 className="mt-6 max-w-2xl text-2xl font-medium leading-snug text-[var(--mk-stone)] sm:text-3xl">
               {copy.heroTitle}
@@ -607,12 +607,12 @@ export function HomePage() {
             src="/marketing/device-dashboard.jpg"
             alt={
               locale === "nl"
-                ? "Mesaro dashboard op een tablet aan de hoststand"
+                ? "Agasari dashboard op een tablet aan de hoststand"
                 : locale === "fr"
-                  ? "Tableau de bord Mesaro sur une tablette au pupitre"
+                  ? "Tableau de bord Agasari sur une tablette au pupitre"
                   : locale === "es"
-                    ? "Panel de Mesaro en una tableta en el host stand"
-                    : "Mesaro dashboard on a tablet at the host stand"
+                    ? "Panel de Agasari en una tableta en el host stand"
+                    : "Agasari dashboard on a tablet at the host stand"
             }
             className="aspect-[4/5] rounded-[2rem]"
             intensity={28}
@@ -638,12 +638,12 @@ export function HomePage() {
                     src="/marketing/ui-timeline.jpg"
                     alt={
                       locale === "nl"
-                        ? "Mesaro service-tijdlijn met gereserveerde tafels"
+                        ? "Agasari service-tijdlijn met gereserveerde tafels"
                         : locale === "fr"
-                          ? "Timeline de service Mesaro avec réservations"
+                          ? "Timeline de service Agasari avec réservations"
                           : locale === "es"
-                            ? "Timeline de servicio Mesaro con reservas"
-                            : "Mesaro service timeline with table reservations"
+                            ? "Timeline de servicio Agasari con reservas"
+                            : "Agasari service timeline with table reservations"
                     }
                     className="aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-[var(--mk-line)]"
                     intensity={22}
@@ -653,12 +653,12 @@ export function HomePage() {
                     src="/marketing/ui-tables.jpg"
                     alt={
                       locale === "nl"
-                        ? "Mesaro tafelstatus live overzicht"
+                        ? "Agasari tafelstatus live overzicht"
                         : locale === "fr"
-                          ? "Statut live des tables dans Mesaro"
+                          ? "Statut live des tables dans Agasari"
                           : locale === "es"
-                            ? "Estado en vivo de mesas en Mesaro"
-                            : "Mesaro live table status overview"
+                            ? "Estado en vivo de mesas en Agasari"
+                            : "Agasari live table status overview"
                     }
                     className="aspect-[16/10] overflow-hidden rounded-[1.75rem] border border-[var(--mk-line)]"
                     intensity={22}
@@ -733,12 +733,12 @@ export function HomePage() {
               src="/marketing/ui-reservations.jpg"
               alt={
                 locale === "nl"
-                  ? "Mesaro reservatielijst met filters en status"
+                  ? "Agasari reservatielijst met filters en status"
                   : locale === "fr"
-                    ? "Liste des réservations Mesaro avec filtres et statut"
+                    ? "Liste des réservations Agasari avec filtres et statut"
                     : locale === "es"
-                      ? "Lista de reservas Mesaro con filtros y estado"
-                      : "Mesaro reservations list with filters and status"
+                      ? "Lista de reservas Agasari con filtros y estado"
+                      : "Agasari reservations list with filters and status"
               }
               className="min-h-[260px] border-t border-[var(--mk-line)] lg:min-h-full lg:border-l lg:border-t-0"
               intensity={16}

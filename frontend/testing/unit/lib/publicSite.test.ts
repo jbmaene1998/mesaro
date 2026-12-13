@@ -28,7 +28,7 @@ describe("public site config", () => {
     expect(MARKETING_URL).toBe("https://www.example.test");
     expect(SUPPORT_EMAIL).toBe("support@example.test");
     expect(SENDER_EMAIL).toBe("noreply@example.test");
-    expect(PRODUCT_NAME).toBe("Mesaro");
+    expect(PRODUCT_NAME).toBe("Agasari");
     for (const value of [APP_URL, MARKETING_URL, SUPPORT_EMAIL, SENDER_EMAIL]) {
       expect(value).not.toContain("mesaro.com");
       expect(value).not.toContain("mesaro.app");
@@ -48,8 +48,11 @@ describe("public site config", () => {
     expect(senderDomain()).toBe("example.test");
     expect(senderDomain("noreply@calendar.example.test")).toBe("calendar.example.test");
     expect(fillSupportEmail("Contact {supportEmail}.")).toBe(`Contact ${SUPPORT_EMAIL}.`);
+    expect(applyProductName("Welcome to Agasari", "Northstar")).toBe("Welcome to Northstar");
     expect(applyProductName("Welcome to Mesaro", "Northstar")).toBe("Welcome to Northstar");
-    expect(fillSupportEmail("Mesaro helps {supportEmail}.")).toBe(`Mesaro helps ${SUPPORT_EMAIL}.`);
+    expect(applyProductName("Welcome to {productName}", "Northstar")).toBe("Welcome to Northstar");
+    expect(applyProductName("Welcome to Agasari", "Super Agasari")).toBe("Welcome to Super Agasari");
+    expect(fillSupportEmail("Agasari helps {supportEmail}.")).toBe(`Agasari helps ${SUPPORT_EMAIL}.`);
   });
 
   it("renders sitemap and robots from the marketing origin", () => {

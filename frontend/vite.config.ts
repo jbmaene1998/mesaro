@@ -38,7 +38,7 @@ function escapeJsString(value: string): string {
 
 function publicSiteFilesPlugin(marketingUrl: string, productName: string): Plugin {
   const origin = stripTrailingSlash(marketingUrl || DEFAULT_MARKETING_URL);
-  const safeName = productName.trim() || "Mesaro";
+  const safeName = productName.trim() || "Agasari";
   const widgetPath = path.resolve(__dirname, "public/widget.js");
   const writeWidget = (contents: string) => contents.split("__PRODUCT_NAME__").join(escapeJsString(safeName));
   return {
@@ -69,7 +69,7 @@ function publicSiteFilesPlugin(marketingUrl: string, productName: string): Plugi
       this.emitFile({ type: "asset", fileName: "robots.txt", source: renderRobots(origin) });
     },
     transformIndexHtml(html) {
-      return html.replace("<title>Mesaro</title>", `<title>${escapeHtml(safeName)}</title>`);
+      return html.replace("<title>Agasari</title>", `<title>${escapeHtml(safeName)}</title>`);
     },
     closeBundle() {
       const built = path.resolve(__dirname, "dist/widget.js");
@@ -85,7 +85,7 @@ export default defineConfig(({ command, mode }) => {
   const marketingUrl =
     process.env.VITE_MARKETING_URL?.trim() || fileEnv.VITE_MARKETING_URL?.trim() || DEFAULT_MARKETING_URL;
   const productName =
-    process.env.VITE_PRODUCT_NAME?.trim() || fileEnv.VITE_PRODUCT_NAME?.trim() || "Mesaro";
+    process.env.VITE_PRODUCT_NAME?.trim() || fileEnv.VITE_PRODUCT_NAME?.trim() || "Agasari";
 
   if (command === "build" && mode === "production") {
     assertProductionApiUrl();

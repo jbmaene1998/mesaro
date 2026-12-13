@@ -640,7 +640,7 @@ Move into `.github/workflows/` when enabling Actions, then require status checks
 | Email | `EMAIL_PROVIDER`, `RESEND_*`, `SMTP_*`, `EMAIL_FROM`, `EMAIL_SUPPORT_ADDRESS` |
 | Stripe | `STRIPE_*` |
 | Frontend | `VITE_API_URL`, `VITE_APP_URL`, `VITE_MARKETING_URL`, `VITE_SUPPORT_EMAIL`, `VITE_SENDER_EMAIL`, `VITE_PRODUCT_NAME`, `VITE_STRIPE_PUBLISHABLE_KEY` |
-| Product name | `PRODUCT_NAME` (backend) and `VITE_PRODUCT_NAME` (frontend). Default `Mesaro`. |
+| Product name | `PRODUCT_NAME` (backend) and `VITE_PRODUCT_NAME` (frontend). Default `Agasari`. |
 
 Profiles: `dev` (seed Flyway location + demo data) · `prod`.  
 Management port **9090** (health/prometheus) — keep off public internet.

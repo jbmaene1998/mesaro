@@ -19,7 +19,7 @@ class EmailLayoutTest {
     @Test
     void render_usesInlineCidLogoAndPresentationalTables() {
         EmailDocument doc = EmailDocument.of(
-                "Welcome to Mesaro",
+                "Welcome to Agasari",
                 "Your account is ready",
                 EmailBlocks.plainParagraph("Hello"),
                 "Start Setup",
@@ -37,11 +37,11 @@ class EmailLayoutTest {
         assertThat(html).doesNotContain(".svg");
         assertThat(html).contains("display:none");
         assertThat(html).contains("Your account is ready");
-        assertThat(html).contains("Welcome to Mesaro");
+        assertThat(html).contains("Welcome to Agasari");
         assertThat(html).contains("Start Setup");
         assertThat(html).contains("http://localhost:3000/onboarding");
         assertThat(html).contains("mailto:support@example.test");
-        assertThat(html).contains("Sent by Mesaro");
+        assertThat(html).contains("Sent by Agasari");
     }
 
     @Test

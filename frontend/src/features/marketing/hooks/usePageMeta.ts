@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { MARKETING_URL, PRODUCT_NAME } from "@/lib/publicSite";
 
 const DEFAULT_TITLE = PRODUCT_NAME;
-const DEFAULT_DESCRIPTION = "Mesaro helps restaurant owners and managers run reservations, staffing, and service in one platform.";
+const DEFAULT_DESCRIPTION = `${PRODUCT_NAME} helps restaurant owners and managers run reservations, staffing, and service in one platform.`;
 
 interface HreflangEntry {
   locale: string;

@@ -47,8 +47,8 @@ const COPY: Record<SupportedLocale, {
   };
 }> = {
   en: {
-    title: "Contact Mesaro",
-    description: "Get in touch with the Mesaro team. We respond within one business day — no sales scripts, just a direct conversation about your restaurant.",
+    title: "Contact Agasari",
+    description: "Get in touch with the Agasari team. We respond within one business day — no sales scripts, just a direct conversation about your restaurant.",
     heroTitle: "Talk to us.",
     heroLead: "We respond within one business day. Tell us about your operation and we'll come back with answers specific to your setup — not a generic pitch.",
     sendMessage: "Send a message",
@@ -70,7 +70,7 @@ const COPY: Record<SupportedLocale, {
     nextItems: [
       "You'll hear back within one business day — often the same afternoon.",
       "We'll ask about your current setup: covers, reservation volume, how you handle no-shows.",
-      "If Mesaro is a fit, we can have you live within the hour."
+      "If Agasari is a fit, we can have you live within the hour."
     ],
     ctaTitle: "Rather try it yourself first?",
     ctaLead: "14 days free. No card, no call, no commitment.",
@@ -83,8 +83,8 @@ const COPY: Record<SupportedLocale, {
     }
   },
   nl: {
-    title: "Contact Mesaro",
-    description: "Neem contact op met het Mesaro-team. We antwoorden binnen één werkdag — geen verkoopgesprekken, gewoon een directe conversatie over jouw restaurant.",
+    title: "Contact Agasari",
+    description: "Neem contact op met het Agasari-team. We antwoorden binnen één werkdag — geen verkoopgesprekken, gewoon een directe conversatie over jouw restaurant.",
     heroTitle: "Praat met ons.",
     heroLead: "We antwoorden binnen één werkdag. Vertel ons over jouw operatie en we komen terug met antwoorden die specifiek op jouw situatie zijn afgestemd.",
     sendMessage: "Stuur een bericht",
@@ -106,7 +106,7 @@ const COPY: Record<SupportedLocale, {
     nextItems: [
       "Je hoort van ons binnen één werkdag — vaak dezelfde middag nog.",
       "We vragen naar je huidige setup: couverts, reserveringsvolume, hoe je no-shows beheert.",
-      "Als Mesaro een goede match is, kunnen we je binnen het uur live zetten."
+      "Als Agasari een goede match is, kunnen we je binnen het uur live zetten."
     ],
     ctaTitle: "Liever eerst zelf proberen?",
     ctaLead: "14 dagen gratis. Geen kaart, geen gesprek, geen verplichting.",
@@ -119,8 +119,8 @@ const COPY: Record<SupportedLocale, {
     }
   },
   fr: {
-    title: "Contact Mesaro",
-    description: "Contactez l'equipe Mesaro. Nous repondons sous un jour ouvre — pas de script commercial, juste une conversation directe sur votre restaurant.",
+    title: "Contact Agasari",
+    description: "Contactez l'equipe Agasari. Nous repondons sous un jour ouvre — pas de script commercial, juste une conversation directe sur votre restaurant.",
     heroTitle: "Parlons-en.",
     heroLead: "Nous repondons sous un jour ouvre. Parlez-nous de votre operation et nous reviendrons avec des reponses adaptees a votre situation — pas un argumentaire generique.",
     sendMessage: "Envoyer un message",
@@ -142,7 +142,7 @@ const COPY: Record<SupportedLocale, {
     nextItems: [
       "Vous aurez de nos nouvelles sous un jour ouvre — souvent le meme apres-midi.",
       "Nous vous poserons des questions sur votre configuration actuelle : couverts, volume de reservations, gestion des no-shows.",
-      "Si Mesaro convient, nous pouvons vous rendre operationnel en moins d'une heure."
+      "Si Agasari convient, nous pouvons vous rendre operationnel en moins d'une heure."
     ],
     ctaTitle: "Vous preferez essayer par vous-meme d'abord ?",
     ctaLead: "14 jours gratuits. Sans carte, sans appel, sans engagement.",
@@ -155,8 +155,8 @@ const COPY: Record<SupportedLocale, {
     }
   },
   es: {
-    title: "Contacto Mesaro",
-    description: "Ponte en contacto con el equipo de Mesaro. Respondemos en un dia habil — sin guiones de venta, solo una conversacion directa sobre tu restaurante.",
+    title: "Contacto Agasari",
+    description: "Ponte en contacto con el equipo de Agasari. Respondemos en un dia habil — sin guiones de venta, solo una conversacion directa sobre tu restaurante.",
     heroTitle: "Hablemos.",
     heroLead: "Respondemos en un dia habil. Cuentanos sobre tu operacion y volveremos con respuestas especificas para tu situacion — no un discurso generico.",
     sendMessage: "Enviar un mensaje",
@@ -178,7 +178,7 @@ const COPY: Record<SupportedLocale, {
     nextItems: [
       "Tendras respuesta en un dia habil — a menudo la misma tarde.",
       "Te preguntaremos sobre tu configuracion actual: comensales, volumen de reservas, como gestionas los no-shows.",
-      "Si Mesaro es la solucion adecuada, podemos tenerte en marcha en menos de una hora."
+      "Si Agasari es la solucion adecuada, podemos tenerte en marcha en menos de una hora."
     ],
     ctaTitle: "Prefieres probarlo tu mismo primero?",
     ctaLead: "14 dias gratis. Sin tarjeta, sin llamada, sin compromiso.",

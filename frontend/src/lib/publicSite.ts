@@ -7,7 +7,7 @@ import {
 export const DEFAULT_APP_URL = "https://app.example.test";
 export const DEFAULT_SUPPORT_EMAIL = "support@example.test";
 export const DEFAULT_SENDER_EMAIL = "noreply@example.test";
-export const DEFAULT_PRODUCT_NAME = "Mesaro";
+export const DEFAULT_PRODUCT_NAME = "Agasari";
 
 function configured(value: string | undefined, fallback: string): string {
   const trimmed = value?.trim();
@@ -26,13 +26,32 @@ export const SUPPORT_EMAIL = configured(import.meta.env.VITE_SUPPORT_EMAIL, DEFA
 export const SENDER_EMAIL = configured(import.meta.env.VITE_SENDER_EMAIL, DEFAULT_SENDER_EMAIL);
 export const PRODUCT_NAME = configured(import.meta.env.VITE_PRODUCT_NAME, DEFAULT_PRODUCT_NAME);
 
-/** Replaces the default product name in user-facing copy. One pass. */
+/**
+ * Replaces the product-name tokens in user-facing copy.
+ * One left-to-right pass, so a custom name is not scanned again.
+ * `{productName}` and the current default are the tokens. `Mesaro` remains
+ * so any leftover copy still follows the setting.
+ */
+const PRODUCT_NAME_TOKENS = ["{productName}", DEFAULT_PRODUCT_NAME, "Mesaro"] as const;
+
 export function applyProductName(text: string, productName: string = PRODUCT_NAME): string {
   if (!text) {
     return text;
   }
   const name = productName.trim() || DEFAULT_PRODUCT_NAME;
-  return text.split("{productName}").join(name).split("Mesaro").join(name);
+  let result = "";
+  let index = 0;
+  while (index < text.length) {
+    const token = PRODUCT_NAME_TOKENS.find((candidate) => text.startsWith(candidate, index));
+    if (token) {
+      result += name;
+      index += token.length;
+    } else {
+      result += text[index];
+      index += 1;
+    }
+  }
+  return result;
 }
 
 /**

@@ -28,24 +28,24 @@ const COPY: Record<SupportedLocale, {
   ctaLead: string;
 }> = {
   en: {
-    metaTitle: "About Mesaro — Built on 10 Years of Hospitality Experience",
-    description: "Mesaro is a restaurant reservation platform built by hospitality professionals. No marketplace, no commission, no shared guest data.",
-    heroBadge: "About Mesaro",
+    metaTitle: "About Agasari — Built on 10 Years of Hospitality Experience",
+    description: "Agasari is a restaurant reservation platform built by hospitality professionals. No marketplace, no commission, no shared guest data.",
+    heroBadge: "About Agasari",
     heroTitle: "Reservations are not a software problem. They're an operations problem.",
-    heroLead: "Mesaro was built by people with over 10 years of hospitality experience — who know the difference between a 12-table bistro on a quiet Tuesday and a 60-cover restaurant on a sold-out Saturday. We are building the tool we wished existed.",
+    heroLead: "Agasari was built by people with over 10 years of hospitality experience — who know the difference between a 12-table bistro on a quiet Tuesday and a 60-cover restaurant on a sold-out Saturday. We are building the tool we wished existed.",
     whyEyebrow: "Why we exist",
     whyTitle: "Most reservation software is built for platforms, not restaurants.",
     whyParagraphs: [
       "The dominant tools in this market were designed to drive bookings through a marketplace. They make their money on commissions, which means their incentive is volume across thousands of restaurants — not the success of yours.",
       "The side effect is software that prioritises discovery over operations. You get a listing, a customer-facing page, and a basic booking form. But what happens after a guest books? What happens when two guests book the same table by mistake? What happens when your Friday shift closes early because of a closure you set three weeks ago?",
-      "Mesaro was built to answer those operational questions — not the marketplace ones."
+      "Agasari was built to answer those operational questions — not the marketplace ones."
     ],
     valuesEyebrow: "What we won't change",
     valuesTitle: "A few things we won't compromise on.",
     values: [
       {
         title: "Confirmed means confirmed.",
-        description: "A reservation in Mesaro is backed by a real-time table hold. Two guests cannot book the same slot simultaneously. This is not a feature — it's the minimum requirement for a system you can actually rely on."
+        description: "A reservation in Agasari is backed by a real-time table hold. Two guests cannot book the same slot simultaneously. This is not a feature — it's the minimum requirement for a system you can actually rely on."
       },
       {
         title: "Flat pricing is a promise, not a marketing decision.",
@@ -57,31 +57,31 @@ const COPY: Record<SupportedLocale, {
       }
     ],
     audienceEyebrow: "Who we're built for",
-    audienceTitle: "We built Mesaro for operators who are serious about their dining room.",
+    audienceTitle: "We built Agasari for operators who are serious about their dining room.",
     audiencePrimary: "Independent restaurant owners running one to three locations who want reliable, simple reservation management without learning a new system every year. Owners who would rather spend time on their menu than managing software.",
     audienceSecondary: "Multi-location operators who need consistent reporting, role-based access across teams, and a single account that covers all their venues without per-location complexity.",
-    ctaTitle: "Try Mesaro in your restaurant.",
+    ctaTitle: "Try Agasari in your restaurant.",
     ctaLead: "14 days, free. No credit card. No sales call."
   },
   nl: {
-    metaTitle: "Over Mesaro — Gebouwd op 10 Jaar Horecaervaring",
-    description: "Mesaro is een restaurantreserveringsplatform gebouwd door horecaprofessionals. Geen marketplace, geen commissie, geen gedeelde gastgegevens.",
-    heroBadge: "Over Mesaro",
+    metaTitle: "Over Agasari — Gebouwd op 10 Jaar Horecaervaring",
+    description: "Agasari is een restaurantreserveringsplatform gebouwd door horecaprofessionals. Geen marketplace, geen commissie, geen gedeelde gastgegevens.",
+    heroBadge: "Over Agasari",
     heroTitle: "Reserveringen zijn geen softwareprobleem. Het is een operationeel probleem.",
-    heroLead: "Mesaro is gebouwd door mensen met meer dan 10 jaar horecaervaring — die het verschil kennen tussen een bistro met 12 tafels op een rustige dinsdag en een restaurant met 60 couverts op een uitverkochte zaterdag. We bouwen het hulpmiddel dat we zelf wensten.",
+    heroLead: "Agasari is gebouwd door mensen met meer dan 10 jaar horecaervaring — die het verschil kennen tussen een bistro met 12 tafels op een rustige dinsdag en een restaurant met 60 couverts op een uitverkochte zaterdag. We bouwen het hulpmiddel dat we zelf wensten.",
     whyEyebrow: "Waarom we bestaan",
     whyTitle: "De meeste reserveringssoftware is gebouwd voor platforms, niet voor restaurants.",
     whyParagraphs: [
       "De dominante tools op deze markt zijn ontworpen om boekingen via een marketplace te sturen. Ze verdienen hun geld via commissies, wat betekent dat hun prikkel volume is over duizenden restaurants — niet het succes van het jouwe.",
       "Het neveneffect is software die ontdekking boven operaties stelt. Je krijgt een vermelding, een klantpagina en een basisboekingsformulier. Maar wat gebeurt er nadat een gast boekt? Wat als twee gasten per vergissing dezelfde tafel boeken? Wat als je vrijdagshift vroeg sluit vanwege een sluiting die je drie weken geleden instelde?",
-      "Mesaro werd gebouwd om die operationele vragen te beantwoorden — niet de marketplace-vragen."
+      "Agasari werd gebouwd om die operationele vragen te beantwoorden — niet de marketplace-vragen."
     ],
     valuesEyebrow: "Wat we niet veranderen",
     valuesTitle: "Een paar dingen waarop we niet compromitteren.",
     values: [
       {
         title: "Bevestigd betekent bevestigd.",
-        description: "Een reservering in Mesaro wordt ondersteund door een realtime tafelblokkeringen. Twee gasten kunnen niet tegelijkertijd hetzelfde slot boeken. Dit is geen feature — het is de minimumvereiste voor een systeem waarop je echt kunt vertrouwen."
+        description: "Een reservering in Agasari wordt ondersteund door een realtime tafelblokkeringen. Twee gasten kunnen niet tegelijkertijd hetzelfde slot boeken. Dit is geen feature — het is de minimumvereiste voor een systeem waarop je echt kunt vertrouwen."
       },
       {
         title: "Vast tarief is een belofte, geen marketingbeslissing.",
@@ -93,31 +93,31 @@ const COPY: Record<SupportedLocale, {
       }
     ],
     audienceEyebrow: "Voor wie we gebouwd zijn",
-    audienceTitle: "We bouwden Mesaro voor operators die serieus zijn over hun eetzaal.",
+    audienceTitle: "We bouwden Agasari voor operators die serieus zijn over hun eetzaal.",
     audiencePrimary: "Onafhankelijke restauranteigenaars met één tot drie locaties die betrouwbaar, eenvoudig reserveringsbeheer willen zonder elk jaar een nieuw systeem te leren.",
     audienceSecondary: "Multi-locatie-operators die consistente rapportage, rolgebaseerde toegang over teams en één account nodig hebben dat al hun vestigingen dekt.",
-    ctaTitle: "Probeer Mesaro in je restaurant.",
+    ctaTitle: "Probeer Agasari in je restaurant.",
     ctaLead: "14 dagen, gratis. Geen creditcard. Geen verkoopgesprek."
   },
   fr: {
-    metaTitle: "A propos de Mesaro — Construit sur 10 Ans d'Experience en Restauration",
-    description: "Mesaro est une plateforme de reservation de restaurants construite par des professionnels de la restauration. Pas de marketplace, pas de commission, pas de partage des donnees clients.",
-    heroBadge: "A propos de Mesaro",
+    metaTitle: "A propos de Agasari — Construit sur 10 Ans d'Experience en Restauration",
+    description: "Agasari est une plateforme de reservation de restaurants construite par des professionnels de la restauration. Pas de marketplace, pas de commission, pas de partage des donnees clients.",
+    heroBadge: "A propos de Agasari",
     heroTitle: "Les reservations ne sont pas un probleme logiciel. C'est un probleme d'exploitation.",
-    heroLead: "Mesaro est concu par des personnes avec plus de 10 ans d'experience en restauration — qui connaissent la difference entre un bistrot de 12 tables un mardi calme et un restaurant de 60 couverts un samedi complet. Nous construisons l'outil que nous aurions voulu avoir.",
+    heroLead: "Agasari est concu par des personnes avec plus de 10 ans d'experience en restauration — qui connaissent la difference entre un bistrot de 12 tables un mardi calme et un restaurant de 60 couverts un samedi complet. Nous construisons l'outil que nous aurions voulu avoir.",
     whyEyebrow: "Pourquoi nous existons",
     whyTitle: "La plupart des logiciels de reservation sont construits pour les plateformes, pas pour les restaurants.",
     whyParagraphs: [
       "Les outils dominants sur ce marche ont ete concus pour generer des reservations via une marketplace. Ils gagnent de l'argent sur les commissions, ce qui signifie que leur interet est le volume sur des milliers de restaurants — pas le succes du votre.",
       "L'effet secondaire est un logiciel qui privilegie la decouverte a l'exploitation. Vous obtenez une fiche, une page client et un formulaire de reservation basique. Mais que se passe-t-il apres qu'un client reserve ? Que se passe-t-il quand deux clients reservent la meme table par erreur ?",
-      "Mesaro a ete concu pour repondre a ces questions operationnelles — pas aux questions de marketplace."
+      "Agasari a ete concu pour repondre a ces questions operationnelles — pas aux questions de marketplace."
     ],
     valuesEyebrow: "Ce que nous ne changerons pas",
     valuesTitle: "Quelques points sur lesquels nous ne transigeons pas.",
     values: [
       {
         title: "Confirme signifie confirme.",
-        description: "Une reservation dans Mesaro est soutenue par un blocage de table en temps reel. Deux clients ne peuvent pas reserver le meme creneau simultanement. Ce n'est pas une fonctionnalite — c'est l'exigence minimale d'un systeme fiable."
+        description: "Une reservation dans Agasari est soutenue par un blocage de table en temps reel. Deux clients ne peuvent pas reserver le meme creneau simultanement. Ce n'est pas une fonctionnalite — c'est l'exigence minimale d'un systeme fiable."
       },
       {
         title: "Le tarif fixe est une promesse, pas une decision marketing.",
@@ -129,31 +129,31 @@ const COPY: Record<SupportedLocale, {
       }
     ],
     audienceEyebrow: "Pour qui nous construisons",
-    audienceTitle: "Nous avons construit Mesaro pour les exploitants serieux dans leur salle.",
+    audienceTitle: "Nous avons construit Agasari pour les exploitants serieux dans leur salle.",
     audiencePrimary: "Proprietaires de restaurants independants avec un a trois etablissements qui souhaitent une gestion des reservations fiable et simple sans apprendre un nouveau systeme chaque annee.",
     audienceSecondary: "Operateurs multi-etablissements qui ont besoin de rapports coherents, d'un acces par role entre les equipes et d'un compte unique couvrant tous leurs sites.",
-    ctaTitle: "Essayez Mesaro dans votre restaurant.",
+    ctaTitle: "Essayez Agasari dans votre restaurant.",
     ctaLead: "14 jours, gratuit. Sans carte bancaire. Sans appel commercial."
   },
   es: {
-    metaTitle: "Sobre Mesaro — Construido sobre 10 Anos de Experiencia en Hosteleria",
-    description: "Mesaro es una plataforma de reservas para restaurantes construida por profesionales de la hosteleria. Sin marketplace, sin comision, sin datos de clientes compartidos.",
-    heroBadge: "Sobre Mesaro",
+    metaTitle: "Sobre Agasari — Construido sobre 10 Anos de Experiencia en Hosteleria",
+    description: "Agasari es una plataforma de reservas para restaurantes construida por profesionales de la hosteleria. Sin marketplace, sin comision, sin datos de clientes compartidos.",
+    heroBadge: "Sobre Agasari",
     heroTitle: "Las reservas no son un problema de software. Son un problema de operaciones.",
-    heroLead: "Mesaro esta construido por personas con mas de 10 anos de experiencia en hosteleria — que conocen la diferencia entre un bistro de 12 mesas un martes tranquilo y un restaurante de 60 comensales un sabado lleno. Estamos construyendo la herramienta que deseabamos tener.",
+    heroLead: "Agasari esta construido por personas con mas de 10 anos de experiencia en hosteleria — que conocen la diferencia entre un bistro de 12 mesas un martes tranquilo y un restaurante de 60 comensales un sabado lleno. Estamos construyendo la herramienta que deseabamos tener.",
     whyEyebrow: "Por que existimos",
     whyTitle: "La mayoria del software de reservas esta construido para plataformas, no para restaurantes.",
     whyParagraphs: [
       "Las herramientas dominantes en este mercado fueron disenadas para generar reservas a traves de un marketplace. Ganan dinero con comisiones, lo que significa que su incentivo es el volumen en miles de restaurantes — no el exito del tuyo.",
       "El efecto secundario es un software que prioriza el descubrimiento sobre las operaciones. Obtienes un listado, una pagina para clientes y un formulario de reserva basico. Pero ¿que pasa despues de que un cliente reserva? ¿Que pasa cuando dos clientes reservan la misma mesa por error?",
-      "Mesaro fue construido para responder a esas preguntas operativas — no a las del marketplace."
+      "Agasari fue construido para responder a esas preguntas operativas — no a las del marketplace."
     ],
     valuesEyebrow: "Lo que no cambiaremos",
     valuesTitle: "Algunas cosas en las que no cedemos.",
     values: [
       {
         title: "Confirmado significa confirmado.",
-        description: "Una reserva en Mesaro esta respaldada por un bloqueo de mesa en tiempo real. Dos clientes no pueden reservar el mismo hueco simultaneamente. Esto no es una funcion — es el requisito minimo de un sistema en el que puedas confiar realmente."
+        description: "Una reserva en Agasari esta respaldada por un bloqueo de mesa en tiempo real. Dos clientes no pueden reservar el mismo hueco simultaneamente. Esto no es una funcion — es el requisito minimo de un sistema en el que puedas confiar realmente."
       },
       {
         title: "La tarifa plana es una promesa, no una decision de marketing.",
@@ -165,10 +165,10 @@ const COPY: Record<SupportedLocale, {
       }
     ],
     audienceEyebrow: "Para quien construimos",
-    audienceTitle: "Construimos Mesaro para operadores que se toman en serio su sala.",
+    audienceTitle: "Construimos Agasari para operadores que se toman en serio su sala.",
     audiencePrimary: "Propietarios de restaurantes independientes con uno a tres locales que quieren una gestion de reservas fiable y sencilla sin aprender un nuevo sistema cada ano.",
     audienceSecondary: "Operadores multi-local que necesitan informes coherentes, acceso por roles entre equipos y una sola cuenta que cubra todos sus locales.",
-    ctaTitle: "Prueba Mesaro en tu restaurante.",
+    ctaTitle: "Prueba Agasari en tu restaurante.",
     ctaLead: "14 dias, gratis. Sin tarjeta de credito. Sin llamada comercial."
   }
 };
@@ -228,12 +228,12 @@ export function AboutPage() {
             src="/marketing/device-dashboard.jpg"
             alt={
               locale === "nl"
-                ? "Mesaro op een tablet in de restaurantzaal"
+                ? "Agasari op een tablet in de restaurantzaal"
                 : locale === "fr"
-                  ? "Mesaro sur une tablette en salle"
+                  ? "Agasari sur une tablette en salle"
                   : locale === "es"
-                    ? "Mesaro en una tableta en el comedor"
-                    : "Mesaro on a tablet on the restaurant floor"
+                    ? "Agasari en una tableta en el comedor"
+                    : "Agasari on a tablet on the restaurant floor"
             }
             className="aspect-[4/5] rounded-[2rem]"
             intensity={26}

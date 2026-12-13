@@ -50,13 +50,13 @@ Admins set values. Collaborators cannot read secret values after save. When hiri
 | `SMTP_AUTH` | `false` |
 | `SMTP_STARTTLS` | `false` |
 | `EMAIL_FROM` | verified Resend sender, `noreply@tsjap.com` |
-| `EMAIL_FROM_NAME` | `Mesaro Staging` |
+| `EMAIL_FROM_NAME` | `Agasari Staging` |
 | `EMAIL_SUPPORT_ADDRESS` | `support@tsjap.com` |
 | `VITE_APP_URL` | Same as `FRONTEND_URL` |
 | `VITE_MARKETING_URL` | Same as `MARKETING_URL` (`https://tsjap.com`) |
 | `VITE_SUPPORT_EMAIL` | Same as `EMAIL_SUPPORT_ADDRESS` |
 | `VITE_SENDER_EMAIL` | Same as `EMAIL_FROM` |
-| `PRODUCT_NAME` / `VITE_PRODUCT_NAME` | User-facing name. Default `Mesaro` until a rebrand |
+| `PRODUCT_NAME` / `VITE_PRODUCT_NAME` | User-facing name. Default `Agasari` |
 | `RESEND_API_BASE_URL` | `https://api.resend.com` |
 | `STRIPE_PRICE_ID` | test price id |
 | `STRIPE_SUCCESS_URL` | `https://app.mesaro.staging/billing/success` |

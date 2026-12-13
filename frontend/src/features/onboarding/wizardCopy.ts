@@ -1,6 +1,6 @@
 export const WIZARD_COPY = {
   en: {
-    title: "Go live with Mesaro",
+    title: "Go live with Agasari",
     subtitle: "Set up your restaurant step by step — explanations and examples on every screen.",
     stepOf: "Step {current} of {total}",
     back: "Back",
@@ -22,7 +22,7 @@ export const WIZARD_COPY = {
     createRestaurant: "Create restaurant",
     tablesTitle: "Your floor",
     tablesWhy:
-      "Each table needs a label and seat count. Mesaro uses this to auto-assign bookings and show live availability on the floor.",
+      "Each table needs a label and seat count. Agasari uses this to auto-assign bookings and show live availability on the floor.",
     tablesExample: "Example: T1–T4 as 2-tops, T5–T6 as 4-tops. Match the labels you use on the floor.",
     tablesTip1: "Start from a template, then tweak labels, seats, and area (hall, terrace, …).",
     tablesTip2: "Seat count must match what you can really serve — oversized tables overbook the kitchen.",
@@ -127,7 +127,7 @@ export const WIZARD_COPY = {
     roleManager: "Manager — setup + floor"
   },
   nl: {
-    title: "Ga live met Mesaro",
+    title: "Ga live met Agasari",
     subtitle: "Stel je restaurant stap voor stap in — met uitleg en voorbeelden.",
     stepOf: "Stap {current} van {total}",
     back: "Terug",
@@ -148,7 +148,7 @@ export const WIZARD_COPY = {
     createRestaurant: "Restaurant aanmaken",
     tablesTitle: "Je zaal",
     tablesWhy:
-      "Elke tafel heeft een label en aantal stoelen. Mesaro gebruikt dit voor auto-toewijzing en live beschikbaarheid.",
+      "Elke tafel heeft een label en aantal stoelen. Agasari gebruikt dit voor auto-toewijzing en live beschikbaarheid.",
     tablesExample: "Voorbeeld: T1–T4 voor 2, T5–T6 voor 4. Gebruik dezelfde labels als op de floor.",
     tablesTip1: "Begin met een template en pas labels, stoelen en zone (zaal, terras, …) aan.",
     tablesTip2: "Stoelen moeten kloppen met wat je echt kunt serveren.",
@@ -249,7 +249,7 @@ export const WIZARD_COPY = {
     roleManager: "Manager — setup + floor"
   },
   fr: {
-    title: "Passez en ligne avec Mesaro",
+    title: "Passez en ligne avec Agasari",
     subtitle: "Configurez votre restaurant etape par etape — avec explications et exemples.",
     stepOf: "Etape {current} sur {total}",
     back: "Retour",
@@ -270,7 +270,7 @@ export const WIZARD_COPY = {
     createRestaurant: "Creer le restaurant",
     tablesTitle: "Votre salle",
     tablesWhy:
-      "Chaque table a un label et un nombre de places. Mesaro s'en sert pour l'auto-attribution et la disponibilite live.",
+      "Chaque table a un label et un nombre de places. Agasari s'en sert pour l'auto-attribution et la disponibilite live.",
     tablesExample: "Exemple : T1–T4 pour 2, T5–T6 pour 4. Alignez les labels avec la salle.",
     tablesTip1: "Partir d'un modele, puis ajuster labels, places et zone (salle, terrasse, …).",
     tablesTip2: "Le nombre de places doit refleter ce que vous pouvez vraiment servir.",
@@ -371,7 +371,7 @@ export const WIZARD_COPY = {
     roleManager: "Manager — config + salle"
   },
   es: {
-    title: "Sal en vivo con Mesaro",
+    title: "Sal en vivo con Agasari",
     subtitle: "Configura tu restaurante paso a paso — con explicaciones y ejemplos.",
     stepOf: "Paso {current} de {total}",
     back: "Atras",
@@ -392,7 +392,7 @@ export const WIZARD_COPY = {
     createRestaurant: "Crear restaurante",
     tablesTitle: "Tu sala",
     tablesWhy:
-      "Cada mesa necesita etiqueta y asientos. Mesaro lo usa para asignar reservas y mostrar disponibilidad en vivo.",
+      "Cada mesa necesita etiqueta y asientos. Agasari lo usa para asignar reservas y mostrar disponibilidad en vivo.",
     tablesExample: "Ejemplo: T1–T4 para 2, T5–T6 para 4. Usa las mismas etiquetas que en sala.",
     tablesTip1: "Empieza con una plantilla y ajusta etiquetas, asientos y zona (salon, terraza, …).",
     tablesTip2: "Los asientos deben coincidir con lo que realmente puedes servir.",

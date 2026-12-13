@@ -44,7 +44,7 @@ const COPY: Record<SupportedLocale, {
     heroLead: "One flat fee. No per-cover commission. No extra charge for more staff, more reservations, or support.",
     comparisonEyebrow: "Why flat pricing wins",
     comparisonTitle: "What you get vs. what you'd pay elsewhere",
-    comparisonHeaders: ["", "Mesaro", "Commission-based alternative"],
+    comparisonHeaders: ["", "Agasari", "Commission-based alternative"],
     comparisonRows: [
       ["Monthly base cost", "€49.99", "€0–€30"],
       ["Per-cover fee", "None", "€1.00–€2.00 per cover"],
@@ -103,7 +103,7 @@ const COPY: Record<SupportedLocale, {
     heroLead: "Één vast tarief. Geen commissie per couvert. Geen extra kosten voor meer personeel, meer reserveringen of support.",
     comparisonEyebrow: "Waarom een vast tarief wint",
     comparisonTitle: "Wat je krijgt vs. wat je elders betaalt",
-    comparisonHeaders: ["", "Mesaro", "Commissie-gebaseerd alternatief"],
+    comparisonHeaders: ["", "Agasari", "Commissie-gebaseerd alternatief"],
     comparisonRows: [
       ["Maandelijks basistarief", "€49,99", "€0–€30"],
       ["Commissie per couvert", "Geen", "€1,00–€2,00 per couvert"],
@@ -162,7 +162,7 @@ const COPY: Record<SupportedLocale, {
     heroLead: "Un forfait unique. Aucune commission par couvert. Aucun supplement pour plus de personnel, plus de reservations ou le support.",
     comparisonEyebrow: "Pourquoi le tarif fixe gagne",
     comparisonTitle: "Ce que vous obtenez vs. ce que vous paieriez ailleurs",
-    comparisonHeaders: ["", "Mesaro", "Alternative avec commission"],
+    comparisonHeaders: ["", "Agasari", "Alternative avec commission"],
     comparisonRows: [
       ["Cout mensuel de base", "49,99 €", "0–30 €"],
       ["Commission par couvert", "Aucune", "1,00–2,00 € par couvert"],
@@ -221,7 +221,7 @@ const COPY: Record<SupportedLocale, {
     heroLead: "Una tarifa fija. Sin comision por comensal. Sin cargo adicional por mas personal, mas reservas o soporte.",
     comparisonEyebrow: "Por que la tarifa plana gana",
     comparisonTitle: "Lo que obtienes vs. lo que pagarias en otro lugar",
-    comparisonHeaders: ["", "Mesaro", "Alternativa con comision"],
+    comparisonHeaders: ["", "Agasari", "Alternativa con comision"],
     comparisonRows: [
       ["Coste mensual base", "49,99 €", "0–30 €"],
       ["Comision por comensal", "Ninguna", "1,00–2,00 € por comensal"],

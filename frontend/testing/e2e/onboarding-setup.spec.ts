@@ -22,7 +22,7 @@ test.describe('Go-live onboarding wizard', () => {
     });
 
     test('renders go-live wizard heading', async ({ page }) => {
-      await expect(page.getByRole('heading', { name: /go live with mesaro/i })).toBeVisible();
+      await expect(page.getByRole('heading', { name: /go live with agasari/i })).toBeVisible();
     });
 
     test('restaurant name and slug fields are visible', async ({ page }) => {

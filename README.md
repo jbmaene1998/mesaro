@@ -1,8 +1,8 @@
-# Mesaro
+# Agasari
 
 Reservation software restaurants actually use — **€50/month**, no commission, no complexity.
 
-Mesaro is a multi-tenant restaurant reservation SaaS for independent restaurants and small groups: guest booking + embed, floor ops, tables & hours, staff, planning, vacations, and reports.
+Agasari is a multi-tenant restaurant reservation SaaS for independent restaurants and small groups: guest booking + embed, floor ops, tables & hours, staff, planning, vacations, and reports.
 
 | Layer | Stack |
 |-------|--------|

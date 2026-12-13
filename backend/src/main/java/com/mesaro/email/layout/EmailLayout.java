@@ -26,16 +26,16 @@ public class EmailLayout {
     public EmailLayout(
             @Value("${app.frontend-url:http://localhost:3000}") String frontendUrl,
             @Value("${app.email.support-address:support@example.test}") String supportAddress,
-            @Value("${app.product-name:Mesaro}") String productName) {
+            @Value("${app.product-name:Agasari}") String productName) {
         this.frontendUrl = trimTrailingSlash(frontendUrl);
         this.supportAddress = supportAddress == null || supportAddress.isBlank()
                 ? null
                 : supportAddress.trim();
-        this.productName = productName == null || productName.isBlank() ? "Mesaro" : productName.trim();
+        this.productName = productName == null || productName.isBlank() ? "Agasari" : productName.trim();
     }
 
     public EmailLayout(String frontendUrl, String supportAddress) {
-        this(frontendUrl, supportAddress, "Mesaro");
+        this(frontendUrl, supportAddress, "Agasari");
     }
 
     public String frontendUrl() {
@@ -105,8 +105,8 @@ public class EmailLayout {
                 + "style=\"width:100%;max-width:600px;background:" + WHITE + ";border:1px solid " + BORDER + ";\">"
                 // Logo header
                 + "<tr><td style=\"padding:24px 32px;background:" + SAND + ";border-bottom:1px solid " + BORDER + ";\">"
-                + "<img src=\"" + logo + "\" alt=\"" + safeName + "\" width=\"160\" height=\"37\" "
-                + "style=\"display:block;border:0;height:37px;width:160px;\"/>"
+                + "<img src=\"" + logo + "\" alt=\"" + safeName + "\" width=\"242\" height=\"72\" "
+                + "style=\"display:block;border:0;height:auto;width:242px;max-width:100%;\"/>"
                 + "</td></tr>"
                 // Accent bar
                 + "<tr><td style=\"background:" + accent + ";height:4px;font-size:0;line-height:0;\">&nbsp;</td></tr>"

@@ -167,7 +167,7 @@ app:
   frontend-url: ${FRONTEND_URL:http://localhost:3000}
   # Public marketing origin. Placeholder only — set MARKETING_URL per environment.
   marketing-url: ${MARKETING_URL:https://www.example.test}
-  product-name: ${PRODUCT_NAME:Mesaro}
+  product-name: ${PRODUCT_NAME:Agasari}
 
   # ---------------------------------------------------------------------------
   # CORS
@@ -182,7 +182,7 @@ app:
   email:
     provider: ${EMAIL_PROVIDER:log}
     from-address: ${EMAIL_FROM:noreply@example.test}
-    from-name: ${EMAIL_FROM_NAME:${PRODUCT_NAME:Mesaro}}
+    from-name: ${EMAIL_FROM_NAME:${PRODUCT_NAME:Agasari}}
     support-address: ${EMAIL_SUPPORT_ADDRESS:support@example.test}
     resend:
       api-key: ${RESEND_API_KEY:}

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* Mesaro: sand #F6EFE6, terracotta #C8553D / #B94A33, olive #3E4A32 */
+  /* Agasari: sand #F6EFE6, terracotta #C8553D / #B94A33, olive #3E4A32 */
   --background: 36 43% 93%;
   --foreground: 100 18% 16%;
   --card: 36 43% 96%;

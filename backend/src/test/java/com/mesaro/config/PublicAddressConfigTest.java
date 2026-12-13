@@ -21,8 +21,12 @@ class PublicAddressConfigTest {
         assertThat(props.getMarketingUrl()).doesNotContain("mesaro.com").doesNotContain("mesaro.app");
         assertThat(props.getEmail().getFromAddress()).doesNotContain("mesaro.com").doesNotContain("mesaro.app");
         assertThat(props.getEmail().getSupportAddress()).doesNotContain("mesaro.com").doesNotContain("mesaro.app");
-        assertThat(props.getProductName()).isEqualTo("Mesaro");
+        assertThat(props.getProductName()).isEqualTo("Agasari");
+        assertThat(props.getEmail().getFromName()).isEqualTo("Agasari");
+        assertThat(AppProperties.applyProductName("Welcome to Agasari", "Northstar")).isEqualTo("Welcome to Northstar");
         assertThat(AppProperties.applyProductName("Welcome to Mesaro", "Northstar")).isEqualTo("Welcome to Northstar");
+        assertThat(AppProperties.applyProductName("Welcome to {productName}", "Northstar")).isEqualTo("Welcome to Northstar");
+        assertThat(AppProperties.applyProductName("Welcome to Agasari", "Super Agasari")).isEqualTo("Welcome to Super Agasari");
     }
 
     @Test
@@ -40,7 +44,7 @@ class PublicAddressConfigTest {
             assertThat(yml).contains("support@example.test");
             assertThat(yml).contains("https://www.example.test");
             assertThat(yml).contains("${MARKETING_URL:");
-            assertThat(yml).contains("${PRODUCT_NAME:Mesaro}");
+            assertThat(yml).contains("${PRODUCT_NAME:Agasari}");
             assertThat(yml).doesNotContain("mesaro.com");
             assertThat(yml).doesNotContain("mesaro.app");
         }
