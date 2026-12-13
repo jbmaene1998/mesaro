@@ -42,8 +42,9 @@ export async function loginAs(page: Page, role: Role) {
   test.skip(!creds.email || !creds.password, `Missing E2E credentials for ${role}`);
 
   await page.goto("/login");
-  await page.getByLabel("Email").fill(creds.email!);
-  await page.getByLabel("Password").fill(creds.password!);
+  // "Show password" also contains the word Password. Exact match targets the field.
+  await page.getByLabel("Email", { exact: true }).fill(creds.email!);
+  await page.getByLabel("Password", { exact: true }).fill(creds.password!);
   await page.getByRole("button", { name: "Sign In" }).click();
 
   await expect(page).toHaveURL(/\/dashboard$/);
