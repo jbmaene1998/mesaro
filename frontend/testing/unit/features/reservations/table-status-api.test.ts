@@ -29,12 +29,13 @@ describe("reservations api table status", () => {
       }
     });
 
-    await getTableStatus({
+    const params = {
       date: "2026-02-20",
       startTime: "18:00",
       endTime: "19:30",
       partySize: 4
-    });
+    };
+    await getTableStatus(params);
 
     expect(getMock).toHaveBeenCalledWith("/restaurants/7/tables/status", {
       params: {

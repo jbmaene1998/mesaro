@@ -49,13 +49,13 @@ Admins set values. Collaborators cannot read secret values after save. When hiri
 | `SMTP_USERNAME` | empty |
 | `SMTP_AUTH` | `false` |
 | `SMTP_STARTTLS` | `false` |
-| `EMAIL_FROM` | verified Resend sender, `noreply@tsjap.com` |
+| `EMAIL_FROM` | verified Resend sender, `noreply@example.com` |
 | `EMAIL_FROM_NAME` | `Mesaro Staging` |
 | `EMAIL_SUPPORT_ADDRESS` | `support@tsjap.com` |
 | `VITE_APP_URL` | Same as `FRONTEND_URL` |
 | `VITE_MARKETING_URL` | Same as `MARKETING_URL` (`https://tsjap.com`) |
 | `VITE_SUPPORT_EMAIL` | Same as `EMAIL_SUPPORT_ADDRESS` |
-| `VITE_SENDER_EMAIL` | Same as `EMAIL_FROM` |
+| `VITE_SENDER_EMAIL` | Same as `EMAIL_FROM` (`noreply@example.com`) |
 | `PRODUCT_NAME` / `VITE_PRODUCT_NAME` | User-facing name. Default `Mesaro` until a rebrand |
 | `RESEND_API_BASE_URL` | `https://api.resend.com` |
 | `STRIPE_PRICE_ID` | test price id |
@@ -90,9 +90,9 @@ Admins set values. Collaborators cannot read secret values after save. When hiri
 
 | Name | Example / notes |
 |------|-----------------|
-| `E2E_RESTAURANT_SLUG` | Bookable public slug (e.g. `gastropub-gaspard`). Guest `@smoke` booking uses this. |
+| `E2E_RESTAURANT_SLUG` | Bookable public slug (e.g. `your-restaurant-slug`). Guest `@smoke` booking uses this. |
 
-Ephemeral PR E2E (`e2e.yml`) uses the dev seed (`demo-restaurant`, `*@demo.com` / `demo123`) and does not require these secrets.
+Ephemeral PR E2E (`e2e.yml`) uses the dev-profile database seed and does not require these secrets. Do not run the `dev` profile on a public host.
 
 ## Production — same split
 

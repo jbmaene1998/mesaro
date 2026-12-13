@@ -44,6 +44,21 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
+      - name: Install Maven distribution
+        run: |
+          set -euo pipefail
+          chmod +x mvnw
+          # The wrapper downloads Maven with wget. A single failed fetch
+          # otherwise fails the job before any test runs.
+          for attempt in 1 2 3 4 5; do
+            if ./mvnw -B -v; then
+              exit 0
+            fi
+            echo "Maven wrapper download failed (attempt ${attempt})" >&2
+            sleep $((attempt * 3))
+          done
+          exit 1
+
       - name: Run unit and integration tests
         run: ./mvnw -B -Pdocker-tests verify
         env:

@@ -1,5 +1,6 @@
 package com.mesaro.integration;
 
+import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.List;
@@ -25,9 +26,24 @@ public class TestDatabaseCleaner {
         }
 
         String tables = tableNames.stream()
+                .sorted()
                 .map(name -> "\"" + name + "\"")
                 .collect(Collectors.joining(", "));
 
-        jdbcTemplate.execute("TRUNCATE " + tables + " RESTART IDENTITY CASCADE");
+        // Two connections can deadlock if one still holds a row lock from the
+        // previous test while this TRUNCATE takes AccessExclusiveLock.
+        DataAccessException last = null;
+        for (int attempt = 0; attempt < 3; attempt++) {
+            try {
+                jdbcTemplate.execute("TRUNCATE " + tables + " RESTART IDENTITY CASCADE");
+                return;
+            } catch (DataAccessException ex) {
+                last = ex;
+                if (ex.getMessage() == null || !ex.getMessage().toLowerCase().contains("deadlock")) {
+                    throw ex;
+                }
+            }
+        }
+        throw last;
     }
 }
