@@ -1,209 +1,55 @@
-# Mesaro — Company docs
+# Mesaro — docs
 
-**Repo:** [jbmaene1998/mesaro](https://github.com/jbmaene1998/mesaro) · monorepo `backend/` + `frontend/` + `docs/`  
-**Audience:** founder building a simple, cheap restaurant reservation SaaS  
-**Status date:** 2026-10-12 (code review rescore after Phase 0–4 remediation)  
-**Historical live audit:** 2026-10-09 — kept in [production-ready-plan.md](production-ready-plan.md) as a snapshot only
+**Repo:** [jbmaene1998/mesaro](https://github.com/jbmaene1998/mesaro) (public) · `backend/` + `frontend/` + `docs/`
 
-| Document | Scope |
-|----------|--------|
-| **[technical-document.md](technical-document.md)** | **Full technical reference** — stack, APIs, data, ops + marketing pages |
-| **[product-doctrine.md](product-doctrine.md)** | **Canonical SaaS vision** — €50, simple, 100% used |
-| **[production-ready-plan.md](production-ready-plan.md)** | Remediation plan + historical live findings + phase checklist |
-| **[flows.md](flows.md)** | End-to-end FE↔BE flow catalog (current status) |
-| [backend/flows.md](backend/flows.md) · [frontend/flows.md](frontend/flows.md) | Deep per-layer flow maps |
-| [backend/audit.md](backend/audit.md) | API / data / billing / security / ops audit |
-| [frontend/audit.md](frontend/audit.md) | UI / GTM / client risks audit |
-| [engineering/branching-and-releases.md](engineering/branching-and-releases.md) | Branching, PRs, squash-merge, semver releases |
-| [local-prod-deploy.md](local-prod-deploy.md) · [deploy-hostinger-vps.md](deploy-hostinger-vps.md) | Local prod-shaped + VPS deploy |
-| [../CONTRIBUTING.md](../CONTRIBUTING.md) | Contributor entry point |
-| This file | Company readiness + how vision changes priorities |
+This index describes the repository on `dev`. Audits, flow snapshots, and [production-ready-plan.md](production-ready-plan.md) dated **2026-10-12** are that day's review. Playwright runs from `.github/workflows/e2e.yml`. The GitHub repository is public.
 
----
+## Stack
 
-## SaaS vision (summary)
-
-Full doctrine: **[product-doctrine.md](product-doctrine.md)**
-
-> **Reservation software restaurants actually use — €50/month, no commission, no complexity.**
-
-Typical tools are so complex that restaurants **pay 100% for ~10% of features they use**.  
-Mesaro: **~€50/restaurant/month** (~10% of competitor price), and they **use 100% of what we ship** — because we only ship daily essentials.
-
-**We sell:** guest book + confirm/cancel · floor today (seat/complete/no-show/cancel/switch) · tables & hours · staff · planning/vacations/reports (in product, simply) · embed on their site.  
-**We do not sell:** deposits, SMS, marketplace, plan matrices, Redis/audit jargon.
-
-Engineering depth (holds, DST, tenancy) stays **under the hood**. Marketing stays **simple**; default nav includes modules restaurants will actually use weekly (locked 2026-10-09).
-
----
-
-## One-line engineering verdict
-
-**Mesaro’s core money, floor, billing-gate, and legal-page paths are implemented in code** (Phase 0–2). Backend CI is active and green; webhook/outbox/PAST_DUE/billing i18n landings are in. It is **not yet safe to run paid ads / unattended self-serve** until prod email is smoke-tested, counsel signs off Privacy/Terms, and a real VPS cutover with secrets is done.
-
-**Do not “differentiate” by adding competitor suite features** — that violates the doctrine.
-
----
-
-## Current status (2026-10-12)
-
-| Works in code (Phase 0–2+) | Still open before paid scale |
-|----------------------------|------------------------------|
-| Owner / staff login → Dashboard | Real email smoke (Resend/SMTP) in prod-like env |
-| Guest avail → hold → confirm | Counsel-approved Privacy/Terms (routes exist; drafts) |
-| STAFF cancel / switch / self-vacation | E2E still parked (`.github/ci-parked/e2e.yml`) |
-| Billing success → `confirmCheckout` | Hostinger VPS cutover + live secrets |
-| Webhook claim → route → done/failed (deserialize fail-fast) | Company formation / DPA / Stripe legal entity |
-| Guest booking billing-gated; PAST_DUE 7-day grace | Dunning email for PAST_DUE (policy enforced) |
-| Privacy + Terms routes + footer | |
-| Seed `maxRestaurants=2` for demo owner | |
-| `/select` wired; accept-invite set-password | |
-| Planning/reports/vacations; billing/register i18n; hours↔closures UX | |
-| Backend CI active (`.github/workflows/backend-ci.yml`) | |
-
-Full phase checklist: [production-ready-plan.md](production-ready-plan.md)
-
-**Demo logins (dev seed):**  
-`admin@demo.com` · `manager.demo@demo.com` · `staff.demo@demo.com` — password `demo123`
-
----
-
-## Product snapshot (today)
-
-| Layer | What exists |
+| Layer | In the repo |
 |-------|-------------|
-| **Backend** | Spring Boot 3.5 / Java 21 / PostgreSQL / Flyway / Redis / Stripe |
-| **Frontend** | React 18 + TypeScript + Vite + TanStack Query + Playwright |
-| **Vision core (aligned)** | Guest booking, embed, floor ops, tables/shifts, staff, flat €49.99 marketing |
-| **In-nav essentials (locked)** | Planning, vacations, reports — implemented; keep simple in marketing |
-| **Repo / process** | Private GitHub repo, CONTRIBUTING, PR templates, squash-only merges; backend CI active, E2E parked |
+| **API** | `backend/` — Spring Boot 3.5, Java 21, PostgreSQL 15, Flyway, Redis, Stripe Java SDK, Spring Security + JWT, Actuator |
+| **Web** | `frontend/` — React 18, TypeScript, Vite, TanStack Query, Tailwind, Vitest, Playwright |
+| **Ops** | Docker Compose and Caddy under `backend/`; GitHub Actions under `.github/workflows/` |
 
-### What is strong (keep)
+How to run locally: [../README.md](../README.md).
 
-- Booking correctness: holds, locks, overlap triggers, DST, concurrency tests
-- Multi-tenant RBAC with restaurant context (`X-Restaurant-Id` + select scoped JWT)
-- Owner Stripe checkout + flat-price story on marketing (`€49.99`)
-- Guest + embed channels; Privacy/Terms linked
-- Audit/GDPR under the hood (compliance — not a pricing-page feature)
-- Local prod path (`run-prod-local.ps1`) + Hostinger VPS runbook
+## What the code contains
 
-### What still blocks unattended paid scale
+Guest booking and embed, floor actions, tables and shifts, staff, planning, vacations, reports, and owner Stripe billing. Product decisions: [product-doctrine.md](product-doctrine.md). The marketing page shows a flat monthly price per restaurant. The amount charged is the Stripe Price ID configured for that environment.
 
-| # | Blocker | Where |
-|---|---------|--------|
-| 1 | Prod email smoke not verified | Ops / Phase 0 item 7 |
-| 2 | Privacy/Terms need counsel + company entity | Legal |
-| 3 | Live VPS deploy + secrets not cut over | Ops |
-| 4 | E2E workflow still parked | Ops |
-| 5 | PAST_DUE dunning email not sent yet | Billing product |
+The `dev` Spring profile is the default and loads a local demo seed. Do not run that profile on a public host. The `prod` profile skips the seed.
 
-Journey catalog: **[flows.md](flows.md)**
+## CI
 
----
+These workflows are active. They are not under `.github/ci-parked/`:
 
-## Readiness scores (2026-10-12 rescore)
+| Workflow | When |
+|----------|------|
+| [`.github/workflows/backend-ci.yml`](../.github/workflows/backend-ci.yml) | Push and pull request to `dev` and `main` |
+| [`.github/workflows/frontend-ci.yml`](../.github/workflows/frontend-ci.yml) | Push and pull request to `dev` and `main` |
+| [`.github/workflows/e2e.yml`](../.github/workflows/e2e.yml) | Push and pull request to `dev` and `main` (Playwright) |
+| [`.github/workflows/deploy-staging.yml`](../.github/workflows/deploy-staging.yml) | Push to `dev` |
+| [`.github/workflows/deploy-prod.yml`](../.github/workflows/deploy-prod.yml) | Push to `main` |
+| [`.github/workflows/require-pull-request.yml`](../.github/workflows/require-pull-request.yml) | Push to `dev` and `main` |
 
-| Domain | Score | Note |
-|--------|-------|------|
-| Booking engine | **~90%** | Hold/confirm + billing gate in code |
-| Simple floor UX | **~88%** | STAFF cancel/switch; billing/register i18n landed |
-| Advanced modules | **~85%** | Planning/vacations/reports implemented; E2E in CI still parked |
-| Monetization durability | **~88%** | Confirm + webhook + PAST_DUE 7-day grace; dunning email open |
-| Security / tenancy | **~82%** | Select JWT + RBAC; prod email fail-fast; secret scanning still off |
-| EU compliance (legal pages) | **~65%** | Routes + drafts live; counsel / entity pending |
-| Ops / CI | **~70%** | Backend CI active/green; staging CD live; E2E parked; no live VPS yet |
-| Vision fit (simple €50 product) | **~78%** | Doctrine held through remediation |
+`.github/ci-parked/` is empty. See [`.github/ci-parked/README.md`](../.github/ci-parked/README.md).
 
-**Company readiness overall: ~82%.** Safe for careful pilots with hand-holding. **Not** ready for paid ads until email smoke, legal counsel, and VPS cutover.
+Whether a host, mailbox, or Stripe account is live sits outside this code layout.
 
----
+## Doc index
 
-## Competitive posture (doctrine-aligned)
-
-We are **not** chasing suite parity. Missing deposits, SMS, waitlist, marketplace, etc. is **intentional**, not a failure.
-
-| Win on | Lose on (accept) |
-|--------|------------------|
-| Price (~€50 flat) | Enterprise breadth |
-| Simplicity / same-day setup | Channel integrations |
-| Direct bookings on their site | Marketplace demand gen |
-| High % of shipped features used | “We also do HR/planning/BI” as marketing |
-
----
-
-## Priority backlog (remaining)
-
-### P0 — before paid self-serve / ads
-
-1. Prod email smoke (invite, reset, confirmation) with real Resend/SMTP  
-2. Counsel review of Privacy + Terms; incorporate / VAT / Stripe entity  
-3. Unpark + green GitHub Actions (backend `mvn test` + honest E2E)  
-4. Hostinger VPS cutover with real secrets, TLS, private data plane  
-
-### P1 — SaaS correctness
-
-5. Define PAST_DUE → grace → unpaid/canceled + dunning  
-6. Finish outbox stubs or stop enqueueing fake reliability  
-7. Opening-hours vs closures UX (warn vs create closure)  
-
-### P2 — polish
-
-8. Remaining i18n leaks; overnight capacity copy edge cases  
-9. Branch-protection enforcement when GitHub Pro (or org) is available  
-10. Secret scanning / Dependabot on the private repo  
-
-### Explicitly not priority
-
-- New suite features (SMS, deposits, waitlist, loyalty, Google Reserve)  
-- Marketing Redis/audit jargon  
-
----
-
-## 30 / 60 / 90 (from today)
-
-### Days 0–30 — charge safely in prod
-
-- Email smoke + counsel drafts → shipable legal  
-- Unpark CI; VPS deploy with TLS  
-- Pilot 1–3 restaurants  
-
-### Days 31–60 — trust without sprawl
-
-- DSAR/retention notes for counsel  
-- PAST_DUE / dunning policy  
-- Backup / incident drill  
-
-### Days 61–90 — deepen the wedge, don’t widen it
-
-- Mobile-first **floor** experience (not new modules)  
-- Load-test booking; support playbooks that match simple product  
-- Validate €50 willingness-to-pay and “no training needed”  
-
----
-
-## Legal / company formation checklist
-
-- [ ] Incorporate (jurisdiction, VAT, bank)  
-- [ ] Privacy Policy + Terms counsel-approved (+ DPA) — *draft routes already live*  
-- [ ] Stripe in company name + tax  
-- [ ] Data map (guest/staff PII, emails, audit)  
-- [ ] Consent wording matches reality  
-- [ ] Incident + backup drill  
-- [ ] Brand / domain / IP into the company  
-
----
-
-## How to use these docs
-
-1. **Doctrine first** — [product-doctrine.md](product-doctrine.md) beats feature requests.  
-2. **Technical reference** — [technical-document.md](technical-document.md) for stack, routes, APIs.  
-3. **Remediation history** — [production-ready-plan.md](production-ready-plan.md) (2026-10-09 live block is historical).  
-4. **Flows** — [flows.md](flows.md) for “does this journey work?”  
-5. Remaining P0s above block paid ads / unattended self-serve.  
-6. Re-score readiness after each ops/legal milestone.
-
----
+| Document | What it is |
+|----------|------------|
+| [product-doctrine.md](product-doctrine.md) | Product vision |
+| [technical-document.md](technical-document.md) | Stack, APIs, data, and ops inventory. Percentages in it are the 2026-10-12 snapshot |
+| [flows.md](flows.md) · [backend/flows.md](backend/flows.md) · [frontend/flows.md](frontend/flows.md) | Journey maps from that review |
+| [backend/audit.md](backend/audit.md) · [frontend/audit.md](frontend/audit.md) | 2026-10-12 reviews |
+| [production-ready-plan.md](production-ready-plan.md) | Remediation plan from that review. The 2026-10-09 live section is historical |
+| [engineering/branching-and-releases.md](engineering/branching-and-releases.md) | Branches, pull requests, releases |
+| [local-prod-deploy.md](local-prod-deploy.md) · [deploy-hostinger-vps.md](deploy-hostinger-vps.md) · [deploy-staging-omen.md](deploy-staging-omen.md) · [monitoring.md](monitoring.md) | Runbooks |
+| [../CONTRIBUTING.md](../CONTRIBUTING.md) | How to open a pull request |
 
 ## Repo note
 
-Git root is this monorepo: [github.com/jbmaene1998/mesaro](https://github.com/jbmaene1998/mesaro). Older `Mesaro-API/docs/*` audits are superseded.
+Git root is this monorepo. Older `Mesaro-API/docs/*` audits are superseded.

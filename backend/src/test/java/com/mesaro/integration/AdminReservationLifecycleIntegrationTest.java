@@ -36,6 +36,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
@@ -75,13 +76,15 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
 
     @Test
     void adminReservationLifecycle_create_seat_complete() throws Exception {
-        Restaurant restaurant = restaurantRepository.save(new Restaurant("Test", "test", "UTC"));
+        ZoneId zone = middayZone();
+        Restaurant restaurantDraft = new Restaurant("Test", "test", zone.getId());
+        restaurantDraft.setBookingEnabled(true);
+        Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDateTime soon = LocalDateTime.now(zone).plusMinutes(20).withSecond(0).withNano(0);
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
@@ -90,6 +93,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
 
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         UserAccount staff = userAccountRepository.save(new UserAccount("staff@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(staff, restaurant, RestaurantRole.MANAGER));
 
@@ -114,22 +118,28 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
                         .param("restaurantId", restaurant.getId().toString())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(createRequest)))
-                .andExpect(status().isOk())
+                .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.status").value("CONFIRMED"))
                 .andReturn();
 
         JsonNode createJson = objectMapper.readTree(createResult.getResponse().getContentAsString());
         long reservationId = createJson.path("data").path("id").asLong();
+        String createVersion = "\"" + createJson.path("data").path("version").asLong() + "\"";
 
-        mockMvc.perform(post("/api/admin/reservations/{id}/seat", reservationId)
+        MvcResult seatResult = mockMvc.perform(post("/api/admin/reservations/{id}/seat", reservationId)
                         .with(authentication(auth))
-                        .param("restaurantId", restaurant.getId().toString()))
+                        .param("restaurantId", restaurant.getId().toString())
+                        .header("If-Match", createVersion))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.status").value("SEATED"));
+                .andExpect(jsonPath("$.data.status").value("SEATED"))
+                .andReturn();
+        String seatedVersion = "\"" + objectMapper.readTree(seatResult.getResponse().getContentAsString())
+                .path("data").path("version").asLong() + "\"";
 
         mockMvc.perform(post("/api/admin/reservations/{id}/complete", reservationId)
                         .with(authentication(auth))
-                        .param("restaurantId", restaurant.getId().toString()))
+                        .param("restaurantId", restaurant.getId().toString())
+                        .header("If-Match", seatedVersion))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("COMPLETED"));
 
@@ -157,13 +167,15 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
 
     @Test
     void walkIn_createWithSeatImmediately_setsSeatedStatus() throws Exception {
-        Restaurant restaurant = restaurantRepository.save(new Restaurant("Test Seat", "test-seat", "UTC"));
+        ZoneId zone = middayZone();
+        Restaurant restaurantDraft = new Restaurant("Test Seat", "test-seat", zone.getId());
+        restaurantDraft.setBookingEnabled(true);
+        Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDateTime soon = LocalDateTime.now(zone).plusMinutes(20).withSecond(0).withNano(0);
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
@@ -172,6 +184,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
 
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         UserAccount staff = userAccountRepository.save(new UserAccount("staff-seat@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(staff, restaurant, RestaurantRole.MANAGER));
 
@@ -196,9 +209,16 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
                         .param("restaurantId", restaurant.getId().toString())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(createRequest)))
-                .andExpect(status().isOk())
+                .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.status").value("SEATED"))
                 .andExpect(jsonPath("$.data.guestEmail").value(""));
+    }
+
+    /** Local noon, so a +20 minute booking still fits a same-day shift near UTC midnight. */
+    private static ZoneId middayZone() {
+        int utcHour = LocalDateTime.now(ZoneOffset.UTC).getHour();
+        int offsetHours = Math.max(-12, Math.min(14, 12 - utcHour));
+        return ZoneOffset.ofHours(offsetHours);
     }
 
     private Authentication authFor(Long userId, String email, Long restaurantId, RestaurantRole role) {

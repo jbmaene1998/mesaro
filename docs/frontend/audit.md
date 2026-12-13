@@ -9,13 +9,13 @@
 
 Parent overview: [../README.md](../README.md)
 
-> The 2026-10-09 UI table is **historical**. Phase 0–2 fixed billing confirm, STAFF permissions, planning cold-load, Privacy/Terms routes, and restaurant select. Current scores: [../README.md](../README.md).
+> The 2026-10-09 UI table is **historical**. Phase 0–2 fixed billing confirm, STAFF permissions, planning cold-load, Privacy/Terms routes, and restaurant select. Percentages below are the 2026-10-12 snapshot, not a current launch score. Repo layout and CI: [../README.md](../README.md).
 
 ---
 
 ## Live UI audit — 2026-10-09 (historical) → now
 
-Stack: `http://localhost:3000` · logged in as `admin@demo.com`
+Stack: `http://localhost:3000`
 
 | Surface | Then | Now (2026-10-12 code) |
 |---------|------|------------------------|
@@ -255,7 +255,7 @@ Onboarding: users with zero restaurants are forced to `/onboarding/setup`.
 - Unit coverage light on planning/settings/billing pages  
 - Quarantine `tmp-seed-login.spec.ts`  
 
-CI: workflows parked at `.github/ci-parked/` — `e2e.yml` starts infra + API; not active on GitHub until moved to `.github/workflows/`.
+CI: Playwright runs from `.github/workflows/e2e.yml` (infra, API, then tests). `.github/ci-parked/` is empty.
 
 ---
 

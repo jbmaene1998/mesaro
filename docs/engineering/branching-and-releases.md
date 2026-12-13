@@ -18,7 +18,7 @@ feat/* | fix/* | …  ──PR──►  dev  ──PR──►  main
 | Branch | Role |
 |--------|------|
 | `dev` | Default working branch. Integration + **staging** source of truth. Auto-deploys to Omen. |
-| `main` | **Production-ready** only. Advances via PR from `dev`. Future Hostinger prod deploy. |
+| `main` | Production line. Advances via PR from `dev`. Push runs `.github/workflows/deploy-prod.yml`. |
 | `feat/*` etc. | Short-lived work. PR into `dev` (not directly into `main`). |
 
 - Hotfixes that must skip staging: still land on `dev` first when possible; emergency `fix/*` → `main` only with an explicit follow-up merge back into `dev`.
@@ -26,7 +26,7 @@ feat/* | fix/* | …  ──PR──►  dev  ──PR──►  main
 
 ## Protected `dev` and `main` (policy + settings)
 
-> **Enforcement note:** Branch protection / rulesets on a **private** repo require GitHub Pro (or Team/Enterprise). Merge methods below are applied; protection rules are policy until Pro is available. See [`.github/REPO_SETTINGS.md`](../../.github/REPO_SETTINGS.md).
+> **Enforcement note:** The repository is public, so branch protection and rulesets are available on the free plan. See [`.github/REPO_SETTINGS.md`](../../.github/REPO_SETTINGS.md).
 
 | Rule | Setting |
 |------|---------|
@@ -38,9 +38,9 @@ feat/* | fix/* | …  ──PR──►  dev  ──PR──►  main
 | Allow force pushes | No |
 | Allow deletions | No |
 | Bypass allowances | Repo admins may bypass review gates on PRs only (solo self-merge) |
-| Status checks | Required once CI is enabled (later) |
+| Status checks | Backend, frontend, and Playwright workflows already run. Require those check names when rulesets are on |
 
-**Direct pushes to `dev` and `main` are not allowed.** Use feature branches + PRs into `dev`, then PR `dev` → `main` to promote. On Free private repos, native rulesets need GitHub Pro; [`.github/workflows/require-pull-request.yml`](../../.github/workflows/require-pull-request.yml) fails the check when a push is not tied to a PR.
+**Direct pushes to `dev` and `main` are not allowed.** Use feature branches + PRs into `dev`, then PR `dev` → `main` to promote. The repository is public, so branch protection and rulesets are available on the free plan. [`.github/workflows/require-pull-request.yml`](../../.github/workflows/require-pull-request.yml) still fails the check when a push is not tied to a PR.
 
 ## Deploy mapping
 

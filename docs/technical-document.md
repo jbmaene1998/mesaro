@@ -4,6 +4,7 @@
 **Repo:** monorepo `backend/` + `frontend/` + `docs/`  
 **Canonical product vision:** [product-doctrine.md](product-doctrine.md)  
 **Last inventory:** 2026-10-12 (codebase + docs rescore) · historical live audit: 2026-10-09  
+**Readiness percentages in this file are that snapshot.** Repo layout and CI: [README.md](README.md).
 **Local stack (docs):** Frontend `:3000` / `:5173` · API `:8080` · local-prod `:9443` / `:18080`
 
 ---
@@ -59,12 +60,7 @@ Mesaro is a **multi-restaurant reservation SaaS** for independent restaurants an
 
 Deposits, SMS/WhatsApp, waitlist, guest loyalty accounts, marketplace / Google Reserve / OTAs, multi-plan feature matrices, heavy BI, marketing of Redis/audit jargon as customer features.
 
-### Demo logins (dev seed)
-
-| User | Password |
-|------|----------|
-| `admin@demo.com` | `demo123` |
-| `staff.demo@demo.com` | `demo123` |
+The `dev` profile loads a local demo seed. Do not run that profile on a public host.
 
 ---
 
@@ -88,8 +84,9 @@ Mesaro/
 │   └── testing/             # Vitest + Playwright
 ├── docs/                    # Doctrine, audits, this document
 ├── scripts/                 # Utility scripts (incl. GitHub bootstrap)
-├── .github/                 # PR/issue templates, CODEOWNERS, release notes
-│   └── ci-parked/           # Backend CI + E2E workflows (not active yet)
+├── .github/                 # Workflows, PR templates, CODEOWNERS, release notes
+│   ├── workflows/           # Backend CI, frontend CI, Playwright, deploys
+│   └── ci-parked/           # Empty; those workflows moved to workflows/
 └── run-*.ps1                # Local helper scripts
 ```
 
@@ -608,14 +605,17 @@ E2E includes marketing pages, auth, guest booking/embed, dashboard/floor, tables
 
 ### CI
 
-Workflows are **authored but parked** (not running on GitHub yet):
+Workflows under `.github/workflows/` run on push and pull request to `dev` and `main` (deploys are push-only):
 
 | File | Role |
 |------|------|
-| `.github/ci-parked/backend-ci.yml` | `mvn test` with Testcontainers |
-| `.github/ci-parked/e2e.yml` | Starts infra + Spring Boot + Playwright |
+| `.github/workflows/backend-ci.yml` | Maven verify with Postgres |
+| `.github/workflows/frontend-ci.yml` | Vitest and a production build |
+| `.github/workflows/e2e.yml` | Starts infra + Spring Boot + Playwright |
+| `.github/workflows/deploy-staging.yml` | Push to `dev` |
+| `.github/workflows/deploy-prod.yml` | Push to `main` |
 
-Move into `.github/workflows/` when enabling Actions, then require status checks on `main`. See [.github/ci-parked/README.md](../.github/ci-parked/README.md).
+`.github/ci-parked/` is empty. See [.github/ci-parked/README.md](../.github/ci-parked/README.md). This inventory does not claim the latest run is green.
 
 ---
 
@@ -657,14 +657,14 @@ Root helpers: `run-dev.ps1`, `run-infra.ps1`, `run-infra-reset.ps1`, `run-be-tes
 |----------|-------|
 | P0 | Prod email smoke (Resend/SMTP) not verified |
 | P0 | Privacy/Terms counsel + company entity |
-| P0 | GitHub Actions parked — not green on every PR yet |
+| P0 | Latest CI run on `dev` not re-checked in this snapshot — workflows themselves are active |
 | P0 | Live Hostinger VPS cutover + secrets |
 | P1 | PAST_DUE / dunning policy undefined |
 | P1 | Outbox: some event types still stubs |
 | P2 | Opening-hours vs closures UX polish |
 | P2 | Residual i18n leaks |
 
-**Company readiness (docs snapshot):** ~78% — careful pilots OK; not ready for paid ads until email, legal, active CI, and VPS cutover. Full matrix: [README.md](README.md).
+The 2026-10-12 percentage stays in this file as that day's snapshot. Repo layout and CI: [README.md](README.md).
 
 ---
 
@@ -672,7 +672,7 @@ Root helpers: `run-dev.ps1`, `run-infra.ps1`, `run-infra-reset.ps1`, `run-be-tes
 
 | Document | Scope |
 |----------|--------|
-| [README.md](README.md) | Company readiness, backlog, scores |
+| [README.md](README.md) | Doc index, stack, and CI. Not a readiness score |
 | [product-doctrine.md](product-doctrine.md) | Canonical SaaS vision |
 | [production-ready-plan.md](production-ready-plan.md) | Remediation + live findings |
 | [flows.md](flows.md) | End-to-end FE↔BE journey catalog |

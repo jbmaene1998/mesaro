@@ -142,14 +142,27 @@ public class StripeService {
     // -------------------------------------------------------------------------
 
     /**
-     * Cancels a subscription immediately (at period end = false).
-     * Prefer cancelling at period end to avoid prorating.
+     * Cancels a subscription immediately. Used when an account is deleted, so Stripe
+     * stops billing a removed customer. Customer cancellation keeps the paid period;
+     * that path is {@link #cancelSubscriptionAtPeriodEnd(String)} plus webhook handling.
      */
-    public Subscription cancelSubscriptionAtPeriodEnd(String subscriptionId) throws StripeException {
+    public Subscription cancelSubscriptionImmediately(String subscriptionId) throws StripeException {
         Subscription subscription = Subscription.retrieve(subscriptionId);
         SubscriptionCancelParams params = SubscriptionCancelParams.builder()
                 .build();
         return subscription.cancel(params);
+    }
+
+    /**
+     * Schedules cancellation at {@code current_period_end}. The subscription stays
+     * active until then; Stripe later sends {@code customer.subscription.deleted}.
+     */
+    public Subscription cancelSubscriptionAtPeriodEnd(String subscriptionId) throws StripeException {
+        Subscription subscription = Subscription.retrieve(subscriptionId);
+        SubscriptionUpdateParams params = SubscriptionUpdateParams.builder()
+                .setCancelAtPeriodEnd(true)
+                .build();
+        return subscription.update(params);
     }
 
     /**

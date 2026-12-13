@@ -90,9 +90,9 @@ Admins set values. Collaborators cannot read secret values after save. When hiri
 
 | Name | Example / notes |
 |------|-----------------|
-| `E2E_RESTAURANT_SLUG` | Bookable public slug (e.g. `gastropub-gaspard`). Guest `@smoke` booking uses this. |
+| `E2E_RESTAURANT_SLUG` | Bookable public slug (e.g. `your-restaurant-slug`). Guest `@smoke` booking uses this. |
 
-Ephemeral PR E2E (`e2e.yml`) uses the dev seed (`demo-restaurant`, `*@demo.com` / `demo123`) and does not require these secrets.
+Ephemeral PR E2E (`e2e.yml`) uses the dev-profile database seed and does not require these secrets. Do not run the `dev` profile on a public host.
 
 ## Production — same split
 

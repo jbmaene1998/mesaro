@@ -1,6 +1,6 @@
 # Production-ready remediation plan
 
-**Status:** Phase 0–2 code done · Phase 3 backend CI active (E2E still parked) / VPS not cut over · Phase 4 mostly done (i18n + hours UX + PAST_DUE grace landed)  
+**Status:** Phase 0–2 code done · Phase 3 backend CI and Playwright are active under `.github/workflows/` / VPS cutover not confirmed here · Phase 4 mostly done (i18n + hours UX + PAST_DUE grace landed)  
 **Source audits:** 2026-10-12 code walk + merge of PRs #5–#11; [README.md](README.md), [flows.md](flows.md), [product-doctrine.md](product-doctrine.md)  
 **Updated:** 2026-10-12 (rescore after merging backend CI, webhook, outbox, PAST_DUE grace, i18n, hours UX)
 
@@ -13,10 +13,9 @@ Fix every audit/flow finding so Mesaro is post-deploy production-ready: money/tr
 ## Live runtime audit — 2026-10-09 (historical)
 
 > **Do not treat this section as current product status.** It is the pre-remediation snapshot that drove Phase 0–2.  
-> Current scores and open blockers: [README.md](README.md) (2026-10-12). Most P0/P1 rows below are **fixed in code**.
+> Readiness percentages from 2026-10-12 are a snapshot, not a current launch score. Repo layout and CI: [README.md](README.md). Most P0/P1 rows below are **fixed in code**.
 
 **Stack:** `run-dev.ps1` · FE `http://localhost:3000` · API `http://localhost:8080`  
-**Accounts:** `admin@demo.com` / `demo123` (OWNER) · `staff.demo@demo.com` / `demo123` (STAFF)  
 **Clock:** ~00:20 Europe/Brussels — no Lunch/Dinner window active (expected “Sin turno activo”)
 
 ### Verified working (as of 2026-10-09)
@@ -49,13 +48,7 @@ Fix every audit/flow finding so Mesaro is post-deploy production-ready: money/tr
 | **P2** | Planning first paint empty | **Fixed** — cold-load to today |
 | **P2** | Closures / i18n / slot seconds / overnight copy | Partially addressed in Phase 2/4; some i18n polish remains |
 
-### Demo logins (dev seed)
-
-| Email | Role | Password |
-|-------|------|----------|
-| `admin@demo.com` | OWNER (restaurants 1+2) | `demo123` |
-| `manager.demo@demo.com` | MANAGER | `demo123` |
-| `staff.demo@demo.com` | STAFF | `demo123` |
+The `dev` profile loads a local demo seed. Do not run that profile on a public host, and do not publish those passwords.
 
 ---
 
@@ -314,7 +307,7 @@ Scope stays simple (no HR suite / BI warehouse). Each module below has a **done 
 ## Phase 3 — Ops, CI, deploy hardening (Hostinger VPS)
 
 39. [x] GitHub Actions: `backend-ci.yml` (`mvn test` / Testcontainers) — **active** at `.github/workflows/backend-ci.yml` (push/PR to `dev` + `main`, `backend/**` paths).
-40. [x] E2E workflow authored (starts infra + API + Playwright) — **parked** at `.github/ci-parked/e2e.yml`. Unpark to `.github/workflows/` when ready; require status checks on `main`.
+40. [x] E2E workflow authored (starts infra + API + Playwright) — **active** at `.github/workflows/e2e.yml`. `.github/ci-parked/` is empty.
 41. Harden `backend/docker-compose.prod.yml` for VPS: **bind DB/Redis to localhost only** (drop public `15432`/`16379`/`19200`); disable Elasticsearch for v1 unless RAM ≥4 GB; add Caddy/nginx reverse proxy with TLS.
 42. Agent deploy runbook: SSH/API to Hostinger VPS → `docker compose --env-file .env.prod up -d` → health checks; DNS A records + SSL via Hostinger DNS MCP when domain is on Hostinger.
 43. Monitoring: Actuator/prometheus scrape notes + alert stubs (webhook failures, outbox dead-letters, 5xx).
@@ -380,5 +373,5 @@ Phase 2 is a **full implementation** week(s), not a polish pass — block Phase 
 - [x] Phase 2B — **Vacations/closures fully implemented**
 - [x] Phase 2C — **Reports fully implemented**
 - [x] Phase 2D — Dashboard home polish
-- [x] Phase 3 — CI / deploy / monitoring / outbox *(backend CI **active**; E2E still **parked** under `.github/ci-parked/`; hardened compose + Caddy + runbooks exist; live VPS cutover still needs secrets/purchase)*
+- [x] Phase 3 — CI / deploy / monitoring / outbox *(backend CI and Playwright **active** under `.github/workflows/`; hardened compose + Caddy + runbooks exist; live VPS cutover still needs secrets/purchase)*
 - [x] Phase 4 — polish + docs rescore *(46–52 done except dunning email under 51)*
