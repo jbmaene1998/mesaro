@@ -75,7 +75,7 @@ export function GuestBookingPage() {
   const restaurantSlug = slug ?? "";
   const bookingBasePath = location.pathname.startsWith("/embed/") ? "/embed" : "/r";
   const numericPartySize = Number(partySize);
-  const { t, locale, syncLocale } = useI18n();
+  const { t, locale, syncLocale, hasExplicitLocale } = useI18n();
   const copy = COPY[locale as keyof typeof COPY];
 
   const restaurantQuery = useQuery({
@@ -166,6 +166,11 @@ export function GuestBookingPage() {
       return;
     }
 
+    if (hasExplicitLocale) {
+      hasSyncedRestaurantLocaleRef.current = true;
+      return;
+    }
+
     const restaurantLocale = restaurantQuery.data?.locale?.toLowerCase() ?? "";
     if (!restaurantLocale) {
       return;
@@ -184,7 +189,7 @@ export function GuestBookingPage() {
       return;
     }
     syncLocale(targetLocale);
-  }, [locale, restaurantQuery.data?.locale, syncLocale]);
+  }, [hasExplicitLocale, locale, restaurantQuery.data?.locale, syncLocale]);
 
   return (
     <div className="w-full space-y-6">
@@ -210,12 +215,12 @@ export function GuestBookingPage() {
                   setHasCheckedAvailability(false);
                   setSlotError(null);
                 }}
-                className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm"
+                className="flex h-11 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:h-9"
               />
             </div>
 
             <div className="space-y-2">
-              <p className="text-sm font-medium">{copy.partySize}</p>
+              <label id="booking-party-size-label" className="text-sm font-medium">{copy.partySize}</label>
               <Select
                 value={partySize}
                 onValueChange={(value) => {
@@ -224,7 +229,7 @@ export function GuestBookingPage() {
                   setSlotError(null);
                 }}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-labelledby="booking-party-size-label">
                   <SelectValue placeholder={copy.selectPartySize} />
                 </SelectTrigger>
                 <SelectContent>
@@ -242,7 +247,7 @@ export function GuestBookingPage() {
           </div>
 
           {closedQuery.data?.closed ? (
-            <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+            <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">
               <p className="font-medium">{t("booking.restaurantClosed")}</p>
               <p className="mt-1">
                 {copy.sorryClosedPrefix} {restaurantQuery.data?.name ?? copy.thisRestaurant} {copy.sorryClosedSuffix}
@@ -269,15 +274,15 @@ export function GuestBookingPage() {
               {date} {copy.for} {numericPartySize} {numericPartySize > 1 ? copy.guests : copy.guest}
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-4" aria-live="polite" aria-atomic="false">
             {slotError ? (
-              <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+              <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">
                 {slotError}
               </div>
             ) : null}
 
             {availabilityQuery.error ? (
-              <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+              <div className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">
                   {(availabilityQuery.error as unknown as AppError)?.code === "RESTAURANT_CLOSED"
                   ? copy.closedForSelectedDate
                   : copy.unableToLoadAvailability}

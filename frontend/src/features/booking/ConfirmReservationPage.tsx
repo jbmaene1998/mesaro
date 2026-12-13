@@ -211,7 +211,7 @@ export function ConfirmReservationPage() {
     };
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-4" role="status" aria-live="polite">
         <Card>
           <CardHeader>
             <CardTitle className="text-center text-2xl">{copy.reservationConfirmed}</CardTitle>
@@ -297,9 +297,14 @@ export function ConfirmReservationPage() {
                 <label className="text-sm font-medium" htmlFor="guestName">
                   {copy.name}
                 </label>
-                <Input id="guestName" {...form.register("guestName")} />
+                <Input
+                  id="guestName"
+                  aria-invalid={Boolean(form.formState.errors.guestName)}
+                  aria-describedby={form.formState.errors.guestName ? "guest-name-error" : undefined}
+                  {...form.register("guestName")}
+                />
                 {form.formState.errors.guestName ? (
-                  <p className="text-sm text-destructive">{form.formState.errors.guestName.message}</p>
+                  <p id="guest-name-error" className="text-sm text-destructive">{form.formState.errors.guestName.message}</p>
                 ) : null}
               </div>
 
@@ -307,9 +312,15 @@ export function ConfirmReservationPage() {
                 <label className="text-sm font-medium" htmlFor="guestEmail">
                   {copy.email}
                 </label>
-                <Input id="guestEmail" type="email" {...form.register("guestEmail")} />
+                <Input
+                  id="guestEmail"
+                  type="email"
+                  aria-invalid={Boolean(form.formState.errors.guestEmail)}
+                  aria-describedby={form.formState.errors.guestEmail ? "guest-email-error" : undefined}
+                  {...form.register("guestEmail")}
+                />
                 {form.formState.errors.guestEmail ? (
-                  <p className="text-sm text-destructive">{form.formState.errors.guestEmail.message}</p>
+                  <p id="guest-email-error" className="text-sm text-destructive">{form.formState.errors.guestEmail.message}</p>
                 ) : null}
               </div>
             </div>
@@ -318,9 +329,14 @@ export function ConfirmReservationPage() {
               <label className="text-sm font-medium" htmlFor="guestPhone">
                 {copy.phoneOptional}
               </label>
-              <Input id="guestPhone" {...form.register("guestPhone")} />
+              <Input
+                id="guestPhone"
+                aria-invalid={Boolean(form.formState.errors.guestPhone)}
+                aria-describedby={form.formState.errors.guestPhone ? "guest-phone-error" : undefined}
+                {...form.register("guestPhone")}
+              />
               {form.formState.errors.guestPhone ? (
-                <p className="text-sm text-destructive">{form.formState.errors.guestPhone.message}</p>
+                <p id="guest-phone-error" className="text-sm text-destructive">{form.formState.errors.guestPhone.message}</p>
               ) : null}
             </div>
 
@@ -332,15 +348,17 @@ export function ConfirmReservationPage() {
                 id="notes"
                 rows={4}
                 maxLength={500}
-                className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm"
+                aria-invalid={Boolean(form.formState.errors.notes)}
+                aria-describedby={form.formState.errors.notes ? "guest-notes-error" : undefined}
+                className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 {...form.register("notes")}
               />
               {form.formState.errors.notes ? (
-                <p className="text-sm text-destructive">{form.formState.errors.notes.message}</p>
+                <p id="guest-notes-error" className="text-sm text-destructive">{form.formState.errors.notes.message}</p>
               ) : null}
             </div>
 
-            {submitError ? <p className="text-sm text-destructive">{submitError}</p> : null}
+            {submitError ? <p className="text-sm text-destructive" role="alert">{submitError}</p> : null}
 
             <Button type="submit" disabled={(hasDeterministicHold && timer.isExpired) || mutation.isPending} className="w-full">
               {mutation.isPending ? copy.confirming : copy.confirmReservation}

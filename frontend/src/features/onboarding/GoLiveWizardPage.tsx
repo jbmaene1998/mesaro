@@ -2,6 +2,7 @@ import { useContext, useEffect, useMemo, useState } from "react";
 import { Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 
+import { SkipLink } from "@/components/layout/SkipLink";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageLoader } from "@/components/ui/loading";
@@ -183,6 +184,8 @@ export function GoLiveWizardPage() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-4 p-4 md:p-6">
+      <SkipLink />
+      <main id="main-content" className="space-y-4">
       <div className="space-y-1">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{progressLabel}</p>
         <h1 className="text-2xl font-semibold tracking-tight">{copy.title}</h1>
@@ -279,6 +282,7 @@ export function GoLiveWizardPage() {
           ) : null}
         </CardContent>
       </Card>
+      </main>
     </div>
   );
 }

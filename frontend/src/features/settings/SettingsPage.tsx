@@ -319,9 +319,10 @@ export function SettingsPage() {
             {details ? (
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">{copy.restaurantName}</label>
+                  <label className="text-sm font-medium" htmlFor="restaurant-name">{copy.restaurantName}</label>
                   {canEditSettings ? (
                     <input
+                      id="restaurant-name"
                       value={nameDraft}
                       onChange={(event) => setNameDraft(event.target.value)}
                       className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
@@ -356,8 +357,9 @@ export function SettingsPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">{copy.timezone}</label>
+                  <label className="text-sm font-medium" htmlFor="restaurant-timezone">{copy.timezone}</label>
                   <input
+                    id="restaurant-timezone"
                     value={timezoneDraft}
                     onChange={(event) => setTimezoneDraft(event.target.value)}
                     className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
@@ -366,8 +368,9 @@ export function SettingsPage() {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="text-sm font-medium">{copy.languageLocale}</label>
+                  <label className="text-sm font-medium" htmlFor="restaurant-locale">{copy.languageLocale}</label>
                   <select
+                    id="restaurant-locale"
                     value={localeDraft}
                     onChange={(event) => setLocaleDraft(event.target.value)}
                     className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
@@ -462,8 +465,9 @@ export function SettingsPage() {
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1">
-                    <label className="text-sm font-medium">{copy.slotInterval}</label>
+                    <label className="text-sm font-medium" htmlFor="booking-slot-interval">{copy.slotInterval}</label>
                     <select
+                      id="booking-slot-interval"
                       value={slotIntervalDraft}
                       onChange={(event) => setSlotIntervalDraft(event.target.value)}
                       disabled={!canEditSettings}
@@ -478,8 +482,9 @@ export function SettingsPage() {
                     </select>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-sm font-medium">{copy.defaultReservationDuration}</label>
+                    <label className="text-sm font-medium" htmlFor="booking-duration">{copy.defaultReservationDuration}</label>
                     <select
+                      id="booking-duration"
                       value={defaultDurationDraft}
                       onChange={(event) => setDefaultDurationDraft(event.target.value)}
                       disabled={!canEditSettings}
@@ -497,8 +502,9 @@ export function SettingsPage() {
                 </div>
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div className="space-y-1">
-                    <label className="text-sm font-medium">{copy.minimumNotice}</label>
+                    <label className="text-sm font-medium" htmlFor="booking-min-notice">{copy.minimumNotice}</label>
                     <select
+                      id="booking-min-notice"
                       value={minNoticeDraft}
                       onChange={(event) => setMinNoticeDraft(event.target.value)}
                       disabled={!canEditSettings}
@@ -514,8 +520,9 @@ export function SettingsPage() {
                     </select>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-sm font-medium">{copy.maxDaysInAdvance}</label>
+                    <label className="text-sm font-medium" htmlFor="booking-max-advance">{copy.maxDaysInAdvance}</label>
                     <select
+                      id="booking-max-advance"
                       value={maxAdvanceDaysDraft}
                       onChange={(event) => setMaxAdvanceDaysDraft(event.target.value)}
                       disabled={!canEditSettings}
@@ -532,8 +539,9 @@ export function SettingsPage() {
                     </select>
                   </div>
                   <div className="space-y-1">
-                    <label className="text-sm font-medium">{copy.maxPartySize}</label>
+                    <label className="text-sm font-medium" htmlFor="booking-max-party">{copy.maxPartySize}</label>
                     <select
+                      id="booking-max-party"
                       value={maxPartySizeDraft}
                       onChange={(event) => setMaxPartySizeDraft(event.target.value)}
                       disabled={!canEditSettings}
@@ -612,8 +620,9 @@ export function SettingsPage() {
                 <div className="space-y-4">
                   <div className="grid gap-3 md:grid-cols-4">
                     <div className="space-y-1">
-                      <label className="text-sm font-medium">{copy.restaurantName}</label>
+                      <label className="text-sm font-medium" htmlFor="new-restaurant-name">{copy.restaurantName}</label>
                       <input
+                        id="new-restaurant-name"
                         value={newRestaurantName}
                         onChange={(event) => setNewRestaurantName(event.target.value)}
                         className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
@@ -621,8 +630,9 @@ export function SettingsPage() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-sm font-medium">{copy.slug}</label>
+                      <label className="text-sm font-medium" htmlFor="new-restaurant-slug">{copy.slug}</label>
                       <input
+                        id="new-restaurant-slug"
                         value={newRestaurantSlug}
                         onChange={(event) => setNewRestaurantSlug(sanitizeSlug(event.target.value))}
                         className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
@@ -630,8 +640,9 @@ export function SettingsPage() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-sm font-medium">{copy.timezone}</label>
+                      <label className="text-sm font-medium" htmlFor="new-restaurant-timezone">{copy.timezone}</label>
                       <input
+                        id="new-restaurant-timezone"
                         value={newRestaurantTimezone}
                         onChange={(event) => setNewRestaurantTimezone(event.target.value)}
                         className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
@@ -639,8 +650,9 @@ export function SettingsPage() {
                       />
                     </div>
                     <div className="space-y-1">
-                      <label className="text-sm font-medium">{copy.localeLabel}</label>
+                      <label className="text-sm font-medium" htmlFor="new-restaurant-locale">{copy.localeLabel}</label>
                       <select
+                        id="new-restaurant-locale"
                         value={newRestaurantLocale}
                         onChange={(event) => setNewRestaurantLocale(event.target.value)}
                         className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"

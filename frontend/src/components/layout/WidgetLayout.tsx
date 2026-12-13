@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from "react";
 import { Outlet } from "react-router-dom";
 
+import { SkipLink } from "@/components/layout/SkipLink";
 import { useI18n } from "@/i18n";
 import type { SupportedLocale } from "@/i18n";
 
@@ -9,6 +10,7 @@ export function WidgetLayout({ children }: PropsWithChildren) {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <SkipLink />
       <header className="mx-auto flex w-full max-w-[560px] justify-end px-3 pt-3 sm:px-4 sm:pt-4">
         <label className="flex items-center gap-2 text-xs text-muted-foreground">
           <span className="sr-only">{t("common.language")}</span>
@@ -25,7 +27,7 @@ export function WidgetLayout({ children }: PropsWithChildren) {
           </select>
         </label>
       </header>
-      <main className="mx-auto w-full max-w-[560px] p-3 sm:p-4">
+      <main id="main-content" className="mx-auto w-full max-w-[560px] p-3 sm:p-4">
         {children ?? <Outlet />}
       </main>
     </div>

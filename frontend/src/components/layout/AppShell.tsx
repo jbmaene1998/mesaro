@@ -16,6 +16,7 @@ import { useContext, useEffect, useState, type ComponentType, type PropsWithChil
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { SkipLink } from "@/components/layout/SkipLink";
 import { RestaurantSelector } from "@/components/layout/RestaurantSelector";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { Badge } from "@/components/ui/badge";
@@ -172,6 +173,7 @@ export function AppShell({ children }: PropsWithChildren) {
 
   return (
     <div className="min-h-screen bg-muted/20 text-foreground">
+      <SkipLink />
       <div className="flex min-h-screen">
         {showOverlay ? (
           <button
@@ -282,7 +284,7 @@ export function AppShell({ children }: PropsWithChildren) {
             </div>
           </header>
 
-          <main className="flex-1 p-4 md:p-6">
+          <main id="main-content" className="flex-1 p-4 md:p-6">
             {shouldBlockProtectedContent ? (
               restaurantContext?.isLoading ? (
                 <PageLoader />

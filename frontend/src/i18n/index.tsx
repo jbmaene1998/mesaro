@@ -7,6 +7,7 @@ const STORAGE_KEY = "mesaro.locale";
 
 interface I18nState {
   locale: SupportedLocale;
+  hasExplicitLocale: boolean;
   setLocale: (locale: SupportedLocale) => void;
   syncLocale: (locale: SupportedLocale) => void;
   t: (key: keyof typeof messages.en) => string;
@@ -46,6 +47,7 @@ export function I18nProvider({ children }: PropsWithChildren) {
     if (readLocaleFromUrl()) return true;
     return Boolean(localStorage.getItem(STORAGE_KEY));
   });
+  const [hasExplicitLocale, setHasExplicitLocale] = useState(() => manuallySet);
 
   useEffect(() => {
     const fromUrl = readLocaleFromUrl();
@@ -70,6 +72,7 @@ export function I18nProvider({ children }: PropsWithChildren) {
   const setLocale = (value: SupportedLocale) => {
     setLocaleState(value);
     setManuallySet(true);
+    setHasExplicitLocale(true);
     localStorage.setItem(STORAGE_KEY, value);
   };
 
@@ -79,10 +82,11 @@ export function I18nProvider({ children }: PropsWithChildren) {
 
   const value = useMemo<I18nState>(() => ({
     locale,
+    hasExplicitLocale,
     setLocale,
     syncLocale,
     t: (key) => messages[locale][key] ?? messages.en[key]
-  }), [locale]);
+  }), [hasExplicitLocale, locale]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
