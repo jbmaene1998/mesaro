@@ -1,5 +1,6 @@
 package com.mesaro.billing.vat;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -20,6 +21,7 @@ public class RestViesClient implements ViesClient {
 
     private final RestClient restClient;
 
+    @Autowired
     public RestViesClient(BillingTaxProperties properties) {
         this(buildClient(properties));
     }

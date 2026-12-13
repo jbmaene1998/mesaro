@@ -83,7 +83,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         diningTableRepository.save(table);
 
         ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDateTime soon = laterToday(utc);
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
@@ -174,7 +174,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         diningTableRepository.save(table);
 
         ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDateTime soon = laterToday(utc);
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
@@ -211,6 +211,19 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.status").value("SEATED"))
                 .andExpect(jsonPath("$.data.guestEmail").value(""));
+    }
+
+    /** Stay on today's UTC date so seating is allowed even when the suite runs near midnight. */
+    private static LocalDateTime laterToday(ZoneId zone) {
+        LocalDateTime now = LocalDateTime.now(zone).withSecond(0).withNano(0);
+        LocalDateTime soon = now.plusMinutes(20);
+        if (!soon.toLocalDate().equals(now.toLocalDate())) {
+            soon = now.plusMinutes(1);
+        }
+        if (!soon.toLocalDate().equals(now.toLocalDate())) {
+            soon = now;
+        }
+        return soon;
     }
 
     private Authentication authFor(Long userId, String email, Long restaurantId, RestaurantRole role) {
