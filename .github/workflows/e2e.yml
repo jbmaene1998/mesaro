@@ -76,6 +76,9 @@ jobs:
         env:
           SPRING_PROFILES_ACTIVE: dev
           SESSION_STORE_TYPE: none
+          # The suite signs in from one address far more often than the
+          # production auth window (10/minute) allows.
+          RATE_LIMIT_ENABLED: "false"
           APP_LOG_ELASTIC_ENABLED: "false"
           ELASTICSEARCH_HEALTH_ENABLED: "false"
           # CI has no SMTP credentials; keep aggregate/liveness health green.
