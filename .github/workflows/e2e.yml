@@ -111,13 +111,9 @@ jobs:
           CI: "true"
           VITE_API_URL: http://127.0.0.1:8080/api
           E2E_RESTAURANT_SLUG: demo-restaurant
-          # Optional overrides; auth helper falls back to demo seed users.
-          E2E_OWNER_EMAIL: ${{ secrets.E2E_OWNER_EMAIL }}
-          E2E_OWNER_PASSWORD: ${{ secrets.E2E_OWNER_PASSWORD }}
-          E2E_MANAGER_EMAIL: ${{ secrets.E2E_MANAGER_EMAIL }}
-          E2E_MANAGER_PASSWORD: ${{ secrets.E2E_MANAGER_PASSWORD }}
-          E2E_STAFF_EMAIL: ${{ secrets.E2E_STAFF_EMAIL }}
-          E2E_STAFF_PASSWORD: ${{ secrets.E2E_STAFF_PASSWORD }}
+          # This job boots the dev seed. Repo E2E_* secrets are staging
+          # accounts and must not override admin@demo.com / demo123 here.
+          # Staging smoke sets PLAYWRIGHT_BASE_URL and passes those secrets.
         run: npx playwright test --project=chromium
 
       - name: Upload Playwright HTML report

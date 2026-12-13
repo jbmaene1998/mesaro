@@ -17,12 +17,12 @@ test.describe('Billing Cancel Page', () => {
   });
 
   test('Try again link navigates to /settings/billing', async ({ page }) => {
-    await page.getByRole('link', { name: /try again/i }).click();
+    await page.getByRole('button', { name: /try again/i }).click();
     await expect(page).toHaveURL(/\/settings\/billing/);
   });
 
   test('Back to dashboard link navigates to /dashboard', async ({ page }) => {
-    await page.getByRole('link', { name: /back to dashboard|dashboard/i }).click();
+    await page.getByRole('button', { name: /back to dashboard|dashboard/i }).click();
     await expect(page).toHaveURL(/\/dashboard/);
   });
 

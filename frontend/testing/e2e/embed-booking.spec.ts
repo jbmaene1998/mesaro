@@ -107,7 +107,7 @@ test.describe('Embed widget - /embed/:slug', () => {
 
   test('renders confirmation page heading', async ({ page }) => {
     await page.goto(`/embed/${SLUG}/confirm/${HOLD_TOKEN}`);
-    await expect(page.getByRole('heading', { name: /guest details|test restaurant/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /guest details|test restaurant/i }).first()).toBeVisible();
   });
 
   test('shows confirmation code', async ({ page }) => {
@@ -154,7 +154,7 @@ test.describe('Embed widget - /embed/:slug/reservation/:code', () => {
 
   test('renders reservation details heading', async ({ page }) => {
     await page.goto(`/embed/${SLUG}/reservation/${RES_CODE}?cancelToken=${CANCEL_TOKEN}`);
-    await expect(page.getByText(/loading reservation|reservation/i)).toBeVisible();
+    await expect(page.getByText(/loading reservation|reservation/i).first()).toBeVisible();
   });
 
   test('shows confirmation code', async ({ page }) => {
