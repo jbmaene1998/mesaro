@@ -74,4 +74,16 @@ public interface EmailService {
                                    String message,
                                    String restaurantName);
 
+    /**
+     * In-app support request. Callers must pass only the owner account and restaurant id.
+     * Do not add guest names, guest emails, or reservation fields to this method.
+     */
+    void sendSupportRequest(String toEmail,
+                            String replyToEmail,
+                            String category,
+                            String subject,
+                            String message,
+                            long restaurantId,
+                            String appVersion);
+
 }

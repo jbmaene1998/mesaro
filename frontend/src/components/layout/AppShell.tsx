@@ -240,6 +240,16 @@ export function AppShell({ children }: PropsWithChildren) {
                 <RestaurantSelector />
               </div>
 
+              <NavLink
+                to="/help"
+                className={({ isActive }) =>
+                  `inline-flex h-9 items-center rounded-md px-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring ${
+                    isActive ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted"
+                  }`
+                }
+              >
+                {copy.help}
+              </NavLink>
               <div className="hidden items-center gap-2 md:flex">
                 <span className="text-xs text-muted-foreground">{t("common.language")}</span>
                 <select
@@ -315,6 +325,7 @@ const COPY = {
     openMenu: "Open menu",
     expandSidebar: "Expand sidebar",
     collapseSidebar: "Collapse sidebar",
+    help: "Help",
     account: "Account",
     unknownUser: "Unknown user",
     noRestaurantSelected: "No restaurant selected",
@@ -326,6 +337,7 @@ const COPY = {
     openMenu: "Menu openen",
     expandSidebar: "Zijbalk uitklappen",
     collapseSidebar: "Zijbalk inklappen",
+    help: "Hulp",
     account: "Account",
     unknownUser: "Onbekende gebruiker",
     noRestaurantSelected: "Geen restaurant geselecteerd",
@@ -337,6 +349,7 @@ const COPY = {
     openMenu: "Ouvrir le menu",
     expandSidebar: "Developper la barre laterale",
     collapseSidebar: "Reduire la barre laterale",
+    help: "Aide",
     account: "Compte",
     unknownUser: "Utilisateur inconnu",
     noRestaurantSelected: "Aucun restaurant selectionne",
@@ -348,6 +361,7 @@ const COPY = {
     openMenu: "Abrir menu",
     expandSidebar: "Expandir barra lateral",
     collapseSidebar: "Contraer barra lateral",
+    help: "Ayuda",
     account: "Cuenta",
     unknownUser: "Usuario desconocido",
     noRestaurantSelected: "No hay restaurante seleccionado",

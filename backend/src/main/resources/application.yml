@@ -165,6 +165,9 @@ app:
   base-url: ${APP_BASE_URL:http://localhost:8080}
   api-base-url: ${API_BASE_URL:http://localhost:8080}
   frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  version: ${APP_VERSION:0.0.1-SNAPSHOT}
+  support:
+    email: ${SUPPORT_EMAIL:${EMAIL_SUPPORT_ADDRESS:support@mesaro.com}}
 
   # ---------------------------------------------------------------------------
   # CORS
@@ -261,6 +264,9 @@ app:
       contact:
         requests: ${RATE_LIMIT_CONTACT_REQUESTS:5}
         window-seconds: ${RATE_LIMIT_CONTACT_WINDOW:60}
+      support:
+        requests: ${RATE_LIMIT_SUPPORT_REQUESTS:5}
+        window-seconds: ${RATE_LIMIT_SUPPORT_WINDOW:3600}
 
   # ---------------------------------------------------------------------------
   # Billing / Trial Enforcement

@@ -335,7 +335,7 @@ export function SettingsPage() {
                   )}
                 </div>
 
-                <div className="space-y-1">
+                <div id="booking-share" className="space-y-1">
                   <label className="text-sm font-medium">{copy.slug}</label>
                   <p className="text-sm">{details.slug}</p>
                   <p className="text-xs text-muted-foreground">{copy.bookingPage}: {bookingUrl}</p>

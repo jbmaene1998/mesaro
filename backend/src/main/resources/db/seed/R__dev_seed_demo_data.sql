@@ -236,6 +236,13 @@ UPDATE user_account
 SET max_restaurants = GREATEST(max_restaurants, 2)
 WHERE email = 'admin@demo.com';
 
+-- Synthetic EU VAT format for the demo owner. Not a real tax registration.
+UPDATE user_account
+SET vat_number = 'BE0123456749',
+    vat_verified_at = COALESCE(vat_verified_at, NOW())
+WHERE email = 'admin@demo.com'
+  AND vat_number IS NULL;
+
 WITH demo_rest AS (SELECT id FROM restaurant WHERE slug IN ('demo-restaurant', 'demo-terrace')),
      demo_user AS (SELECT id FROM user_account WHERE email = 'admin@demo.com')
 INSERT INTO user_restaurant (user_id, restaurant_id, role)

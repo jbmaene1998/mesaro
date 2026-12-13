@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 import { changePassword, deleteCurrentUser, getCurrentUser, updateCurrentUser } from "@/api/auth";
+import { isEuVatNumber, normalizeVatNumber } from "@/features/auth/register-utils";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -18,6 +19,8 @@ export function AccountPage() {
   const [emailDraft, setEmailDraft] = useState("");
   const [fullNameDraft, setFullNameDraft] = useState("");
   const [phoneDraft, setPhoneDraft] = useState("");
+  const [vatDraft, setVatDraft] = useState("");
+  const [vatError, setVatError] = useState<string | null>(null);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -37,6 +40,7 @@ export function AccountPage() {
     setEmailDraft(profileQuery.data.email ?? "");
     setFullNameDraft(profileQuery.data.fullName ?? "");
     setPhoneDraft(profileQuery.data.phone ?? "");
+    setVatDraft(profileQuery.data.vatNumber ?? "");
   }, [profileQuery.data]);
 
   const ownedRestaurantCount = useMemo(
@@ -57,6 +61,10 @@ export function AccountPage() {
       email: "Email",
       fullName: "Full name",
       phone: "Phone",
+      vatNumber: "VAT number",
+      vatHint: "PLACEHOLDER: content from Support",
+      vatInvalid: "Enter a valid EU VAT number, for example BE0123456749.",
+      vatVerified: "Format checked",
       optional: "Optional",
       saveProfile: "Save profile",
       changePassword: "Change Password",
@@ -92,6 +100,10 @@ export function AccountPage() {
       email: "E-mail",
       fullName: "Volledige naam",
       phone: "Telefoon",
+      vatNumber: "Btw-nummer",
+      vatHint: "PLACEHOLDER: content from Support",
+      vatInvalid: "Vul een geldig EU-btw-nummer in, bijvoorbeeld BE0123456749.",
+      vatVerified: "Formaat gecontroleerd",
       optional: "Optioneel",
       saveProfile: "Profiel opslaan",
       changePassword: "Wachtwoord wijzigen",
@@ -127,6 +139,10 @@ export function AccountPage() {
       email: "E-mail",
       fullName: "Nom complet",
       phone: "Telephone",
+      vatNumber: "Numero de TVA",
+      vatHint: "PLACEHOLDER: content from Support",
+      vatInvalid: "Saisissez un numero de TVA UE valide, par exemple BE0123456749.",
+      vatVerified: "Format verifie",
       optional: "Optionnel",
       saveProfile: "Enregistrer le profil",
       changePassword: "Changer le mot de passe",
@@ -162,6 +178,10 @@ export function AccountPage() {
       email: "Correo",
       fullName: "Nombre completo",
       phone: "Telefono",
+      vatNumber: "Numero de IVA",
+      vatHint: "PLACEHOLDER: content from Support",
+      vatInvalid: "Introduce un numero de IVA de la UE valido, por ejemplo BE0123456749.",
+      vatVerified: "Formato comprobado",
       optional: "Opcional",
       saveProfile: "Guardar perfil",
       changePassword: "Cambiar contrasena",
@@ -188,18 +208,31 @@ export function AccountPage() {
   }[locale];
 
   const profileMutation = useMutation({
-    mutationFn: () =>
-      updateCurrentUser({
+    mutationFn: () => {
+      const vat = vatDraft.trim();
+      if (vat && !isEuVatNumber(vat)) {
+        throw new Error(copy.vatInvalid);
+      }
+      return updateCurrentUser({
         email: emailDraft.trim(),
         fullName: fullNameDraft.trim(),
-        phone: phoneDraft.trim()
-      }),
+        phone: phoneDraft.trim(),
+        vatNumber: vat ? normalizeVatNumber(vat) : undefined
+      });
+    },
     onSuccess: async () => {
+      setVatError(null);
       showSuccess(copy.accountUpdated);
       await profileQuery.refetch();
       await auth.silentRefresh();
     },
-    onError: (error) => showApiError(error)
+    onError: (error) => {
+      if (error instanceof Error && error.message === copy.vatInvalid) {
+        setVatError(copy.vatInvalid);
+        return;
+      }
+      showApiError(error);
+    }
   });
 
   const passwordMutation = useMutation({
@@ -256,13 +289,15 @@ export function AccountPage() {
 
           {!profileQuery.isLoading && !profileQuery.isError ? (
             <>
-              <div className="space-y-1">
-                <label className="text-sm font-medium">{copy.email}</label>
+              <div id="account-email" className="space-y-1">
+                <label htmlFor="account-email-input" className="text-sm font-medium">{copy.email}</label>
                 <input
+                  id="account-email-input"
                   value={emailDraft}
                   onChange={(event) => setEmailDraft(event.target.value)}
-                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                   type="email"
+                  autoComplete="email"
                 />
               </div>
               <div className="space-y-1">
@@ -274,13 +309,36 @@ export function AccountPage() {
                   placeholder={copy.optional}
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-sm font-medium">{copy.phone}</label>
+              <div id="vat" className="space-y-1">
+                <label htmlFor="account-vat" className="text-sm font-medium">{copy.vatNumber}</label>
                 <input
+                  id="account-vat"
+                  value={vatDraft}
+                  onChange={(event) => {
+                    setVatDraft(event.target.value);
+                    setVatError(null);
+                  }}
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                  autoComplete="off"
+                  spellCheck={false}
+                  aria-invalid={vatError ? true : undefined}
+                  aria-describedby="account-vat-hint"
+                />
+                <p id="account-vat-hint" className="text-xs text-muted-foreground">{copy.vatHint}</p>
+                {profileQuery.data?.vatVerified ? (
+                  <p className="text-xs text-success">{copy.vatVerified}</p>
+                ) : null}
+                {vatError ? <p className="text-xs text-destructive" role="alert">{vatError}</p> : null}
+              </div>
+              <div className="space-y-1">
+                <label htmlFor="account-phone" className="text-sm font-medium">{copy.phone}</label>
+                <input
+                  id="account-phone"
                   value={phoneDraft}
                   onChange={(event) => setPhoneDraft(event.target.value)}
-                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                   placeholder={copy.optional}
+                  autoComplete="tel"
                 />
               </div>
               <div className="flex justify-end">

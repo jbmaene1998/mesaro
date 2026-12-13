@@ -17,6 +17,7 @@ import com.mesaro.security.TokenDenylistService;
 import com.mesaro.user.UserAccount;
 import com.mesaro.user.UserAccountRepository;
 import com.mesaro.user.UserAccountStatus;
+import com.mesaro.user.VatNumberValidator;
 import com.mesaro.user.UserRestaurant;
 import com.mesaro.user.UserRestaurantRepository;
 import com.mesaro.vacation.VacationRepository;
@@ -157,6 +158,7 @@ public class AuthService {
             user.markEmailUnverified();
             user.setFullName(trimToNull(request.ownerName()));
             user.setPhone(trimToNull(request.ownerPhone()));
+            user.markVatVerified(VatNumberValidator.requireValid(request.vatNumber()), Instant.now());
             UserAccount savedUser = userAccountRepository.save(user);
             emailVerificationService.sendVerification(savedUser);
             auditAuthEvent(AuditEventType.USER_REGISTERED, savedUser.getId(), savedUser.getEmail(),
@@ -265,14 +267,7 @@ public class AuthService {
     public CurrentUserResponse getCurrentUser(Long userId) {
         UserAccount user = requireActiveUser(userId);
         List<AuthRestaurantSummary> restaurants = userRestaurantRepository.findRestaurantSummariesByUserId(userId);
-        return new CurrentUserResponse(
-                user.getId(),
-                user.getEmail(),
-                user.getFullName(),
-                user.getPhone(),
-                restaurants,
-                user.getMaxRestaurants()
-        );
+        return toCurrentUserResponse(user, restaurants);
     }
 
     @Transactional
@@ -287,18 +282,27 @@ public class AuthService {
         user.setEmail(normalizedEmail);
         user.setFullName(trimToNull(request.fullName()));
         user.setPhone(trimToNull(request.phone()));
+        if (request.vatNumber() != null && !request.vatNumber().isBlank()) {
+            user.markVatVerified(VatNumberValidator.requireValid(request.vatNumber()), Instant.now());
+        }
         userAccountRepository.save(user);
         auditAuthEvent(AuditEventType.USER_UPDATED, userId, user.getEmail(),
-                Map.of("outcome", "SUCCESS"));
+                Map.of("outcome", "SUCCESS", "vatVerified", user.isVatVerified()));
 
         List<AuthRestaurantSummary> restaurants = userRestaurantRepository.findRestaurantSummariesByUserId(userId);
+        return toCurrentUserResponse(user, restaurants);
+    }
+
+    private CurrentUserResponse toCurrentUserResponse(UserAccount user, List<AuthRestaurantSummary> restaurants) {
         return new CurrentUserResponse(
                 user.getId(),
                 user.getEmail(),
                 user.getFullName(),
                 user.getPhone(),
                 restaurants,
-                user.getMaxRestaurants()
+                user.getMaxRestaurants(),
+                user.getVatNumber(),
+                user.isVatVerified()
         );
     }
 

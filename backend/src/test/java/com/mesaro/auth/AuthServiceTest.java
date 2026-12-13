@@ -239,7 +239,8 @@ class AuthServiceTest {
                 "owner@example.com",
                 "secret123",
                 null,
-                null
+                null,
+                "BE0123456749"
         ));
 
         assertThat(response.email()).isEqualTo("owner@example.com");

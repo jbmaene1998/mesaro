@@ -15,6 +15,8 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
 
     Optional<Reservation> findByConfirmationCode(String confirmationCode);
 
+    boolean existsByRestaurant_Id(Long restaurantId);
+
     @Query("SELECT DISTINCT r FROM Reservation r " +
             "JOIN FETCH r.restaurant " +
             "LEFT JOIN FETCH r.shift " +

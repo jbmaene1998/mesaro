@@ -1,6 +1,7 @@
 package com.mesaro.availability;
 
 import com.mesaro.common.ApiResponse;
+import com.mesaro.restaurant.BookingSurfaceTracker;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -23,9 +24,12 @@ import java.time.LocalDate;
 public class AvailabilityController {
 
     private final AvailabilityService availabilityService;
+    private final BookingSurfaceTracker bookingSurfaceTracker;
 
-    public AvailabilityController(AvailabilityService availabilityService) {
+    public AvailabilityController(AvailabilityService availabilityService,
+                                  BookingSurfaceTracker bookingSurfaceTracker) {
         this.availabilityService = availabilityService;
+        this.bookingSurfaceTracker = bookingSurfaceTracker;
     }
 
     @GetMapping
@@ -42,6 +46,7 @@ public class AvailabilityController {
 
         AvailabilityRequest request = new AvailabilityRequest(restaurantSlug, date, partySize);
         AvailabilityResponse response = availabilityService.checkAvailability(request);
+        bookingSurfaceTracker.markSeen(restaurantSlug);
 
         return ApiResponse.success(response);
     }
@@ -56,6 +61,7 @@ public class AvailabilityController {
 
         boolean closed = availabilityService.isRestaurantClosed(restaurantSlug, date);
         String closedReason = closed ? availabilityService.getClosedReason(restaurantSlug, date) : null;
+        bookingSurfaceTracker.markSeen(restaurantSlug);
 
         return ApiResponse.success(new ClosedCheckResponse(restaurantSlug, date, closed, closedReason));
     }

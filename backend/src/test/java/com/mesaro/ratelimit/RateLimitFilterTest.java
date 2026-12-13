@@ -1,6 +1,7 @@
 package com.mesaro.ratelimit;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.mesaro.auth.AuthRestaurantSummary;
 import com.mesaro.security.AuthPrincipal;
 import com.mesaro.security.RestaurantRole;
@@ -42,7 +43,7 @@ class RateLimitFilterTest {
         properties.setTrustForwardedHeaders(true);
         properties.setTrustedProxies(List.of("10.0.0.0/8", "127.0.0.1"));
 
-        rateLimitFilter = new RateLimitFilter(rateLimiter, properties, new ObjectMapper());
+        rateLimitFilter = new RateLimitFilter(rateLimiter, properties, new ObjectMapper().registerModule(new JavaTimeModule()));
         when(rateLimiter.checkLimit(org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyString()))
                 .thenReturn(new RateLimiter.RateLimitResult(true, 10, 100, 0));
     }
@@ -121,5 +122,23 @@ class RateLimitFilterTest {
         rateLimitFilter.doFilter(request, response, filterChain);
 
         verify(rateLimiter).checkLimit(eq("user:42"), eq("holds"));
+    }
+
+    @Test
+    void supportEndpoint_usesSupportGroupAndRejectsWhenLimited() throws Exception {
+        org.mockito.Mockito.reset(rateLimiter);
+        when(rateLimiter.checkLimit(eq("ip:203.0.113.9"), eq("support")))
+                .thenReturn(new RateLimiter.RateLimitResult(false, 0, 5, 3600));
+
+        MockHttpServletRequest request = new MockHttpServletRequest("POST", "/api/support");
+        request.setRemoteAddr("203.0.113.9");
+        MockHttpServletResponse response = new MockHttpServletResponse();
+
+        rateLimitFilter.doFilter(request, response, filterChain);
+
+        verify(rateLimiter).checkLimit(eq("ip:203.0.113.9"), eq("support"));
+        org.mockito.Mockito.verify(filterChain, org.mockito.Mockito.never())
+                .doFilter(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+        org.junit.jupiter.api.Assertions.assertEquals(429, response.getStatus());
     }
 }

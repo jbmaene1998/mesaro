@@ -132,4 +132,22 @@ public class LoggingEmailService implements EmailService {
                 message == null ? 0 : message.length());
     }
 
+    @Override
+    public void sendSupportRequest(String toEmail,
+                                   String replyToEmail,
+                                   String category,
+                                   String subject,
+                                   String message,
+                                   long restaurantId,
+                                   String appVersion) {
+        log.info("Support request to {} replyTo={} category={} restaurantId={} appVersion={} messageLength={}",
+                LogSanitizer.maskEmail(toEmail),
+                LogSanitizer.maskEmail(replyToEmail),
+                category,
+                restaurantId,
+                appVersion,
+                message == null ? 0 : message.length());
+        log.debug("Support request subject length={}", subject == null ? 0 : subject.length());
+    }
+
 }

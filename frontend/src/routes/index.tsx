@@ -17,6 +17,7 @@ import { ConfirmReservationPage } from "@/features/booking/ConfirmReservationPag
 import { GuestBookingPage } from "@/features/booking/GuestBookingPage";
 import { ReservationDetailsPage } from "@/features/booking/ReservationDetailsPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
+import { HelpPage } from "@/features/help/HelpPage";
 import { GoLiveWizardPage } from "@/features/onboarding/GoLiveWizardPage";
 import { StaffPlanningPage } from "@/features/planning/StaffPlanningPage";
 import { ReservationDetailPage } from "@/features/reservations/ReservationDetailPage";
@@ -174,6 +175,8 @@ export function AppRoutes() {
         }
       >
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/help" element={<HelpPage />} />
+        <Route path="/help/:articleId" element={<HelpPage />} />
         <Route path="/account" element={<AccountPage />} />
         <Route path="/timeline" element={<TimelinePage />} />
         <Route

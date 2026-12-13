@@ -1,7 +1,7 @@
 import { Link, Navigate } from "react-router-dom";
 import { useState } from "react";
 
-import { EMAIL_REGEX, getSignupErrorMessage } from "@/features/auth/register-utils";
+import { EMAIL_REGEX, getSignupErrorMessage, isEuVatNumber, normalizeVatNumber } from "@/features/auth/register-utils";
 import { useAuth } from "@/hooks/use-auth";
 import { useI18n } from "@/i18n";
 import { resendVerification } from "@/api/auth";
@@ -17,6 +17,7 @@ export function RegisterPage() {
   const [ownerEmail, setOwnerEmail] = useState("");
   const [ownerPassword, setOwnerPassword] = useState("");
   const [ownerPhone, setOwnerPhone] = useState("");
+  const [vatNumber, setVatNumber] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
@@ -79,6 +80,10 @@ export function RegisterPage() {
       setError(t("register.passwordValidation"));
       return;
     }
+    if (!isEuVatNumber(vatNumber)) {
+      setError(t("register.vatNumberValidation"));
+      return;
+    }
 
     setIsSubmitting(true);
     setError(null);
@@ -87,7 +92,8 @@ export function RegisterPage() {
         email: ownerEmail.trim(),
         password: ownerPassword,
         ownerName: ownerName.trim(),
-        ownerPhone: ownerPhone.trim() || undefined
+        ownerPhone: ownerPhone.trim() || undefined,
+        vatNumber: normalizeVatNumber(vatNumber)
       });
       setPendingEmail(ownerEmail.trim());
     } catch (submitError) {
@@ -135,6 +141,19 @@ export function RegisterPage() {
             onChange={(event) => setOwnerPassword(event.target.value)}
             placeholder={t("register.minimumEightCharacters")}
           />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="owner-vat" className="text-sm font-medium">{t("register.vatNumber")}</label>
+          <Input
+            id="owner-vat"
+            value={vatNumber}
+            onChange={(event) => setVatNumber(event.target.value)}
+            placeholder={t("register.vatNumberPlaceholder")}
+            autoComplete="off"
+            spellCheck={false}
+            aria-describedby="owner-vat-hint"
+          />
+          <p id="owner-vat-hint" className="text-xs text-muted-foreground">{t("register.vatNumberHint")}</p>
         </div>
         <div className="space-y-1">
           <label htmlFor="owner-phone" className="text-sm font-medium">{t("register.phoneOptional")}</label>

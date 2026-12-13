@@ -8,6 +8,8 @@ import com.mesaro.email.ReservationConfirmationEmailSender;
 import com.mesaro.email.ReservationEmailData;
 import com.mesaro.email.layout.BillingPaymentEmailComposer;
 import com.mesaro.infra.EmailService;
+import com.mesaro.support.SupportRequestHandler;
+import com.mesaro.support.SupportRequestPayload;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,6 +31,7 @@ public class OutboxWorker {
     private final ReservationConfirmationEmailSender reservationConfirmationEmailSender;
     private final EmailSendLogService emailSendLogService;
     private final EmailService emailService;
+    private final SupportRequestHandler supportRequestHandler;
     private final MeterRegistry meterRegistry;
 
     public OutboxWorker(JdbcTemplate jdbcTemplate,
@@ -36,12 +39,14 @@ public class OutboxWorker {
                         ReservationConfirmationEmailSender reservationConfirmationEmailSender,
                         EmailSendLogService emailSendLogService,
                         EmailService emailService,
+                        SupportRequestHandler supportRequestHandler,
                         MeterRegistry meterRegistry) {
         this.jdbcTemplate = jdbcTemplate;
         this.objectMapper = objectMapper;
         this.reservationConfirmationEmailSender = reservationConfirmationEmailSender;
         this.emailSendLogService = emailSendLogService;
         this.emailService = emailService;
+        this.supportRequestHandler = supportRequestHandler;
         this.meterRegistry = meterRegistry;
     }
 
@@ -105,6 +110,7 @@ public class OutboxWorker {
             switch (row.eventType()) {
                 case "ReservationConfirmed" -> handleReservationConfirmed(row, payload);
                 case BillingPaymentProblemEmail.EVENT_TYPE -> handleBillingPaymentFailed(row, payload);
+                case SupportRequestPayload.EVENT_TYPE -> supportRequestHandler.handle(row.payload());
                 default -> log.warn("Outbox event type '{}' is not handled; marking processed. id={}", row.eventType(), row.id());
             }
         } catch (Exception ex) {

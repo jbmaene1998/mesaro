@@ -76,6 +76,13 @@ public class UserAccount {
     @Column(name = "email_verified_at")
     private Instant emailVerifiedAt;
 
+    /** EU VAT number after a local format check. Not a VIES lookup. */
+    @Column(name = "vat_number", length = 20)
+    private String vatNumber;
+
+    @Column(name = "vat_verified_at")
+    private Instant vatVerifiedAt;
+
     protected UserAccount() {
     }
 
@@ -231,6 +238,27 @@ public class UserAccount {
 
     public void setBillingAccessUntil(Instant billingAccessUntil) {
         this.billingAccessUntil = billingAccessUntil;
+    }
+
+    public String getVatNumber() {
+        return vatNumber;
+    }
+
+    public void setVatNumber(String vatNumber) {
+        this.vatNumber = vatNumber;
+    }
+
+    public Instant getVatVerifiedAt() {
+        return vatVerifiedAt;
+    }
+
+    public boolean isVatVerified() {
+        return vatNumber != null && !vatNumber.isBlank() && vatVerifiedAt != null;
+    }
+
+    public void markVatVerified(String normalizedVatNumber, Instant when) {
+        this.vatNumber = normalizedVatNumber;
+        this.vatVerifiedAt = when;
     }
 
 }

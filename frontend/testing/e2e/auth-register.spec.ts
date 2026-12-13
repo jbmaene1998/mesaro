@@ -33,6 +33,7 @@ test.describe('Register Page', () => {
     await page.getByLabel(/your name/i).fill('Test Owner');
     await page.getByLabel(/work email/i).fill('owner@example.com');
     await page.getByLabel(/password/i).fill('password123');
+    await page.getByLabel(/vat number/i).fill('BE0123456749');
     await page.getByRole('button', { name: /create account/i }).click();
     await expect(page.getByRole('heading', { name: /verify your account/i })).toBeVisible();
     await expect(page).not.toHaveURL(/\/onboarding/);
@@ -43,6 +44,7 @@ test.describe('Register Page', () => {
     await page.getByLabel(/your name/i).fill('Test Owner');
     await page.getByLabel(/work email/i).fill('owner@example.com');
     await page.getByLabel(/password/i).fill('password123');
+    await page.getByLabel(/vat number/i).fill('BE0123456749');
     await page.getByRole('button', { name: /create account/i }).click();
     await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
   });
