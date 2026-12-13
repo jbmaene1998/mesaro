@@ -44,23 +44,40 @@ jobs:
           cache: maven
           cache-dependency-path: backend/pom.xml
 
+      - name: Cache Maven distribution
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/apache-maven-3.9.12
+          key: apache-maven-3.9.12-${{ runner.os }}
+
       - name: Install Maven distribution
         run: |
           set -euo pipefail
-          chmod +x mvnw
-          # The wrapper downloads Maven with wget. A single failed fetch
-          # otherwise fails the job before any test runs.
-          for attempt in 1 2 3 4 5; do
-            if ./mvnw -B -v; then
-              exit 0
-            fi
-            echo "Maven wrapper download failed (attempt ${attempt})" >&2
-            sleep $((attempt * 3))
-          done
-          exit 1
+          # The wrapper fetches Maven from repo.maven.apache.org, which answers
+          # 429 from GitHub-hosted runners. Cache the 3.9.12 install and fall
+          # back to the Apache archive when the cache is cold.
+          mvn_home="${HOME}/.m2/apache-maven-3.9.12"
+          if [ ! -x "${mvn_home}/bin/mvn" ]; then
+            tmp="$(mktemp -d)"
+            downloaded=0
+            for url in \
+              "https://archive.apache.org/dist/maven/maven-3/3.9.12/binaries/apache-maven-3.9.12-bin.zip" \
+              "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.zip"
+            do
+              if curl -fL --retry 5 --retry-delay 3 --retry-all-errors -o "${tmp}/maven.zip" "${url}"; then
+                downloaded=1
+                break
+              fi
+              echo "Failed to download Maven from ${url}" >&2
+            done
+            test "${downloaded}" = 1
+            unzip -q "${tmp}/maven.zip" -d "${HOME}/.m2"
+            rm -rf "${tmp}"
+          fi
+          "${mvn_home}/bin/mvn" -version
 
       - name: Run unit and integration tests
-        run: ./mvnw -B -Pdocker-tests verify
+        run: "${HOME}/.m2/apache-maven-3.9.12/bin/mvn" -B -Pdocker-tests verify
         env:
           # Avoid requiring Redis for Spring Session during CI
           SESSION_STORE_TYPE: none

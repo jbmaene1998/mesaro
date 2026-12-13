@@ -47,21 +47,36 @@ jobs:
           docker compose -f docker-compose.infra.yml logs postgres-dev || true
           exit 1
 
+      - name: Cache Maven distribution
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/apache-maven-3.9.12
+          key: apache-maven-3.9.12-${{ runner.os }}
+
       - name: Install Maven distribution
-        working-directory: backend
         run: |
           set -euo pipefail
-          chmod +x mvnw
-          # Playwright's --with-deps install restarts network services. Download
-          # the wrapper distribution first; wget has no retry of its own.
-          for attempt in 1 2 3 4 5; do
-            if ./mvnw -B -v; then
-              exit 0
-            fi
-            echo "Maven wrapper download failed (attempt ${attempt})" >&2
-            sleep $((attempt * 3))
-          done
-          exit 1
+          # repo.maven.apache.org returns 429 to these runners. Cache Maven
+          # 3.9.12 and fall back to the Apache archive when the cache is cold.
+          mvn_home="${HOME}/.m2/apache-maven-3.9.12"
+          if [ ! -x "${mvn_home}/bin/mvn" ]; then
+            tmp="$(mktemp -d)"
+            downloaded=0
+            for url in \
+              "https://archive.apache.org/dist/maven/maven-3/3.9.12/binaries/apache-maven-3.9.12-bin.zip" \
+              "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.12/apache-maven-3.9.12-bin.zip"
+            do
+              if curl -fL --retry 5 --retry-delay 3 --retry-all-errors -o "${tmp}/maven.zip" "${url}"; then
+                downloaded=1
+                break
+              fi
+              echo "Failed to download Maven from ${url}" >&2
+            done
+            test "${downloaded}" = 1
+            unzip -q "${tmp}/maven.zip" -d "${HOME}/.m2"
+            rm -rf "${tmp}"
+          fi
+          "${mvn_home}/bin/mvn" -version
 
       - name: Install frontend dependencies
         working-directory: frontend
@@ -88,8 +103,7 @@ jobs:
           MANAGEMENT_HEALTH_MAIL_ENABLED: "false"
         run: |
           set -euo pipefail
-          chmod +x mvnw
-          nohup ./mvnw -B spring-boot:run -DskipTests > /tmp/mesaro-api.log 2>&1 &
+          nohup "${HOME}/.m2/apache-maven-3.9.12/bin/mvn" -B spring-boot:run -DskipTests > /tmp/mesaro-api.log 2>&1 &
           echo $! > /tmp/mesaro-api.pid
           for i in $(seq 1 90); do
             # Management port is separate from the API (default 9090).

@@ -35,7 +35,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
@@ -75,17 +75,16 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
 
     @Test
     void adminReservationLifecycle_create_seat_complete() throws Exception {
-        Restaurant restaurantDraft = new Restaurant("Test", "test", "UTC");
+        SameDayBooking booking = sameDayBooking();
+        Restaurant restaurantDraft = new Restaurant("Test", "test", booking.timezone());
         restaurantDraft.setBookingEnabled(true);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = bookingThatFitsDefaultDuration(utc);
-        LocalDate date = soon.toLocalDate();
-        LocalTime time = soon.toLocalTime();
+        LocalDate date = booking.start().toLocalDate();
+        LocalTime time = booking.start().toLocalTime();
 
         Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
                 LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
@@ -166,17 +165,16 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
 
     @Test
     void walkIn_createWithSeatImmediately_setsSeatedStatus() throws Exception {
-        Restaurant restaurantDraft = new Restaurant("Test Seat", "test-seat", "UTC");
+        SameDayBooking booking = sameDayBooking();
+        Restaurant restaurantDraft = new Restaurant("Test Seat", "test-seat", booking.timezone());
         restaurantDraft.setBookingEnabled(true);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = bookingThatFitsDefaultDuration(utc);
-        LocalDate date = soon.toLocalDate();
-        LocalTime time = soon.toLocalTime();
+        LocalDate date = booking.start().toLocalDate();
+        LocalTime time = booking.start().toLocalTime();
 
         Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
                 LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
@@ -214,13 +212,20 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
     }
 
     /**
-     * Default reservation length is 90 minutes and the fixture shift ends at 23:59.
-     * A slot of "now + 20 minutes" leaves that window late in the UTC day and the
-     * API rejects it with "Reservation duration does not fit within the shift".
+     * Seating is only allowed on the reservation's service day, and the default
+     * length is 90 minutes inside a shift that ends at 23:59. A fixed UTC slot
+     * fails one of those checks depending on the hour. Shift the restaurant
+     * timezone so local time is about noon, then book 20 minutes ahead.
      */
-    private static LocalDateTime bookingThatFitsDefaultDuration(ZoneId zone) {
-        return LocalDate.now(zone).plusDays(1).atTime(12, 0);
+    private static SameDayBooking sameDayBooking() {
+        int offsetHours = 12 - LocalTime.now(ZoneOffset.UTC).getHour();
+        ZoneOffset zone = ZoneOffset.ofHours(offsetHours);
+        String timezone = offsetHours == 0 ? "UTC" : zone.getId();
+        LocalDateTime start = LocalDateTime.now(zone).plusMinutes(20).withSecond(0).withNano(0);
+        return new SameDayBooking(timezone, start);
     }
+
+    private record SameDayBooking(String timezone, LocalDateTime start) {}
 
     private Authentication authFor(Long userId, String email, Long restaurantId, RestaurantRole role) {
         AuthRestaurantSummary summary = new AuthRestaurantSummary(restaurantId, role);
