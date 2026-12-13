@@ -6,6 +6,8 @@ import com.mesaro.hold.CreateHoldRequest;
 import com.mesaro.reservation.ConfirmHoldRequest;
 import com.mesaro.restaurant.Restaurant;
 import com.mesaro.restaurant.RestaurantRepository;
+import com.mesaro.user.UserAccountRepository;
+import com.mesaro.user.UserRestaurantRepository;
 import com.mesaro.shift.Shift;
 import com.mesaro.shift.ShiftRepository;
 import com.mesaro.shift.ShiftStatus;
@@ -49,6 +51,12 @@ class BookingFlowIntegrationTest extends IntegrationTestBase {
     @Autowired
     private ShiftRepository shiftRepository;
 
+    @Autowired
+    private UserAccountRepository userAccountRepository;
+
+    @Autowired
+    private UserRestaurantRepository userRestaurantRepository;
+
     @Test
     void fullBookingFlow_createsHold_confirms_and_cancels() throws Exception {
         Restaurant restaurant = new Restaurant("Test", "test", "UTC");
@@ -65,6 +73,7 @@ class BookingFlowIntegrationTest extends IntegrationTestBase {
                 LocalTime.of(11, 0), LocalTime.of(15, 0), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         CreateHoldRequest holdRequest = new CreateHoldRequest(
                 restaurant.getSlug(),
@@ -76,7 +85,7 @@ class BookingFlowIntegrationTest extends IntegrationTestBase {
         MvcResult holdResult = mockMvc.perform(post("/api/holds")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(holdRequest)))
-                .andExpect(status().isOk())
+                .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.holdToken").isNotEmpty())
                 .andReturn();
 
