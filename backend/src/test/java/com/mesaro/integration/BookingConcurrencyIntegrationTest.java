@@ -83,6 +83,7 @@ class BookingConcurrencyIntegrationTest extends IntegrationTestBase {
                 LocalTime.of(11, 0), LocalTime.of(15, 0), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         var payload = objectMapper.writeValueAsString(
                 new com.mesaro.hold.CreateHoldRequest(restaurant.getSlug(), date, time, 2)
@@ -95,7 +96,7 @@ class BookingConcurrencyIntegrationTest extends IntegrationTestBase {
                 .getResponse()
                 .getStatus());
 
-        long successCount = statuses.stream().filter(status -> status == 200).count();
+        long successCount = statuses.stream().filter(status -> status == 201).count();
         long conflictCount = statuses.stream().filter(status -> status == 409).count();
 
         assertThat(successCount).isEqualTo(1);
@@ -116,6 +117,7 @@ class BookingConcurrencyIntegrationTest extends IntegrationTestBase {
                 LocalTime.of(11, 0), LocalTime.of(15, 0), 2);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         UserAccount manager = userAccountRepository.save(new UserAccount("manager.race@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(manager, restaurant, RestaurantRole.MANAGER));
@@ -146,7 +148,7 @@ class BookingConcurrencyIntegrationTest extends IntegrationTestBase {
                 .getResponse()
                 .getStatus());
 
-        long successCount = statuses.stream().filter(status -> status == 200).count();
+        long successCount = statuses.stream().filter(status -> status == 201).count();
         long conflictCount = statuses.stream().filter(status -> status == 409).count();
 
         assertThat(successCount).isEqualTo(1);
