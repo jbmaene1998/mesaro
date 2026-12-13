@@ -39,9 +39,7 @@ Cross-cutting view: how guests and restaurants move through the product, which F
 | Restaurant `/select` | **OK** (FE wired) |
 | Accept-invite set-password | **OK** |
 | Seed `maxRestaurants` vs 2 restaurants | **OK** (`= 2`) |
-| Prod email smoke / live VPS / active CI | **RISK** — still open for paid scale |
-
-**Demo:** `admin@demo.com` · `manager.demo@demo.com` · `staff.demo@demo.com` / `demo123`
+| Prod email smoke / live VPS | **RISK** — still open for paid scale as of this snapshot |
 
 ---
 
@@ -196,7 +194,7 @@ BE webhook: claim → route → done|failed
 |----------|-------|-------|
 | P0 | Prod email smoke | Provider wiring exists; live smoke pending |
 | P0 | Legal counsel / company entity | Routes are drafts |
-| P0 | CI parked | `.github/ci-parked/` — not required on PRs yet |
+| P0 | CI green on current `dev` | Workflows run from `.github/workflows/` (backend, frontend, Playwright). This 2026-10-12 note does not claim the latest run is green |
 | P0 | VPS cutover | Runbooks exist; secrets/purchase pending |
 | P1 | PAST_DUE / dunning | Policy undefined |
 | P1 | Outbox stubs | Some events still stubbed |
@@ -221,7 +219,7 @@ BE webhook: claim → route → done|failed
 
 - Vision: [product-doctrine.md](product-doctrine.md)  
 - Remediation history: [production-ready-plan.md](production-ready-plan.md)  
-- Company readiness: [README.md](README.md)  
+- Doc index: [README.md](README.md)  
 - Backend flows: [backend/flows.md](backend/flows.md)  
 - Frontend flows: [frontend/flows.md](frontend/flows.md)  
 - Technical audits: [backend/audit.md](backend/audit.md), [frontend/audit.md](frontend/audit.md)
