@@ -83,27 +83,16 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         diningTableRepository.save(table);
 
         ZoneId utc = ZoneId.of("UTC");
-        // Seating is only allowed on the service day, so the slot has to be today,
-        // and the seating duration has to finish before the shift ends.
-        restaurant.setDefaultDurationMinutes(15);
-        restaurantRepository.save(restaurant);
-        LocalDate date = LocalDate.now(utc);
-        LocalTime now = LocalTime.now(utc).withSecond(0).withNano(0);
-        LocalTime time = now.plusMinutes(5);
-        LocalTime shiftStart = LocalTime.MIDNIGHT;
-        LocalTime shiftEnd = LocalTime.of(23, 59);
-        if (!time.isBefore(LocalTime.of(23, 40))) {
-            time = LocalTime.of(23, 45);
-            shiftStart = LocalTime.of(23, 0);
-            shiftEnd = LocalTime.of(1, 0);
-        }
+        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDate date = soon.toLocalDate();
+        LocalTime time = soon.toLocalTime();
 
         Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
-                shiftStart, shiftEnd, 50);
+                LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
 
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         UserAccount staff = userAccountRepository.save(new UserAccount("staff@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(staff, restaurant, RestaurantRole.MANAGER));
 
@@ -134,18 +123,22 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
 
         JsonNode createJson = objectMapper.readTree(createResult.getResponse().getContentAsString());
         long reservationId = createJson.path("data").path("id").asLong();
+        String createVersion = "\"" + createJson.path("data").path("version").asLong() + "\"";
 
-        mockMvc.perform(post("/api/admin/reservations/{id}/seat", reservationId)
+        MvcResult seatResult = mockMvc.perform(post("/api/admin/reservations/{id}/seat", reservationId)
                         .with(authentication(auth))
-                        .header("If-Match", "\"0\"")
-                        .param("restaurantId", restaurant.getId().toString()))
+                        .param("restaurantId", restaurant.getId().toString())
+                        .header("If-Match", createVersion))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.status").value("SEATED"));
+                .andExpect(jsonPath("$.data.status").value("SEATED"))
+                .andReturn();
+        String seatedVersion = "\"" + objectMapper.readTree(seatResult.getResponse().getContentAsString())
+                .path("data").path("version").asLong() + "\"";
 
         mockMvc.perform(post("/api/admin/reservations/{id}/complete", reservationId)
                         .with(authentication(auth))
-                        .header("If-Match", "\"1\"")
-                        .param("restaurantId", restaurant.getId().toString()))
+                        .param("restaurantId", restaurant.getId().toString())
+                        .header("If-Match", seatedVersion))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("COMPLETED"));
 
@@ -181,27 +174,16 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         diningTableRepository.save(table);
 
         ZoneId utc = ZoneId.of("UTC");
-        // Seating is only allowed on the service day, so the slot has to be today,
-        // and the seating duration has to finish before the shift ends.
-        restaurant.setDefaultDurationMinutes(15);
-        restaurantRepository.save(restaurant);
-        LocalDate date = LocalDate.now(utc);
-        LocalTime now = LocalTime.now(utc).withSecond(0).withNano(0);
-        LocalTime time = now.plusMinutes(5);
-        LocalTime shiftStart = LocalTime.MIDNIGHT;
-        LocalTime shiftEnd = LocalTime.of(23, 59);
-        if (!time.isBefore(LocalTime.of(23, 40))) {
-            time = LocalTime.of(23, 45);
-            shiftStart = LocalTime.of(23, 0);
-            shiftEnd = LocalTime.of(1, 0);
-        }
+        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
+        LocalDate date = soon.toLocalDate();
+        LocalTime time = soon.toLocalTime();
 
         Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
-                shiftStart, shiftEnd, 50);
+                LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
 
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         UserAccount staff = userAccountRepository.save(new UserAccount("staff-seat@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(staff, restaurant, RestaurantRole.MANAGER));
 

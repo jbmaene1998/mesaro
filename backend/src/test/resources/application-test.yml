@@ -18,9 +18,9 @@ management:
       enabled: false
 
 app:
-  # The in-memory limiter is process-wide. Holds allow 10 requests per minute,
-  # so the concurrency suite exhausts the bucket and later tests see HTTP 429.
-  # Rate-limit behaviour is covered by RateLimitFilterTest / RateLimiterTest.
+  # The suite shares one client (and, for authenticated calls, one user) and
+  # issues far more requests per minute than production windows allow.
+  # Rate-limit behavior is covered by RateLimiterTest / RateLimitFilterTest.
   rate-limit:
     enabled: false
   ops:

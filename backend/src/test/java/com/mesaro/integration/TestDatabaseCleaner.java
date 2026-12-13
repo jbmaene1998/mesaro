@@ -26,38 +26,24 @@ public class TestDatabaseCleaner {
         }
 
         String tables = tableNames.stream()
+                .sorted()
                 .map(name -> "\"" + name + "\"")
                 .collect(Collectors.joining(", "));
-        String sql = "TRUNCATE " + tables + " RESTART IDENTITY CASCADE";
 
-        // The hold-expiry scheduler can hold a row lock while the next test truncates.
-        for (int attempt = 1; attempt <= 5; attempt++) {
+        // Two connections can deadlock if one still holds a row lock from the
+        // previous test while this TRUNCATE takes AccessExclusiveLock.
+        DataAccessException last = null;
+        for (int attempt = 0; attempt < 3; attempt++) {
             try {
-                jdbcTemplate.execute(sql);
+                jdbcTemplate.execute("TRUNCATE " + tables + " RESTART IDENTITY CASCADE");
                 return;
             } catch (DataAccessException ex) {
-                if (attempt == 5 || !isDeadlock(ex)) {
-                    throw ex;
-                }
-                try {
-                    Thread.sleep(50L * attempt);
-                } catch (InterruptedException interrupted) {
-                    Thread.currentThread().interrupt();
+                last = ex;
+                if (ex.getMessage() == null || !ex.getMessage().toLowerCase().contains("deadlock")) {
                     throw ex;
                 }
             }
         }
-    }
-
-    private static boolean isDeadlock(Throwable error) {
-        Throwable cursor = error;
-        while (cursor != null) {
-            String message = cursor.getMessage();
-            if (message != null && message.toLowerCase().contains("deadlock")) {
-                return true;
-            }
-            cursor = cursor.getCause();
-        }
-        return false;
+        throw last;
     }
 }

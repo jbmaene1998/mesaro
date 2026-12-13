@@ -108,7 +108,7 @@ class TenantIsolationTest extends IntegrationTestBase {
         Reservation reservationInR2 = new Reservation(
                 r2,
                 shiftR2,
-                IntegrationFixtures.confirmationCode("R2"),
+                "R2" + Long.toUnsignedString(System.nanoTime() & 0xffffffffL, 36),
                 "Guest R2",
                 "guest-r2@example.com",
                 2,

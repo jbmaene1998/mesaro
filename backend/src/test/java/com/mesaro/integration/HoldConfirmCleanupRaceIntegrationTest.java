@@ -48,27 +48,27 @@ class HoldConfirmCleanupRaceIntegrationTest extends IntegrationTestBase {
     @Autowired
     private ShiftRepository shiftRepository;
     @Autowired
+    private UserAccountRepository userAccountRepository;
+    @Autowired
+    private UserRestaurantRepository userRestaurantRepository;
+    @Autowired
     private HoldService holdService;
     @Autowired
     private JdbcTemplate jdbcTemplate;
     @Autowired
     private DataSource dataSource;
-    @Autowired
-    private UserAccountRepository userAccountRepository;
-    @Autowired
-    private UserRestaurantRepository userRestaurantRepository;
 
     @Test
     void cleanupSkipsLockedHoldDuringConfirm() throws Exception {
         Restaurant restaurant = new Restaurant("Confirm Race", "confirm-race-" + System.nanoTime(), "UTC");
         restaurant.setBookingEnabled(true);
         restaurant = restaurantRepository.save(restaurant);
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         diningTableRepository.save(new DiningTable(restaurant, "T1", 2));
         LocalDate date = LocalDate.now(ZoneId.of("UTC")).plusDays(1);
         Shift shift = new Shift(restaurant, "Lunch", date.getDayOfWeek(), LocalTime.of(11, 0), LocalTime.of(15, 0), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         String holdPayload = """
                 {"restaurantSlug":"%s","date":"%s","time":"12:00","partySize":2}
@@ -82,31 +82,34 @@ class HoldConfirmCleanupRaceIntegrationTest extends IntegrationTestBase {
         assertThat(holdToken).isNotBlank();
 
         jdbcTemplate.update("UPDATE hold SET expires_at_utc = now() - interval '1 minute' WHERE confirmed = false");
-        Long holdId = jdbcTemplate.queryForObject(
-                "SELECT id FROM hold WHERE confirmed = false", Long.class);
 
-        // Confirm locks this row with SELECT FOR UPDATE. Cleanup uses SKIP LOCKED,
-        // so a held row must survive. A Spring Data spy cannot call the real
-        // interface method, so the test holds the same row lock directly.
-        try (Connection connection = dataSource.getConnection()) {
-            connection.setAutoCommit(false);
-            try (PreparedStatement statement = connection.prepareStatement(
-                    "SELECT id FROM hold WHERE id = ? FOR UPDATE")) {
-                statement.setLong(1, holdId);
-                try (ResultSet rows = statement.executeQuery()) {
-                    assertThat(rows.next()).isTrue();
-                }
-                assertThat(holdService.cleanupExpiredHolds()).isEqualTo(0);
-                Integer remaining = jdbcTemplate.queryForObject(
-                        "SELECT COUNT(*) FROM hold WHERE id = ? AND confirmed = false",
-                        Integer.class,
-                        holdId);
-                assertThat(remaining).isEqualTo(1);
-            } finally {
-                connection.rollback();
+        // Confirm locks the hold row (SELECT … FOR UPDATE). Cleanup uses SKIP LOCKED
+        // and must leave that row alone. A Spring Data @SpyBean does not see the call,
+        // so the lock is taken on a second connection — the same row lock confirm holds.
+        try (Connection lock = dataSource.getConnection()) {
+            lock.setAutoCommit(false);
+            try (PreparedStatement statement = lock.prepareStatement(
+                    "SELECT id FROM hold WHERE confirmed = false FOR UPDATE");
+                 ResultSet rows = statement.executeQuery()) {
+                assertThat(rows.next()).isTrue();
+                int deleted = holdService.cleanupExpiredHolds();
+                Integer holdCountWhileLocked = jdbcTemplate.queryForObject(
+                        "SELECT COUNT(*) FROM hold WHERE confirmed = false",
+                        Integer.class
+                );
+                assertThat(deleted).isZero();
+                assertThat(holdCountWhileLocked).isEqualTo(1);
             }
+            lock.rollback();
         }
 
-        assertThat(holdService.cleanupExpiredHolds()).isEqualTo(1);
+        String confirmPayload = """
+                {"guestName":"Race Guest","guestEmail":"race@example.com","guestPhone":"555-0000","notes":"test"}
+                """;
+        int confirmStatus = mockMvc.perform(post("/api/holds/{token}/confirm", holdToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(confirmPayload))
+                .andReturn().getResponse().getStatus();
+        assertThat(confirmStatus).isEqualTo(409);
     }
 }

@@ -62,7 +62,6 @@ class BookingFlowIntegrationTest extends IntegrationTestBase {
         Restaurant restaurant = new Restaurant("Test", "test", "UTC");
         restaurant.setBookingEnabled(true);
         restaurant = restaurantRepository.save(restaurant);
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
@@ -74,6 +73,7 @@ class BookingFlowIntegrationTest extends IntegrationTestBase {
                 LocalTime.of(11, 0), LocalTime.of(15, 0), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         CreateHoldRequest holdRequest = new CreateHoldRequest(
                 restaurant.getSlug(),

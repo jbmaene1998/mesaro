@@ -4,13 +4,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mesaro.hold.CreateHoldRequest;
 import com.mesaro.restaurant.Restaurant;
 import com.mesaro.restaurant.RestaurantRepository;
+import com.mesaro.user.UserAccountRepository;
+import com.mesaro.user.UserRestaurantRepository;
 import com.mesaro.shift.Shift;
 import com.mesaro.shift.ShiftRepository;
 import com.mesaro.shift.ShiftStatus;
 import com.mesaro.table.DiningTable;
 import com.mesaro.table.DiningTableRepository;
-import com.mesaro.user.UserAccountRepository;
-import com.mesaro.user.UserRestaurantRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -42,8 +42,10 @@ class DstBookingIntegrationTest extends IntegrationTestBase {
     private DiningTableRepository diningTableRepository;
     @Autowired
     private ShiftRepository shiftRepository;
+
     @Autowired
     private UserAccountRepository userAccountRepository;
+
     @Autowired
     private UserRestaurantRepository userRestaurantRepository;
 
@@ -53,12 +55,14 @@ class DstBookingIntegrationTest extends IntegrationTestBase {
         LocalDate gapDate = findGapDate(zone);
         Restaurant restaurant = new Restaurant("DST Test", "dst-test-" + System.nanoTime(), zone.getId());
         restaurant.setBookingEnabled(true);
+        // The next spring-forward can be more than the default 90-day booking window away.
         restaurant.setMaxAdvanceDays(400);
-        restaurant.setDefaultDurationMinutes(30);
+        // One minute keeps 01:59 and 03:01 from overlapping across the spring-forward
+        // gap (absolute minutes jump the missing hour). The assertion is the gap itself.
+        restaurant.setDefaultDurationMinutes(1);
         restaurant = restaurantRepository.save(restaurant);
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         diningTableRepository.save(new DiningTable(restaurant, "T1", 4));
-        diningTableRepository.save(new DiningTable(restaurant, "T2", 4));
         Shift shift = new Shift(restaurant, "Night", gapDate.getDayOfWeek(),
                 LocalTime.of(0, 0), LocalTime.of(4, 0), 50);
         shift.setStatus(ShiftStatus.ACTIVE);

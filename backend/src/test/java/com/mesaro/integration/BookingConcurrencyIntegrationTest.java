@@ -75,7 +75,6 @@ class BookingConcurrencyIntegrationTest extends IntegrationTestBase {
         Restaurant restaurantDraft = new Restaurant("Race Hold", "race-hold", "UTC");
         restaurantDraft.setBookingEnabled(true);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         diningTableRepository.save(new DiningTable(restaurant, "T1", 2));
 
         LocalDate date = LocalDate.now(ZoneId.of("UTC")).plusDays(1);
@@ -84,6 +83,7 @@ class BookingConcurrencyIntegrationTest extends IntegrationTestBase {
                 LocalTime.of(11, 0), LocalTime.of(15, 0), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         var payload = objectMapper.writeValueAsString(
                 new com.mesaro.hold.CreateHoldRequest(restaurant.getSlug(), date, time, 2)
@@ -108,7 +108,6 @@ class BookingConcurrencyIntegrationTest extends IntegrationTestBase {
         Restaurant restaurantDraft = new Restaurant("Race Capacity", "race-capacity", "UTC");
         restaurantDraft.setBookingEnabled(true);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         diningTableRepository.save(new DiningTable(restaurant, "T1", 2));
         diningTableRepository.save(new DiningTable(restaurant, "T2", 2));
 
@@ -118,6 +117,7 @@ class BookingConcurrencyIntegrationTest extends IntegrationTestBase {
                 LocalTime.of(11, 0), LocalTime.of(15, 0), 2);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         UserAccount manager = userAccountRepository.save(new UserAccount("manager.race@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(manager, restaurant, RestaurantRole.MANAGER));

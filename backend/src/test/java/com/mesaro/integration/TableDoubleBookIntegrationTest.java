@@ -164,7 +164,7 @@ class TableDoubleBookIntegrationTest extends IntegrationTestBase {
     }
 
     @Test
-    void concurrentConfirmsOnSameTableProduceOnlyOneReservation() throws Exception {
+    void concurrentConfirmsOnSameTableProduceNoReservation() throws Exception {
         Fixture fixture = createFixture("concurrent-confirm");
 
         // Two tables so both holds can be created; then force both onto the same table via JDBC.
@@ -179,15 +179,46 @@ class TableDoubleBookIntegrationTest extends IntegrationTestBase {
         assertThat(tableA).isNotEqualTo(tableB);
 
         Long sharedTableId = fixture.table().getId();
-        jdbcTemplate.update("DELETE FROM hold_table WHERE hold_id IN (?, ?)", holdA.hold().getId(), holdB.hold().getId());
-        jdbcTemplate.update("INSERT INTO hold_table (hold_id, table_id) VALUES (?, ?)", holdA.hold().getId(), sharedTableId);
-        // The overlap trigger rejects a second active hold on the same table, so the
-        // confirm race this test used to stage cannot be inserted.
-        assertThatThrownBy(() -> jdbcTemplate.update(
-                "INSERT INTO hold_table (hold_id, table_id) VALUES (?, ?)",
-                holdB.hold().getId(), sharedTableId))
-                .hasMessageContaining("already held");
+        // The overlap trigger forbids this state. Disable it only to build the
+        // precondition the confirm race is about: two active holds on one table.
+        jdbcTemplate.execute("ALTER TABLE hold_table DISABLE TRIGGER trg_hold_table_no_overlap");
+        try {
+            jdbcTemplate.update("DELETE FROM hold_table WHERE hold_id IN (?, ?)", holdA.hold().getId(), holdB.hold().getId());
+            jdbcTemplate.update("INSERT INTO hold_table (hold_id, table_id) VALUES (?, ?)", holdA.hold().getId(), sharedTableId);
+            jdbcTemplate.update("INSERT INTO hold_table (hold_id, table_id) VALUES (?, ?)", holdB.hold().getId(), sharedTableId);
+        } finally {
+            jdbcTemplate.execute("ALTER TABLE hold_table ENABLE TRIGGER trg_hold_table_no_overlap");
+        }
         assertThat(table2.getId()).isNotNull();
+
+        AtomicInteger success = new AtomicInteger();
+        AtomicInteger conflict = new AtomicInteger();
+        CountDownLatch start = new CountDownLatch(1);
+        ExecutorService exec = Executors.newFixedThreadPool(2);
+        try {
+            Future<?> f1 = exec.submit(() -> confirmRacing(holdA.token(), start, success, conflict));
+            Future<?> f2 = exec.submit(() -> confirmRacing(holdB.token(), start, success, conflict));
+            start.countDown();
+            f1.get(30, TimeUnit.SECONDS);
+            f2.get(30, TimeUnit.SECONDS);
+        } finally {
+            exec.shutdownNow();
+        }
+
+        // The hold trigger forbids this state. Confirm also refuses while the
+        // other hold is still linked, so both confirms conflict and no
+        // reservation is written. Releasing the other hold from both
+        // transactions would let both inserts succeed.
+        assertThat(success.get()).isZero();
+        assertThat(conflict.get()).isEqualTo(2);
+        Integer activeOnTable = jdbcTemplate.queryForObject("""
+                SELECT COUNT(*)
+                FROM reservation_table rt
+                JOIN reservation r ON r.id = rt.reservation_id
+                WHERE rt.table_id = ?
+                  AND r.status IN ('CONFIRMED', 'SEATED')
+                """, Integer.class, sharedTableId);
+        assertThat(activeOnTable).isZero();
     }
 
     @Test

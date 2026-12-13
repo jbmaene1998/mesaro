@@ -86,7 +86,6 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
         UserAccount staff = userAccountRepository.save(new UserAccount("staff@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(manager, restaurant, RestaurantRole.MANAGER));
         userRestaurantRepository.save(new UserRestaurant(staff, restaurant, RestaurantRole.STAFF));
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
 
         Vacation vacation = Vacation.createStaffVacation(
                 restaurant,
@@ -139,7 +138,7 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
         Reservation reservation = new Reservation(
                 restaurant,
                 shift,
-                IntegrationFixtures.confirmationCode("RC"),
+                confirmationCodeWithinColumn(),
                 "Guest",
                 "guest@example.com",
                 2,
@@ -147,7 +146,7 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
                 date.atTime(13, 0).atZone(ZoneId.of("UTC")).toInstant()
         );
         reservation.addTable(table);
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         reservation = reservationRepository.save(reservation);
         Long reservationId = reservation.getId();
 
@@ -183,8 +182,6 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
         UserAccount manager = userAccountRepository.save(new UserAccount("manager-cross@example.com", "hash"));
         userRestaurantRepository.save(new UserRestaurant(manager, r1, RestaurantRole.MANAGER));
         userRestaurantRepository.save(new UserRestaurant(manager, r2, RestaurantRole.MANAGER));
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, r1);
-        IntegrationFixtures.attachOwner(userAccountRepository, userRestaurantRepository, r2);
 
         LocalDate date = LocalDate.now(ZoneId.of("UTC")).plusDays(2);
         Shift s1 = new Shift(r1, "A", date.getDayOfWeek(), LocalTime.of(10, 0), LocalTime.of(14, 0), 50);
@@ -193,6 +190,8 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
         s2.setStatus(ShiftStatus.ACTIVE);
         s1 = shiftRepository.save(s1);
         s2 = shiftRepository.save(s2);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, r1);
+        IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, r2);
 
         Authentication auth = authFor(manager.getId(), manager.getEmail(), List.of(
                 new AuthRestaurantSummary(r1.getId(), RestaurantRole.MANAGER),
@@ -217,8 +216,18 @@ class ConcurrencyRacesIntegrationTest extends IntegrationTestBase {
 
         long success = statuses.stream().filter(s -> s == 200).count();
         long conflict = statuses.stream().filter(s -> s == 409).count();
-        assertThat(success).isEqualTo(1);
-        assertThat(conflict).isEqualTo(1);
+        assertThat(success).as("statuses %s", statuses).isEqualTo(1);
+        assertThat(conflict).as("statuses %s", statuses).isEqualTo(1);
+    }
+
+    /**
+     * {@code reservation.confirmation_code} is VARCHAR(20). {@code System.nanoTime()}
+     * appended to a prefix overflows that column and the insert never happens.
+     */
+    private static String confirmationCodeWithinColumn() {
+        String suffix = Long.toUnsignedString(System.nanoTime(), 36);
+        String code = "R" + suffix;
+        return code.length() <= 20 ? code : code.substring(code.length() - 20);
     }
 
     private Authentication authFor(Long userId, String email, List<AuthRestaurantSummary> restaurants) {
