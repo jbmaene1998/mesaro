@@ -48,9 +48,9 @@ Admins set values. Collaborators cannot read secret values after save. When hiri
 | `SMTP_USERNAME` | empty |
 | `SMTP_AUTH` | `false` |
 | `SMTP_STARTTLS` | `false` |
-| `EMAIL_FROM` | verified Resend domain, e.g. `noreply@tsjap.com` (`mesaro.com` pending DNS) |
+| `EMAIL_FROM` | verified Resend domain, e.g. `noreply@example.com` |
 | `EMAIL_FROM_NAME` | `Mesaro Staging` |
-| `EMAIL_SUPPORT_ADDRESS` | e.g. `support@tsjap.com` |
+| `EMAIL_SUPPORT_ADDRESS` | e.g. `support@example.com` |
 | `RESEND_API_BASE_URL` | `https://api.resend.com` |
 | `STRIPE_PRICE_ID` | test price id |
 | `STRIPE_SUCCESS_URL` | `https://app.mesaro.staging/billing/success` |
@@ -84,9 +84,9 @@ Admins set values. Collaborators cannot read secret values after save. When hiri
 
 | Name | Example / notes |
 |------|-----------------|
-| `E2E_RESTAURANT_SLUG` | Bookable public slug (e.g. `gastropub-gaspard`). Guest `@smoke` booking uses this. |
+| `E2E_RESTAURANT_SLUG` | Bookable public slug (e.g. `your-restaurant-slug`). Guest `@smoke` booking uses this. |
 
-Ephemeral PR E2E (`e2e.yml`) uses the dev seed (`demo-restaurant`, `*@demo.com` / `demo123`) and does not require these secrets.
+Ephemeral PR E2E (`e2e.yml`) uses the dev-profile database seed and does not require these secrets. Do not run the `dev` profile on a public host.
 
 ## Production — same split
 
