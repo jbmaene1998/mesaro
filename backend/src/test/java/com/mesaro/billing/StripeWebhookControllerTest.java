@@ -86,6 +86,37 @@ class StripeWebhookControllerTest {
     }
 
     @Test
+    void handleWebhook_asyncPaymentSucceeded_routesAndMarksDone()
+            throws SignatureVerificationException {
+        Session session = mock(Session.class);
+        Event event = mockEventWithObject("evt_async_ok", "checkout.session.async_payment_succeeded", session);
+        when(stripeService.constructWebhookEvent(any(), any())).thenReturn(event);
+        when(billingService.tryClaimEvent("evt_async_ok", "checkout.session.async_payment_succeeded")).thenReturn(true);
+
+        ResponseEntity<Void> response = controller.handleWebhook(RAW_PAYLOAD, SIG_HEADER);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        verify(billingService).handleCheckoutAsyncPaymentSucceeded(session);
+        verify(billingService).markEventDone("evt_async_ok");
+        verify(billingService, never()).markEventFailed(any());
+    }
+
+    @Test
+    void handleWebhook_asyncPaymentFailed_routesAndMarksDone()
+            throws SignatureVerificationException {
+        Session session = mock(Session.class);
+        Event event = mockEventWithObject("evt_async_fail", "checkout.session.async_payment_failed", session);
+        when(stripeService.constructWebhookEvent(any(), any())).thenReturn(event);
+        when(billingService.tryClaimEvent("evt_async_fail", "checkout.session.async_payment_failed")).thenReturn(true);
+
+        ResponseEntity<Void> response = controller.handleWebhook(RAW_PAYLOAD, SIG_HEADER);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
+        verify(billingService).handleCheckoutAsyncPaymentFailed(session);
+        verify(billingService).markEventDone("evt_async_fail");
+    }
+
+    @Test
     void handleWebhook_unknownEventType_returns200AndMarksDone()
             throws SignatureVerificationException {
         Event event = mockEvent("evt_456", "some.unknown.event");
