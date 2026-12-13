@@ -1,20 +1,24 @@
-# Applies Resend DNS records for mesaro.com via the Name.com Core API.
-# Requires: NAMECOM_USERNAME, NAMECOM_API_TOKEN
+# Applies Resend DNS records for a domain via the Name.com Core API.
+# Requires: NAMECOM_USERNAME, NAMECOM_API_TOKEN, MESARO_DNS_DOMAIN
 #
 # Usage:
 #   $env:NAMECOM_USERNAME = "your-namecom-user"
 #   $env:NAMECOM_API_TOKEN = "your-api-token"
+#   $env:MESARO_DNS_DOMAIN = "example.test"
 #   .\scripts\apply-resend-dns-namecom.ps1
 
 $ErrorActionPreference = "Stop"
 
 $username = $env:NAMECOM_USERNAME
 $token = $env:NAMECOM_API_TOKEN
-$domain = "mesaro.com"
+$domain = $env:MESARO_DNS_DOMAIN
 $apiBase = "https://api.name.com/core/v1"
 
 if ([string]::IsNullOrWhiteSpace($username) -or [string]::IsNullOrWhiteSpace($token)) {
     throw "Set NAMECOM_USERNAME and NAMECOM_API_TOKEN before running."
+}
+if ([string]::IsNullOrWhiteSpace($domain)) {
+    throw "Set MESARO_DNS_DOMAIN to the domain whose Resend records you are applying."
 }
 
 $pair = "${username}:${token}"

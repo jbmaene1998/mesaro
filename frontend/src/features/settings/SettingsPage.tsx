@@ -21,6 +21,7 @@ import { getTables } from "@/features/tables/api";
 import { useAuth, useMaxRestaurants, useSelectedRestaurantId, useUserRole } from "@/hooks/use-auth";
 import { ApiErrorCode } from "@/api/types";
 import { useI18n } from "@/i18n";
+import { appBaseUrl, PRODUCT_NAME } from "@/lib/publicSite";
 import { showApiError, showSuccess } from "@/lib/toast";
 import { SettingsSection } from "@/features/settings/components/SettingsSection";
 import BillingSettingsPage from "@/features/billing/BillingSettingsPage";
@@ -94,7 +95,7 @@ export function SettingsPage() {
     if (!detailsQuery.data) {
       return "";
     }
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    const origin = appBaseUrl();
     return `${origin}/r/${detailsQuery.data.slug}`;
   }, [detailsQuery.data]);
 
@@ -102,7 +103,7 @@ export function SettingsPage() {
     if (!detailsQuery.data) {
       return "";
     }
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    const origin = appBaseUrl();
     return `${origin}/embed/${detailsQuery.data.slug}`;
   }, [detailsQuery.data]);
 
@@ -117,8 +118,9 @@ export function SettingsPage() {
     if (!detailsQuery.data) {
       return "";
     }
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
-    return `<script src="${origin}/widget.js" data-mesaro-widget data-slug="${detailsQuery.data.slug}" data-height="760"></script>`;
+    const origin = appBaseUrl();
+    const productName = PRODUCT_NAME.split('"').join("");
+    return `<script src="${origin}/widget.js" data-mesaro-widget data-product-name="${productName}" data-slug="${detailsQuery.data.slug}" data-height="760"></script>`;
   }, [detailsQuery.data]);
 
   const updateMutation = useMutation({

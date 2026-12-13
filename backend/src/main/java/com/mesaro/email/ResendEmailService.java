@@ -49,6 +49,7 @@ public class ResendEmailService implements EmailService {
     private final String apiKey;
     private final String fromAddress;
     private final String supportAddress;
+    private final String productName;
 
     public ResendEmailService(AppProperties appProperties,
                               ObjectMapper objectMapper,
@@ -64,6 +65,7 @@ public class ResendEmailService implements EmailService {
         this.apiKey = appProperties.getEmail().getResend().getApiKey();
         this.fromAddress = appProperties.getEmail().getFormattedFrom();
         this.supportAddress = trimToNull(appProperties.getEmail().getSupportAddress());
+        this.productName = appProperties.getProductName();
     }
 
     @Override
@@ -444,9 +446,9 @@ public class ResendEmailService implements EmailService {
             Map<String, Object> payload = new LinkedHashMap<>();
             payload.put("from", fromAddress);
             payload.put("to", List.of(to));
-            payload.put("subject", subject);
-            payload.put("text", textBody);
-            payload.put("html", htmlBody);
+            payload.put("subject", AppProperties.applyProductName(subject, productName));
+            payload.put("text", AppProperties.applyProductName(textBody, productName));
+            payload.put("html", AppProperties.applyProductName(htmlBody, productName));
             if (replyTo != null && !replyTo.isBlank()) {
                 payload.put("reply_to", List.of(replyTo));
             }

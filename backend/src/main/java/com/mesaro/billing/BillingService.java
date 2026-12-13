@@ -601,7 +601,7 @@ public class BillingService {
             return owner.getStripeCustomerId();
         }
 
-        String ownerEmail = owner.getEmail() != null ? owner.getEmail() : "unknown@mesaro.com";
+        String ownerEmail = owner.getEmail() != null ? owner.getEmail() : "unknown@example.test";
         String ownerName = owner.getFullName() != null && !owner.getFullName().isBlank()
                 ? owner.getFullName()
                 : ownerEmail;

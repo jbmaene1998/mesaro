@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { markShareStepSeen } from "@/features/onboarding/hooks/useOnboardingStatus";
 import type { WizardCopy } from "@/features/onboarding/wizardCopy";
+import { appBaseUrl, PRODUCT_NAME } from "@/lib/publicSite";
 import { showSuccess } from "@/lib/toast";
 
 interface ShareStepProps {
@@ -16,9 +17,9 @@ async function copyText(value: string, successMessage: string) {
 }
 
 export function ShareStep({ copy, restaurantId, slug, onContinue }: ShareStepProps) {
-  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  const origin = appBaseUrl();
   const bookingUrl = `${origin}/r/${slug}`;
-  const embed = `<iframe src="${origin}/embed/${slug}" title="Book a table" width="100%" height="760" style="border:0;border-radius:12px;"></iframe>`;
+  const embed = `<iframe src="${origin}/embed/${slug}" title="${PRODUCT_NAME.split('"').join("")} booking" width="100%" height="760" style="border:0;border-radius:12px;"></iframe>`;
 
   const finish = () => {
     markShareStepSeen(restaurantId);

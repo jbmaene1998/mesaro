@@ -41,6 +41,7 @@ Admins set values. Collaborators cannot read secret values after save. When hiri
 | `APP_BASE_URL` | `https://api.mesaro.staging` |
 | `API_BASE_URL` | `https://api.mesaro.staging` |
 | `FRONTEND_URL` | `https://app.mesaro.staging` |
+| `MARKETING_URL` | Temporary public site, `https://tsjap.com` |
 | `API_CORS_ORIGINS` | `https://app.mesaro.staging` |
 | `EMAIL_PROVIDER` | `resend` (real delivery; Mailpit unused while resend) |
 | `SMTP_HOST` | `mailpit` (unused while `EMAIL_PROVIDER=resend`) |
@@ -48,9 +49,14 @@ Admins set values. Collaborators cannot read secret values after save. When hiri
 | `SMTP_USERNAME` | empty |
 | `SMTP_AUTH` | `false` |
 | `SMTP_STARTTLS` | `false` |
-| `EMAIL_FROM` | verified Resend domain, e.g. `noreply@tsjap.com` (`mesaro.com` pending DNS) |
+| `EMAIL_FROM` | verified Resend sender, `noreply@tsjap.com` |
 | `EMAIL_FROM_NAME` | `Mesaro Staging` |
-| `EMAIL_SUPPORT_ADDRESS` | e.g. `support@tsjap.com` |
+| `EMAIL_SUPPORT_ADDRESS` | `support@tsjap.com` |
+| `VITE_APP_URL` | Same as `FRONTEND_URL` |
+| `VITE_MARKETING_URL` | Same as `MARKETING_URL` (`https://tsjap.com`) |
+| `VITE_SUPPORT_EMAIL` | Same as `EMAIL_SUPPORT_ADDRESS` |
+| `VITE_SENDER_EMAIL` | Same as `EMAIL_FROM` |
+| `PRODUCT_NAME` / `VITE_PRODUCT_NAME` | User-facing name. Default `Mesaro` until a rebrand |
 | `RESEND_API_BASE_URL` | `https://api.resend.com` |
 | `STRIPE_PRICE_ID` | test price id |
 | `STRIPE_SUCCESS_URL` | `https://app.mesaro.staging/billing/success` |
@@ -114,7 +120,7 @@ Use the same variable/secret **names** on Environment `production`, with prod va
 
 ```powershell
 # Variable
-gh variable set EMAIL_SUPPORT_ADDRESS --env staging --body "support@mesaro.staging"
+gh variable set EMAIL_SUPPORT_ADDRESS --env staging --body "support@tsjap.com"
 
 # Secret (prompts for value, or pipe)
 gh secret set JWT_SECRET --env staging
