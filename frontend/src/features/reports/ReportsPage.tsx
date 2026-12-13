@@ -34,8 +34,8 @@ const STATUS_META: Record<ReservationStatus, { className: string }> = {
   CANCELLED: { className: "bg-red-100 text-red-700 border-red-200" }
 };
 
-function formatStatusLabel(status: string, t: (key: string) => string): string {
-  const key = `reservation.status.${status}`;
+function formatStatusLabel(status: string, t: ReturnType<typeof useI18n>["t"]): string {
+  const key = `reservation.status.${status}` as Parameters<typeof t>[0];
   const translated = t(key);
   if (translated !== key) {
     return translated;
