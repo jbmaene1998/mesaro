@@ -456,7 +456,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
       tables: "Tables",
       shifts: "Services",
       service: "Service",
-      team: "Equipe",
+      team: "Équipe",
       setup: "Configuration"
     },
     staff: [
@@ -464,21 +464,21 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "staff-dashboard",
         category: "dashboard",
         title: "Le tableau de bord est votre vue salle",
-        body: "Commencez chaque service ici. Arrivees, walk-ins et tables libres ou occupees.",
+        body: "Commencez chaque service ici. Arrivées, walk-ins et tables libres ou occupées.",
         bullets: [
-          "Reservations et no-shows du soir",
-          "Bandeau live: disponible, arrive bientot, occupe",
-          "Walk-ins rapides quand ca s'accelere"
+          "Réservations et no-shows du soir",
+          "Bandeau live: disponible, arrive bientôt, occupé",
+          "Walk-ins rapides quand ça s'accélère"
         ],
         href: "/dashboard"
       },
       {
         id: "staff-reservations",
         category: "service",
-        title: "Asseoir, deplacer, terminer ou no-show",
-        body: "Ouvrez une reservation pour faire avancer la table pendant le service.",
+        title: "Asseoir, déplacer, terminer ou no-show",
+        body: "Ouvrez une réservation pour faire avancer la table pendant le service.",
         bullets: [
-          "Asseyez les invites a l'arrivee",
+          "Asseyez les invités à l'arrivée",
           "Changez de table si la taille change",
           "Marquez termine ou no-show pour garder la salle juste"
         ],
@@ -489,23 +489,23 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         category: "service",
         title: "La timeline montre la pression horaire",
         body: "Utilisez Timeline pour visualiser les chevauchements et rotations.",
-        bullets: ["Reservations sur la journee", "Anticipez les rotations serrees"],
+        bullets: ["Réservations sur la journée", "Anticipez les rotations serrées"],
         href: "/timeline"
       },
       {
         id: "staff-planning",
         category: "shifts",
-        title: "Voyez vos services planifies",
-        body: "Planning montre les services que les managers vous ont assignes. Config tables/shifts = managers.",
+        title: "Voyez vos services planifiés",
+        body: "Planning montre les services que les managers vous ont assignés. Config tables/shifts = managers.",
         bullets: ["Confirmez vos prochains services", "Demandez un manager si quelque chose cloche"],
         href: "/planning"
       },
       {
         id: "staff-vacations",
         category: "team",
-        title: "Demandez un conge",
+        title: "Demandez un congé",
         body: "Utilisez Vacations pour que les managers valident le remplacement.",
-        bullets: ["Demandez tot", "Les managers approuvent pour couvrir la salle"],
+        bullets: ["Demandez tôt", "Les managers approuvent pour couvrir la salle"],
         href: "/vacations"
       }
     ],
@@ -514,11 +514,11 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-dashboard",
         category: "dashboard",
         title: "Le tableau de bord est le centre de commande",
-        body: "Apres la config, pilotez le service ici: couverts, tables live, prochaines arrivees.",
+        body: "Après la config, pilotez le service ici: couverts, tables live, prochaines arrivées.",
         bullets: [
-          "Capacite du service en cours",
+          "Capacité du service en cours",
           "Placement live dans la salle",
-          "Raccourcis walk-in et reservation manuelle"
+          "Raccourcis walk-in et réservation manuelle"
         ],
         href: "/dashboard"
       },
@@ -526,7 +526,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-tables-config",
         category: "tables",
         title: "Configurez chaque table",
-        body: "Tables → Configuration: labels, couverts et disponibilite pour la reservation.",
+        body: "Tables → Configuration: labels, couverts et disponibilité pour la réservation.",
         bullets: [
           "Ajoutez des tables (label + places)",
           "Modifiez ou supprimez si le plan change",
@@ -539,11 +539,11 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-tables-live",
         category: "tables",
         title: "Statut live pendant le service",
-        body: "Passez en statut live pour voir disponibilite et reservations sans editer le plan.",
+        body: "Passez en statut live pour voir disponibilité et réservations sans éditer le plan.",
         bullets: [
-          "Libre vs occupe d'un coup d'oeil",
+          "Libre vs occupé d'un coup d'œil",
           "Lecture seule pendant le service",
-          "Rafraichissement auto pendant les rotations"
+          "Rafraîchissement auto pendant les rotations"
         ],
         href: "/tables",
         openLabel: "Ouvrir Tables live"
@@ -552,11 +552,11 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-tables-combinations",
         category: "tables",
         title: "Combinez des tables pour les grands groupes",
-        body: "L'onglet Combinaisons unit plusieurs tables en une capacite commune.",
+        body: "L'onglet Combinaisons unit plusieurs tables en une capacité commune.",
         bullets: [
-          "Creez des combinaisons avec capacite partagee",
-          "Gardez les tables seules reservables hors combinaison",
-          "Mettez a jour apres un reamenagement"
+          "Créez des combinaisons avec capacité partagée",
+          "Gardez les tables seules réservables hors combinaison",
+          "Mettez à jour après un réaménagement"
         ],
         href: "/tables",
         openLabel: "Ouvrir Combinaisons"
@@ -565,9 +565,9 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-shifts-week",
         category: "shifts",
         title: "Construisez la grille hebdomadaire",
-        body: "Les services definissent quand on peut reserver: dejeuner, diner — debut/fin et max couverts.",
+        body: "Les services définissent quand on peut réserver: déjeuner, dîner — début/fin et max couverts.",
         bullets: [
-          "Ajoutez un service par jour et creneau",
+          "Ajoutez un service par jour et créneau",
           "Fixez le max couverts pour la cuisine",
           "Parcourez lun–dim pour les trous ou doublons"
         ],
@@ -578,41 +578,41 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-shifts-publish",
         category: "shifts",
         title: "Brouillon d'abord, puis publier",
-        body: "Les nouveaux services peuvent rester en brouillon. Seuls les services actifs acceptent les reservations en ligne.",
+        body: "Les nouveaux services peuvent rester en brouillon. Seuls les services actifs acceptent les réservations en ligne.",
         bullets: [
           "Publiez un service ou tous les brouillons",
-          "Desactivez pour suspendre sans supprimer",
+          "Désactivez pour suspendre sans supprimer",
           "Republiez quand les horaires changent"
         ],
         href: "/shifts",
-        openLabel: "Gerer la publication"
+        openLabel: "Gérer la publication"
       },
       {
         id: "mgr-planning",
         category: "shifts",
         title: "Planifiez qui travaille quel service",
-        body: "Planning relie les personnes aux services (dejeuner vs diner).",
+        body: "Planning relie les personnes aux services (déjeuner vs dîner).",
         bullets: ["Assignez le staff", "Ajustez les heures en cas de remplacement"],
         href: "/planning"
       },
       {
         id: "mgr-service",
         category: "service",
-        title: "Pilotez la salle via les reservations",
+        title: "Pilotez la salle via les réservations",
         body: "Pendant le service: asseoir, changer de table, terminer, walk-ins.",
         bullets: [
-          "Walk-in sans reservation",
+          "Walk-in sans réservation",
           "Changer de table si la taille change",
-          "Statuts a jour = tables live fiables"
+          "Statuts à jour = tables live fiables"
         ],
         href: "/reservations"
       },
       {
         id: "mgr-team",
         category: "team",
-        title: "Invitez l'equipe",
-        body: "Les invitations staff arrivent avec le bon role. Ils auront une courte visite au premier login.",
-        bullets: ["Invitez STAFF pour la salle", "Approuvez les conges dans Vacations"],
+        title: "Invitez l'équipe",
+        body: "Les invitations staff arrivent avec le bon rôle. Ils auront une courte visite au premier login.",
+        bullets: ["Invitez STAFF pour la salle", "Approuvez les congés dans Vacations"],
         href: "/staff"
       }
     ],
@@ -620,10 +620,10 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
       {
         id: "owner-settings",
         category: "setup",
-        title: "Settings reste reserve au proprietaire",
-        body: "Profil, lien de reservation et facturation sont dans Settings. Les managers gerent tables et services.",
+        title: "Settings reste réservé au propriétaire",
+        body: "Profil, lien de réservation et facturation sont dans Settings. Les managers gèrent tables et services.",
         bullets: [
-          "Verifiez que la reservation est activee",
+          "Vérifiez que la réservation est activée",
           "Partagez l'URL publique",
           "Surveillez la facturation en fin d'essai"
         ],
@@ -634,8 +634,8 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
       id: "finish-setup",
       category: "setup",
       title: "Le restaurant n'est pas encore totalement en ligne",
-      body: "Terminez l'assistant go-live pour relier tables, services et reservation en ligne.",
-      bullets: ["Au moins une table et un service actif", "Activez la reservation et partagez le lien"],
+      body: "Terminez l'assistant go-live pour relier tables, services et réservation en ligne.",
+      bullets: ["Au moins une table et un service actif", "Activez la réservation et partagez le lien"],
       href: "/onboarding",
       openLabel: "Reprendre la config"
     }
@@ -647,18 +647,18 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
       shifts: "Turnos",
       service: "Servicio",
       team: "Equipo",
-      setup: "Configuracion"
+      setup: "Configuración"
     },
     staff: [
       {
         id: "staff-dashboard",
         category: "dashboard",
         title: "El panel es tu vista de sala",
-        body: "Empieza cada turno aqui. Quien llega, walk-ins y mesas libres u ocupadas.",
+        body: "Empieza cada turno aquí. Quien llega, walk-ins y mesas libres u ocupadas.",
         bullets: [
           "Reservas y no-shows de esta noche",
           "Franja live: disponible, llega pronto, ocupada",
-          "Walk-ins rapidos cuando hay cola"
+          "Walk-ins rápidos cuando hay cola"
         ],
         href: "/dashboard"
       },
@@ -669,17 +669,17 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         body: "Abre una reserva para llevar la mesa por el servicio.",
         bullets: [
           "Sienta a los invitados al llegar",
-          "Cambia de mesa si el grupo necesita otro tamano",
-          "Marca completo o no-show para mantener la sala al dia"
+          "Cambia de mesa si el grupo necesita otro tamaño",
+          "Marca completo o no-show para mantener la sala al día"
         ],
         href: "/reservations"
       },
       {
         id: "staff-timeline",
         category: "service",
-        title: "Timeline muestra la presion por hora",
+        title: "Timeline muestra la presión por hora",
         body: "Usa Timeline para ver solapes y rotaciones de mesas.",
-        bullets: ["Reservas del dia", "Anticipa rotaciones apretadas"],
+        bullets: ["Reservas del día", "Anticipa rotaciones apretadas"],
         href: "/timeline"
       },
       {
@@ -687,7 +687,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         category: "shifts",
         title: "Mira en que turnos estas",
         body: "Planning muestra los turnos que te asignaron. Configurar mesas/turnos es de managers.",
-        bullets: ["Confirma tus proximos servicios", "Pregunta a un manager si algo no cuadra"],
+        bullets: ["Confirma tus próximos servicios", "Pregunta a un mánager si algo no cuadra"],
         href: "/planning"
       },
       {
@@ -695,7 +695,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         category: "team",
         title: "Pide tiempo libre",
         body: "Usa Vacations para que los managers aprueben la cobertura.",
-        bullets: ["Pide con antelacion", "Los managers aprueban para cubrir la sala"],
+        bullets: ["Pide con antelación", "Los managers aprueban para cubrir la sala"],
         href: "/vacations"
       }
     ],
@@ -704,7 +704,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-dashboard",
         category: "dashboard",
         title: "El panel es el centro de mando",
-        body: "Tras la config, dirige el servicio desde aqui: cubiertos, mesas live y quien entra.",
+        body: "Tras la config, dirige el servicio desde aquí: cubiertos, mesas live y quien entra.",
         bullets: [
           "Capacidad del turno actual",
           "Seating live en sala",
@@ -716,9 +716,9 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-tables-config",
         category: "tables",
         title: "Configura cada mesa",
-        body: "Mesas → Configuracion: etiquetas, asientos y si la mesa acepta reservas.",
+        body: "Mesas → Configuración: etiquetas, asientos y si la mesa acepta reservas.",
         bullets: [
-          "Anade mesas con etiqueta y asientos",
+          "Añade mesas con etiqueta y asientos",
           "Edita o elimina si cambia el layout",
           "Elige vista rejilla o lista"
         ],
@@ -733,7 +733,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         bullets: [
           "Libre vs ocupada de un vistazo",
           "Solo lectura durante el servicio",
-          "Se actualiza solo en cada rotacion"
+          "Se actualiza solo en cada rotación"
         ],
         href: "/tables",
         openLabel: "Abrir Mesas live"
@@ -742,10 +742,10 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-tables-combinations",
         category: "tables",
         title: "Combina mesas para grupos grandes",
-        body: "La pestana Combinaciones une dos o mas mesas como una unidad mayor.",
+        body: "La pestaña Combinaciones une dos o más mesas como una unidad mayor.",
         bullets: [
           "Crea combinaciones con capacidad compartida",
-          "Manten individuales reservables fuera de combinacion",
+          "Mantén individuales reservables fuera de combinación",
           "Revisa al reorganizar la sala"
         ],
         href: "/tables",
@@ -755,10 +755,10 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-shifts-week",
         category: "shifts",
         title: "Arma la grilla semanal de turnos",
-        body: "Los turnos definen cuando se puede reservar: comida, cena — inicio/fin y max cubiertos.",
+        body: "Los turnos definen cuando se puede reservar: comida, cena — inicio/fin y máx cubiertos.",
         bullets: [
-          "Anade un turno por dia y ventana",
-          "Define max cubiertos para cocina",
+          "Añade un turno por día y ventana",
+          "Define máx cubiertos para cocina",
           "Revisa lun–dom por huecos o duplicados"
         ],
         href: "/shifts",
@@ -772,10 +772,10 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         bullets: [
           "Publica uno o todos los borradores",
           "Desactiva para pausar sin borrar",
-          "Republica cuando cambien los horarios"
+          "República cuando cambien los horarios"
         ],
         href: "/shifts",
-        openLabel: "Gestionar publicacion"
+        openLabel: "Gestionar publicación"
       },
       {
         id: "mgr-planning",
@@ -792,8 +792,8 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         body: "Durante el servicio: sentar, cambiar mesas, completar y walk-ins.",
         bullets: [
           "Walk-in sin reserva",
-          "Cambia mesa si cambia el tamano del grupo",
-          "Estados al dia = mesas live fiables"
+          "Cambia mesa si cambia el tamaño del grupo",
+          "Estados al día = mesas live fiables"
         ],
         href: "/reservations"
       },
@@ -801,7 +801,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-team",
         category: "team",
         title: "Invita al equipo",
-        body: "Las invitaciones de staff llegan con el rol correcto. Veran un tour corto en el primer login.",
+        body: "Las invitaciones de staff llegan con el rol correcto. Verán un tour corto en el primer login.",
         bullets: ["Invita STAFF para sala", "Aprueba vacaciones en Vacations"],
         href: "/staff"
       }
@@ -811,11 +811,11 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "owner-settings",
         category: "setup",
         title: "Settings es solo del owner",
-        body: "Perfil, enlace de reservas y facturacion estan en Settings. Los managers gestionan mesas y turnos.",
+        body: "Perfil, enlace de reservas y facturación están en Settings. Los managers gestionan mesas y turnos.",
         bullets: [
-          "Confirma que las reservas estan activas",
-          "Comparte la URL publica",
-          "Revisa facturacion al final del trial"
+          "Confirma que las reservas están activas",
+          "Comparte la URL pública",
+          "Revisa facturación al final del trial"
         ],
         href: "/settings"
       }
@@ -823,7 +823,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
     finishSetup: {
       id: "finish-setup",
       category: "setup",
-      title: "El restaurante aun no esta del todo en vivo",
+      title: "El restaurante aún no está del todo en vivo",
       body: "Termina el asistente go-live para conectar mesas, turnos y reservas online.",
       bullets: ["Al menos una mesa y un turno activo", "Activa reservas y comparte el enlace"],
       href: "/onboarding",

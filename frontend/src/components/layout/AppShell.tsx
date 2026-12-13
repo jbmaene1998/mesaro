@@ -336,22 +336,22 @@ const COPY = {
     adminConsole: "Console admin",
     closeMenu: "Fermer le menu",
     openMenu: "Ouvrir le menu",
-    expandSidebar: "Developper la barre laterale",
-    collapseSidebar: "Reduire la barre laterale",
+    expandSidebar: "Développer la barre latérale",
+    collapseSidebar: "Réduire la barre latérale",
     account: "Compte",
     unknownUser: "Utilisateur inconnu",
-    noRestaurantSelected: "Aucun restaurant selectionne",
-    selectRestaurantHint: "Selectionnez un restaurant en haut a gauche pour charger les donnees operationnelles."
+    noRestaurantSelected: "Aucun restaurant sélectionné",
+    selectRestaurantHint: "Sélectionnez un restaurant en haut à gauche pour charger les données opérationnelles."
   },
   es: {
     adminConsole: "Consola admin",
-    closeMenu: "Cerrar menu",
-    openMenu: "Abrir menu",
+    closeMenu: "Cerrar menú",
+    openMenu: "Abrir menú",
     expandSidebar: "Expandir barra lateral",
     collapseSidebar: "Contraer barra lateral",
     account: "Cuenta",
     unknownUser: "Usuario desconocido",
     noRestaurantSelected: "No hay restaurante seleccionado",
-    selectRestaurantHint: "Selecciona un restaurante en el menu superior izquierdo para cargar datos operativos."
+    selectRestaurantHint: "Selecciona un restaurante en el menú superior izquierdo para cargar datos operativos."
   }
 } as const;

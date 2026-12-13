@@ -94,19 +94,19 @@ const COPY = {
     markedCancelled: "gemarkeerd als geannuleerd"
   },
   fr: {
-    title: "Annuler la reservation",
-    cancelFor: "Annuler la reservation de",
-    notifyByEmail: "Le client sera notifie par e-mail.",
-    keepReservation: "Conserver la reservation",
+    title: "Annuler la réservation",
+    cancelFor: "Annuler la réservation de",
+    notifyByEmail: "Le client sera notifié par e-mail.",
+    keepReservation: "Conserver la réservation",
     confirmCancel: "Confirmer l'annulation",
-    markedCancelled: "marquee comme annulee"
+    markedCancelled: "marquée comme annulée"
   },
   es: {
     title: "Cancelar reserva",
     cancelFor: "Cancelar reserva de",
     notifyByEmail: "El cliente sera notificado por correo.",
     keepReservation: "Mantener reserva",
-    confirmCancel: "Confirmar cancelacion",
+    confirmCancel: "Confirmar cancelación",
     markedCancelled: "marcada como cancelada"
   }
 } as const;

@@ -101,17 +101,17 @@ const COPY = {
     sendResetLink: "Stuur resetlink"
   },
   fr: {
-    backToLogin: "Retour a la connexion",
-    forgotPassword: "Mot de passe oublie",
+    backToLogin: "Retour à la connexion",
+    forgotPassword: "Mot de passe oublié",
     enterEmailInstructions: "Entrez votre e-mail et nous enverrons les instructions.",
-    accountExistsMessage: "Si un compte existe pour cet e-mail, nous avons envoye un lien de reinitialisation. Verifiez votre boite et vos spams.",
+    accountExistsMessage: "Si un compte existe pour cet e-mail, nous avons envoyé un lien de réinitialisation. Vérifiez votre boîte et vos spams.",
     email: "E-mail",
     sending: "Envoi...",
     sendResetLink: "Envoyer le lien"
   },
   es: {
-    backToLogin: "Volver al inicio de sesion",
-    forgotPassword: "Olvide mi contrasena",
+    backToLogin: "Volver al inicio de sesión",
+    forgotPassword: "Olvide mi contraseña",
     enterEmailInstructions: "Ingresa tu correo y enviaremos instrucciones de restablecimiento.",
     accountExistsMessage: "Si existe una cuenta para ese correo, enviamos un enlace de restablecimiento. Revisa bandeja de entrada y spam.",
     email: "Correo",

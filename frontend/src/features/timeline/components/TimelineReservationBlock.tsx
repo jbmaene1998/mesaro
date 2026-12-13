@@ -73,7 +73,7 @@ const COPY = {
   fr: {
     party: "Groupe",
     status: "Statut :",
-    clickToViewDetails: "Cliquez pour voir les details"
+    clickToViewDetails: "Cliquez pour voir les détails"
   },
   es: {
     party: "Grupo",

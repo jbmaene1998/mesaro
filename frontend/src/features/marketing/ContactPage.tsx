@@ -120,48 +120,48 @@ const COPY: Record<SupportedLocale, {
   },
   fr: {
     title: "Contact Mesaro",
-    description: "Contactez l'equipe Mesaro. Nous repondons sous un jour ouvre — pas de script commercial, juste une conversation directe sur votre restaurant.",
+    description: "Contactez l'équipe Mesaro. Nous répondons sous un jour ouvré — pas de script commercial, juste une conversation directe sur votre restaurant.",
     heroTitle: "Parlons-en.",
-    heroLead: "Nous repondons sous un jour ouvre. Parlez-nous de votre operation et nous reviendrons avec des reponses adaptees a votre situation — pas un argumentaire generique.",
+    heroLead: "Nous répondons sous un jour ouvré. Parlez-nous de votre opération et nous reviendrons avec des réponses adaptées à votre situation — pas un argumentaire générique.",
     sendMessage: "Envoyer un message",
     sendDetailsTitle: "Envoyez-nous un message",
     sendDetailsLead: "Pas de script commercial. Juste une conversation directe sur votre restaurant.",
     contactFormTitle: "Formulaire de contact",
-    firstName: "Prenom",
+    firstName: "Prénom",
     lastName: "Nom",
     email: "Email professionnel",
     restaurantName: "Nom du restaurant (optionnel)",
-    messageLabel: "Qu'avez-vous en tete ?",
+    messageLabel: "Qu'avez-vous en tête ?",
     sending: "Envoi...",
     send: "Envoyer le message",
     validationSummary: "Corrigez les champs en erreur.",
-    idleText: "Nous lisons chaque message. Vous ne savez pas quoi ecrire ? Decrivez simplement votre plus grand probleme de reservation.",
-    successText: "Recu. Vous aurez de nos nouvelles sous un jour ouvre — souvent plus tot.",
-    errorText: "Nous n'avons pas pu envoyer votre message. Veuillez reessayer.",
+    idleText: "Nous lisons chaque message. Vous ne savez pas quoi écrire ? Décrivez simplement votre plus grand problème de réservation.",
+    successText: "Reçu. Vous aurez de nos nouvelles sous un jour ouvré — souvent plus tôt.",
+    errorText: "Nous n'avons pas pu envoyer votre message. Veuillez réessayer.",
     nextTitle: "Et ensuite",
     nextItems: [
-      "Vous aurez de nos nouvelles sous un jour ouvre — souvent le meme apres-midi.",
-      "Nous vous poserons des questions sur votre configuration actuelle : couverts, volume de reservations, gestion des no-shows.",
-      "Si Mesaro convient, nous pouvons vous rendre operationnel en moins d'une heure."
+      "Vous aurez de nos nouvelles sous un jour ouvré — souvent le même après-midi.",
+      "Nous vous poserons des questions sur votre configuration actuelle : couverts, volume de réservations, gestion des no-shows.",
+      "Si Mesaro convient, nous pouvons vous rendre opérationnel en moins d'une heure."
     ],
-    ctaTitle: "Vous preferez essayer par vous-meme d'abord ?",
+    ctaTitle: "Vous préférez essayer par vous-meme d'abord ?",
     ctaLead: "14 jours gratuits. Sans carte, sans appel, sans engagement.",
     validation: {
-      firstName: "Le prenom est requis",
+      firstName: "Le prénom est requis",
       lastName: "Le nom est requis",
-      emailRequired: "L'email professionnel est requis",
+      emailRequired: "L'émail professionnel est requis",
       emailInvalid: "Entrez une adresse email valide",
-      message: "Donnez un peu plus de details pour que nous puissions preparer une reponse pertinente"
+      message: "Donnez un peu plus de détails pour que nous puissions préparer une réponse pertinente"
     }
   },
   es: {
     title: "Contacto Mesaro",
-    description: "Ponte en contacto con el equipo de Mesaro. Respondemos en un dia habil — sin guiones de venta, solo una conversacion directa sobre tu restaurante.",
+    description: "Ponte en contacto con el equipo de Mesaro. Respondemos en un día hábil — sin guiones de venta, solo una conversación directa sobre tu restaurante.",
     heroTitle: "Hablemos.",
-    heroLead: "Respondemos en un dia habil. Cuentanos sobre tu operacion y volveremos con respuestas especificas para tu situacion — no un discurso generico.",
+    heroLead: "Respondemos en un día hábil. Cuéntanos sobre tu operación y volveremos con respuestas específicas para tu situación — no un discurso genérico.",
     sendMessage: "Enviar un mensaje",
-    sendDetailsTitle: "Envianos un mensaje",
-    sendDetailsLead: "Sin guiones de venta. Solo una conversacion directa sobre tu restaurante.",
+    sendDetailsTitle: "Envíanos un mensaje",
+    sendDetailsLead: "Sin guiones de venta. Solo una conversación directa sobre tu restaurante.",
     contactFormTitle: "Formulario de contacto",
     firstName: "Nombre",
     lastName: "Apellido",
@@ -172,22 +172,22 @@ const COPY: Record<SupportedLocale, {
     send: "Enviar mensaje",
     validationSummary: "Corrige los campos marcados.",
     idleText: "Leemos cada mensaje. No sabes que escribir? Describe tu mayor problema con las reservas.",
-    successText: "Recibido. Tendras noticias nuestras en un dia habil — normalmente antes.",
-    errorText: "No pudimos enviar tu mensaje en este momento. Por favor, intentalo de nuevo.",
-    nextTitle: "Que pasa despues",
+    successText: "Recibido. Tendrás noticias nuestras en un día hábil — normalmente antes.",
+    errorText: "No pudimos enviar tu mensaje en este momento. Por favor, inténtalo de nuevo.",
+    nextTitle: "Qué pasa después",
     nextItems: [
-      "Tendras respuesta en un dia habil — a menudo la misma tarde.",
-      "Te preguntaremos sobre tu configuracion actual: comensales, volumen de reservas, como gestionas los no-shows.",
-      "Si Mesaro es la solucion adecuada, podemos tenerte en marcha en menos de una hora."
+      "Tendrás respuesta en un día hábil — a menudo la misma tarde.",
+      "Te preguntaremos sobre tu configuración actual: comensales, volumen de reservas, como gestionas los no-shows.",
+      "Si Mesaro es la solución adecuada, podemos tenerte en marcha en menos de una hora."
     ],
     ctaTitle: "Prefieres probarlo tu mismo primero?",
-    ctaLead: "14 dias gratis. Sin tarjeta, sin llamada, sin compromiso.",
+    ctaLead: "14 días gratis. Sin tarjeta, sin llamada, sin compromiso.",
     validation: {
       firstName: "El nombre es obligatorio",
       lastName: "El apellido es obligatorio",
       emailRequired: "El email de trabajo es obligatorio",
-      emailInvalid: "Introduce un email valido",
-      message: "Comparte un poco mas de detalle para que podamos preparar una respuesta relevante"
+      emailInvalid: "Introduce un email válido",
+      message: "Comparte un poco más de detalle para que podamos preparar una respuesta relevante"
     }
   }
 };

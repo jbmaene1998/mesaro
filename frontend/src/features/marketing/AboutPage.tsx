@@ -100,52 +100,52 @@ const COPY: Record<SupportedLocale, {
     ctaLead: "14 dagen, gratis. Geen creditcard. Geen verkoopgesprek."
   },
   fr: {
-    metaTitle: "A propos de Mesaro — Construit sur 10 Ans d'Experience en Restauration",
-    description: "Mesaro est une plateforme de reservation de restaurants construite par des professionnels de la restauration. Pas de marketplace, pas de commission, pas de partage des donnees clients.",
-    heroBadge: "A propos de Mesaro",
-    heroTitle: "Les reservations ne sont pas un probleme logiciel. C'est un probleme d'exploitation.",
-    heroLead: "Mesaro est concu par des personnes avec plus de 10 ans d'experience en restauration — qui connaissent la difference entre un bistrot de 12 tables un mardi calme et un restaurant de 60 couverts un samedi complet. Nous construisons l'outil que nous aurions voulu avoir.",
+    metaTitle: "À propos de Mesaro — Construit sur 10 Ans d'Expérience en Restauration",
+    description: "Mesaro est une plateforme de réservation de restaurants construite par des professionnels de la restauration. Pas de marketplace, pas de commission, pas de partage des données clients.",
+    heroBadge: "À propos de Mesaro",
+    heroTitle: "Les réservations ne sont pas un problème logiciel. C'est un problème d'exploitation.",
+    heroLead: "Mesaro est conçu par des personnes avec plus de 10 ans d'expérience en restauration — qui connaissent la différence entre un bistrot de 12 tables un mardi calme et un restaurant de 60 couverts un samedi complet. Nous construisons l'outil que nous aurions voulu avoir.",
     whyEyebrow: "Pourquoi nous existons",
-    whyTitle: "La plupart des logiciels de reservation sont construits pour les plateformes, pas pour les restaurants.",
+    whyTitle: "La plupart des logiciels de réservation sont construits pour les plateformes, pas pour les restaurants.",
     whyParagraphs: [
-      "Les outils dominants sur ce marche ont ete concus pour generer des reservations via une marketplace. Ils gagnent de l'argent sur les commissions, ce qui signifie que leur interet est le volume sur des milliers de restaurants — pas le succes du votre.",
-      "L'effet secondaire est un logiciel qui privilegie la decouverte a l'exploitation. Vous obtenez une fiche, une page client et un formulaire de reservation basique. Mais que se passe-t-il apres qu'un client reserve ? Que se passe-t-il quand deux clients reservent la meme table par erreur ?",
-      "Mesaro a ete concu pour repondre a ces questions operationnelles — pas aux questions de marketplace."
+      "Les outils dominants sur ce marche ont été conçus pour générer des réservations via une marketplace. Ils gagnent de l'argent sur les commissions, ce qui signifie que leur intérêt est le volume sur des milliers de restaurants — pas le succès du votre.",
+      "L'effet secondaire est un logiciel qui privilégie la découverte à l'exploitation. Vous obtenez une fiche, une page client et un formulaire de réservation basique. Mais que se passe-t-il après qu'un client réserve ? Que se passe-t-il quand deux clients réservent la même table par erreur ?",
+      "Mesaro a été conçu pour répondre à ces questions opérationnelles — pas aux questions de marketplace."
     ],
     valuesEyebrow: "Ce que nous ne changerons pas",
     valuesTitle: "Quelques points sur lesquels nous ne transigeons pas.",
     values: [
       {
-        title: "Confirme signifie confirme.",
-        description: "Une reservation dans Mesaro est soutenue par un blocage de table en temps reel. Deux clients ne peuvent pas reserver le meme creneau simultanement. Ce n'est pas une fonctionnalite — c'est l'exigence minimale d'un systeme fiable."
+        title: "Confirmé signifie confirmé.",
+        description: "Une réservation dans Mesaro est soutenue par un blocage de table en temps réel. Deux clients ne peuvent pas réserver le même créneau simultanément. Ce n'est pas une fonctionnalité — c'est l'exigence minimale d'un système fiable."
       },
       {
-        title: "Le tarif fixe est une promesse, pas une decision marketing.",
-        description: "Nous facturons 49,99 € par restaurant et par mois. Cela couvre chaque siege, chaque reservation, chaque membre du personnel. Nous n'introduirons pas de commissions par couvert. Si vous passez de 40 a 80 couverts par soir, votre facture reste exactement la meme."
+        title: "Le tarif fixe est une promesse, pas une décision marketing.",
+        description: "Nous facturons 49,99 € par restaurant et par mois. Cela couvre chaque siège, chaque réservation, chaque membre du personnel. Nous n'introduirons pas de commissions par couvert. Si vous passez de 40 à 80 couverts par soir, votre facture reste exactement la même."
       },
       {
         title: "Vos clients vous appartiennent.",
-        description: "Vous ne partagez pas les donnees clients avec une marketplace. Les details de reservation, les coordonnees des clients et l'historique des reservations sont les votres. Ils ne sont pas utilises pour recommander vos concurrents et ne sont pas vendus."
+        description: "Vous ne partagez pas les données clients avec une marketplace. Les détails de réservation, les coordonnées des clients et l'historique des réservations sont les vôtres. Ils ne sont pas utilisés pour recommander vos concurrents et ne sont pas vendus."
       }
     ],
     audienceEyebrow: "Pour qui nous construisons",
-    audienceTitle: "Nous avons construit Mesaro pour les exploitants serieux dans leur salle.",
-    audiencePrimary: "Proprietaires de restaurants independants avec un a trois etablissements qui souhaitent une gestion des reservations fiable et simple sans apprendre un nouveau systeme chaque annee.",
-    audienceSecondary: "Operateurs multi-etablissements qui ont besoin de rapports coherents, d'un acces par role entre les equipes et d'un compte unique couvrant tous leurs sites.",
+    audienceTitle: "Nous avons construit Mesaro pour les exploitants sérieux dans leur salle.",
+    audiencePrimary: "Propriétaires de restaurants indépendants avec un à trois établissements qui souhaitent une gestion des réservations fiable et simple sans apprendre un nouveau système chaque année.",
+    audienceSecondary: "Opérateurs multi-établissements qui ont besoin de rapports cohérents, d'un accès par rôle entre les équipes et d'un compte unique couvrant tous leurs sites.",
     ctaTitle: "Essayez Mesaro dans votre restaurant.",
     ctaLead: "14 jours, gratuit. Sans carte bancaire. Sans appel commercial."
   },
   es: {
-    metaTitle: "Sobre Mesaro — Construido sobre 10 Anos de Experiencia en Hosteleria",
-    description: "Mesaro es una plataforma de reservas para restaurantes construida por profesionales de la hosteleria. Sin marketplace, sin comision, sin datos de clientes compartidos.",
+    metaTitle: "Sobre Mesaro — Construido sobre 10 Años de Experiencia en Hostelería",
+    description: "Mesaro es una plataforma de reservas para restaurantes construida por profesionales de la hostelería. Sin marketplace, sin comisión, sin datos de clientes compartidos.",
     heroBadge: "Sobre Mesaro",
     heroTitle: "Las reservas no son un problema de software. Son un problema de operaciones.",
-    heroLead: "Mesaro esta construido por personas con mas de 10 anos de experiencia en hosteleria — que conocen la diferencia entre un bistro de 12 mesas un martes tranquilo y un restaurante de 60 comensales un sabado lleno. Estamos construyendo la herramienta que deseabamos tener.",
+    heroLead: "Mesaro está construido por personas con más de 10 años de experiencia en hostelería — que conocen la diferencia entre un bistro de 12 mesas un martes tranquilo y un restaurante de 60 comensales un sábado lleno. Estamos construyendo la herramienta que deseábamos tener.",
     whyEyebrow: "Por que existimos",
-    whyTitle: "La mayoria del software de reservas esta construido para plataformas, no para restaurantes.",
+    whyTitle: "La mayoría del software de reservas está construido para plataformas, no para restaurantes.",
     whyParagraphs: [
-      "Las herramientas dominantes en este mercado fueron disenadas para generar reservas a traves de un marketplace. Ganan dinero con comisiones, lo que significa que su incentivo es el volumen en miles de restaurantes — no el exito del tuyo.",
-      "El efecto secundario es un software que prioriza el descubrimiento sobre las operaciones. Obtienes un listado, una pagina para clientes y un formulario de reserva basico. Pero ¿que pasa despues de que un cliente reserva? ¿Que pasa cuando dos clientes reservan la misma mesa por error?",
+      "Las herramientas dominantes en este mercado fueron diseñadas para generar reservas a través de un marketplace. Ganan dinero con comisiones, lo que significa que su incentivo es el volumen en miles de restaurantes — no el éxito del tuyo.",
+      "El efecto secundario es un software que prioriza el descubrimiento sobre las operaciones. Obtienes un listado, una página para clientes y un formulario de reserva básico. Pero ¿qué pasa después de que un cliente reserva? ¿Qué pasa cuando dos clientes reservan la misma mesa por error?",
       "Mesaro fue construido para responder a esas preguntas operativas — no a las del marketplace."
     ],
     valuesEyebrow: "Lo que no cambiaremos",
@@ -153,23 +153,23 @@ const COPY: Record<SupportedLocale, {
     values: [
       {
         title: "Confirmado significa confirmado.",
-        description: "Una reserva en Mesaro esta respaldada por un bloqueo de mesa en tiempo real. Dos clientes no pueden reservar el mismo hueco simultaneamente. Esto no es una funcion — es el requisito minimo de un sistema en el que puedas confiar realmente."
+        description: "Una reserva en Mesaro está respaldada por un bloqueo de mesa en tiempo real. Dos clientes no pueden reservar el mismo hueco simultáneamente. Esto no es una función — es el requisito mínimo de un sistema en el que puedas confiar realmente."
       },
       {
-        title: "La tarifa plana es una promesa, no una decision de marketing.",
+        title: "La tarifa plana es una promesa, no una decisión de marketing.",
         description: "Cobramos 49,99 € por restaurante al mes. Eso cubre cada asiento, cada reserva, cada empleado. No introduciremos comisiones por comensal. Si pasas de 40 a 80 comensales por noche, tu factura sigue siendo exactamente la misma."
       },
       {
         title: "Tus clientes son tuyos.",
-        description: "No compartes datos de clientes con un marketplace. Los detalles de reserva, la informacion de contacto de los clientes y el historial de reservas son tuyos. No se usan para recomendar a tus competidores y no se venden."
+        description: "No compartes datos de clientes con un marketplace. Los detalles de reserva, la información de contacto de los clientes y el historial de reservas son tuyos. No se usan para recomendar a tus competidores y no se venden."
       }
     ],
     audienceEyebrow: "Para quien construimos",
     audienceTitle: "Construimos Mesaro para operadores que se toman en serio su sala.",
-    audiencePrimary: "Propietarios de restaurantes independientes con uno a tres locales que quieren una gestion de reservas fiable y sencilla sin aprender un nuevo sistema cada ano.",
+    audiencePrimary: "Propietarios de restaurantes independientes con uno a tres locales que quieren una gestión de reservas fiable y sencilla sin aprender un nuevo sistema cada año.",
     audienceSecondary: "Operadores multi-local que necesitan informes coherentes, acceso por roles entre equipos y una sola cuenta que cubra todos sus locales.",
     ctaTitle: "Prueba Mesaro en tu restaurante.",
-    ctaLead: "14 dias, gratis. Sin tarjeta de credito. Sin llamada comercial."
+    ctaLead: "14 días, gratis. Sin tarjeta de crédito. Sin llamada comercial."
   }
 };
 

@@ -59,21 +59,21 @@ export function OnboardingChecklist({
     },
     fr: {
       title: "Checklist de lancement",
-      subtitle: "Terminez l essentiel avant la mise en ligne.",
+      subtitle: "Terminez l'essentiel avant la mise en ligne.",
       setup: "Configuration requise",
       complete: "termine",
-      dismiss: "Masquer pour l instant",
+      dismiss: "Masquer pour l'instant",
       required: "Obligatoire",
       optional: "Optionnel",
-      nextUp: "Etape suivante",
+      nextUp: "Étape suivante",
       loading: "Chargement de la progression onboarding...",
-      unavailable: "Certaines donnees onboarding sont indisponibles. Continuez la configuration manuellement.",
-      completeAll: "Toute la configuration requise est terminee."
+      unavailable: "Certaines données onboarding sont indisponibles. Continuez la configuration manuellement.",
+      completeAll: "Toute la configuration requise est terminée."
     },
     es: {
       title: "Checklist de lanzamiento",
-      subtitle: "Completa lo esencial antes de salir en produccion.",
-      setup: "Configuracion obligatoria",
+      subtitle: "Completa lo esencial antes de salir en producción.",
+      setup: "Configuración obligatoria",
       complete: "completado",
       dismiss: "Ocultar por ahora",
       required: "Obligatorio",
@@ -81,7 +81,7 @@ export function OnboardingChecklist({
       nextUp: "Siguiente paso",
       loading: "Cargando progreso de onboarding...",
       unavailable: "No se pudieron cargar algunos datos de onboarding. Puedes seguir manualmente.",
-      completeAll: "Toda la configuracion obligatoria esta completa."
+      completeAll: "Toda la configuración obligatoria está completa."
     }
   }[locale];
   const progressPercent = totalCount > 0 ? Math.round((completedCount / totalCount) * 100) : 0;

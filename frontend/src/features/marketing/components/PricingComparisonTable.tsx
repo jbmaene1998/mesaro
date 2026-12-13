@@ -47,7 +47,7 @@ const COPY = {
     onePlan: "1 plan"
   },
   fr: {
-    capability: "Capacite",
+    capability: "Capacité",
     onePlan: "1 plan"
   },
   es: {

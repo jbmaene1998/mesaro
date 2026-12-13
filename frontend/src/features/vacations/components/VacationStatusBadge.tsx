@@ -32,8 +32,8 @@ const COPY = {
   },
   fr: {
     pending: "EN ATTENTE",
-    approved: "APPROUVE",
-    rejected: "REJETE"
+    approved: "APPROUVÉ",
+    rejected: "REJETÉ"
   },
   es: {
     pending: "PENDIENTE",

@@ -257,63 +257,63 @@ const COPY: Record<SupportedLocale, Copy> = {
     monthlyPrice: "€49,99 / maand"
   },
   fr: {
-    metaTitle: "Logiciel de Reservation Restaurant Sans Commission",
-    metaDescription: "Gerez reservations, blocages de tables et services depuis un seul endroit. Forfait fixe 49,99 €/mois, sans commission par couvert, essai gratuit 14 jours.",
-    heroBadge: "Construit sur plus de 10 ans d'experience en restauration",
-    heroTitle: "Votre accueil arrete de prendre des reservations par telephone a 19h. Mesaro, non.",
-    heroLead: "Reservations, blocages de tables et planification des services — geres depuis un seul endroit, disponibles 24h/24, a 49,99 € par mois sans commission par couvert.",
-    heroTrustLine: "Pas de carte bancaire requise. Pas de contrat. Resiliation possible a tout moment.",
+    metaTitle: "Logiciel de Réservation Restaurant Sans Commission",
+    metaDescription: "Gérez réservations, blocages de tables et services depuis un seul endroit. Forfait fixe 49,99 €/mois, sans commission par couvert, essai gratuit 14 jours.",
+    heroBadge: "Construit sur plus de 10 ans d'expérience en restauration",
+    heroTitle: "Votre accueil arrête de prendre des réservations par téléphone à 19h. Mesaro, non.",
+    heroLead: "Réservations, blocages de tables et planification des services — gérés depuis un seul endroit, disponibles 24h/24, à 49,99 € par mois sans commission par couvert.",
+    heroTrustLine: "Pas de carte bancaire requise. Pas de contrat. Résiliation possible à tout moment.",
     heroBullets: [
       "Essai gratuit 14 jours, sans carte",
-      "Les clients reservent via votre propre URL ou widget",
-      "Blocages de tables en temps reel — pas de doubles reservations",
+      "Les clients réservent via votre propre URL ou widget",
+      "Blocages de tables en temps réel — pas de doubles réservations",
       "Gestion des services et horaires d'ouverture",
-      "Acces par role pour toute votre equipe"
+      "Accès par rôle pour toute votre équipe"
     ],
-    sideTitle: "Ce qui change quand vous passez a Mesaro",
+    sideTitle: "Ce qui change quand vous passez à Mesaro",
     sideBullets: [
-      "Les clients ne peuvent jamais reserver une table qui n'est pas reellement disponible — les blocages Redis la verrouillent avant confirmation.",
+      "Les clients ne peuvent jamais réserver une table qui n'est pas réellement disponible — les blocages Redis la verrouillent avant confirmation.",
       "Votre salle voit le service complet du lendemain avant d'arriver.",
       "Vous payez 49,99 € par mois que vous serviez 500 ou 5 000 couverts."
     ],
-    trustedBadge: "Produit recent — faits verifies",
+    trustedBadge: "Produit récent — faits vérifiés",
     trustedTitle: "Ce qui est vrai aujourd'hui",
-    problemEyebrow: "Ca vous parle ?",
-    problemTitle: "L'ancienne methode de reservation vous coute plus que vous ne le pensez.",
+    problemEyebrow: "Ça vous parle ?",
+    problemTitle: "L'ancienne méthode de réservation vous coûte plus que vous ne le pensez.",
     problemItems: [
-      "Les reservations par telephone se perdent pendant un service charge. Les clients arrivent pour des reservations dont votre equipe n'a pas trace.",
-      "Votre plateforme de reservation facture 1,50 € par couvert. Vous accueillez 3 000 clients par mois. C'est 4 500 € perdus — chaque mois.",
-      "Un client reserve en ligne pour samedi a 20h. Un autre appelle et obtient la meme table. L'un repart en colere. Aucun des deux ne revient."
+      "Les réservations par téléphone se perdent pendant un service charge. Les clients arrivent pour des réservations dont votre équipe n'a pas trace.",
+      "Votre plateforme de réservation facture 1,50 € par couvert. Vous accueillez 3 000 clients par mois. C'est 4 500 € perdus — chaque mois.",
+      "Un client réserve en ligne pour samedi à 20h. Un autre appelle et obtient la même table. L'un repart en colère. Aucun des deux ne revient."
     ],
     benefitEyebrow: "Comment fonctionne Mesaro",
-    benefitTitle: "Chaque reservation confirmee avant qu'elle n'atteigne votre equipe.",
+    benefitTitle: "Chaque réservation confirmée avant qu'elle n'atteigne votre équipe.",
     benefits: [
       {
-        title: "Aucune reservation ne peut passer a la trappe",
-        body: "Quand un client commence a reserver en ligne, Mesaro place immediatement un blocage temporaire sur cette table. Aucune autre reservation ne peut prendre ce creneau. Si le client ne confirme pas, le blocage se libere automatiquement. Sans suivi manuel. Sans conflit."
+        title: "Aucune réservation ne peut passer à la trappe",
+        body: "Quand un client commence à réserver en ligne, Mesaro place immédiatement un blocage temporaire sur cette table. Aucune autre réservation ne peut prendre ce créneau. Si le client ne confirme pas, le blocage se libère automatiquement. Sans suivi manuel. Sans conflit."
       },
       {
-        title: "Votre equipe sait exactement ce qui arrive",
-        body: "La vue chronologique montre chaque table, chaque service, chaque reservation — mise a jour au chargement. Votre responsable sait avant le service quelles tables sont serrees. Votre salle n'a pas besoin d'appeler pour savoir ce qui est reserve a 19h30."
+        title: "Votre équipe sait exactement ce qui arrive",
+        body: "La vue chronologique montre chaque table, chaque service, chaque réservation — mise à jour au chargement. Votre responsable sait avant le service quelles tables sont serrées. Votre salle n'a pas besoin d'appeler pour savoir ce qui est réservé à 19h30."
       },
       {
         title: "Une seule plateforme. Pas de marketplace.",
-        body: "Vos clients reservent via votre propre URL ou votre propre widget sur votre site. Ils ne voient pas vos concurrents. Vous ne partagez pas les donnees clients avec une plateforme. La relation reste entre vous et vos clients."
+        body: "Vos clients réservent via votre propre URL ou votre propre widget sur votre site. Ils ne voient pas vos concurrents. Vous ne partagez pas les données clients avec une plateforme. La relation reste entre vous et vos clients."
       }
     ],
     featureSectionEyebrow: "Ce qui est inclus",
-    featureSectionTitle: "Tout ce qu'un restaurant necessite. Rien de superflu.",
-    featureSectionLead: "Un seul forfait couvre toute votre exploitation — pas de niveaux de fonctionnalites, pas de prix par siege.",
+    featureSectionTitle: "Tout ce qu'un restaurant nécessite. Rien de superflu.",
+    featureSectionLead: "Un seul forfait couvre toute votre exploitation — pas de niveaux de fonctionnalités, pas de prix par siège.",
     features: [
-      { title: "Disponibilite en temps reel", description: "Les creneaux se mettent a jour des qu'une reservation arrive ou qu'un blocage expire. Les clients voient toujours ce qui est vraiment disponible." },
-      { title: "Widget de reservation integrable", description: "Un seul iframe sur votre site. Les clients reservent sans quitter votre domaine, sans etre redirige vers une marketplace. Installation en deux minutes." },
-      { title: "Gestion des services et horaires", description: "Definissez des services par jour. Bloquez fermetures et jours feries. Mesaro n'affiche que les creneaux reservables qui correspondent a vos vraies heures d'ouverture." },
-      { title: "Acces du personnel par role", description: "Proprietaires, managers et personnel de salle voient exactement ce dont ils ont besoin. Aucune configuration necessaire au-dela de l'attribution du role." },
-      { title: "Multi-etablissements sous un seul compte", description: "Gerez tous vos restaurants depuis un compte. Chaque etablissement est separe ; vous voyez la vue d'ensemble." },
-      { title: "Journal d'audit complet", description: "Chaque modification de reservation — creation, edition, annulation — est enregistree avec horodatage et nom du membre du personnel." }
+      { title: "Disponibilité en temps réel", description: "Les créneaux se mettent à jour dès qu'une réservation arrive ou qu'un blocage expire. Les clients voient toujours ce qui est vraiment disponible." },
+      { title: "Widget de réservation intégrable", description: "Un seul iframe sur votre site. Les clients réservent sans quitter votre domaine, sans être redirige vers une marketplace. Installation en deux minutes." },
+      { title: "Gestion des services et horaires", description: "Définissez des services par jour. Bloquez fermetures et jours fériés. Mesaro n'affiche que les créneaux réservables qui correspondent à vos vraies heures d'ouverture." },
+      { title: "Accès du personnel par rôle", description: "Propriétaires, managers et personnel de salle voient exactement ce dont ils ont besoin. Aucune configuration nécessaire au-delà de l'attribution du rôle." },
+      { title: "Multi-établissements sous un seul compte", description: "Gérez tous vos restaurants depuis un compte. Chaque établissement est séparé ; vous voyez la vue d'ensemble." },
+      { title: "Journal d'audit complet", description: "Chaque modification de réservation — création, édition, annulation — est enregistrée avec horodatage et nom du membre du personnel." }
     ],
     pricingTeaserTitle: "Un seul forfait. Aucune surprise.",
-    pricingTeaserBody: "49,99 € par restaurant et par mois. Couvre chaque table, chaque reservation, chaque membre du personnel. Aucune commission par couvert. Aucun engagement annuel.",
+    pricingTeaserBody: "49,99 € par restaurant et par mois. Couvre chaque table, chaque réservation, chaque membre du personnel. Aucune commission par couvert. Aucun engagement annuel.",
     pricingTeaserLink: "Voir ce qui est inclus →",
     faqTitle: "Avant de commencer",
     faqLead: "Les questions que les exploitants posent en premier.",
@@ -321,141 +321,141 @@ const COPY: Record<SupportedLocale, Copy> = {
     faqItems: [
       {
         question: "Est-ce fiable pour un samedi soir complet ?",
-        answer: "Oui. Mesaro utilise des blocages de tables en temps reel via Redis — deux clients ne peuvent pas reserver le meme creneau simultanement. Le blocage se convertit en reservation confirmee ou se libere automatiquement. C'est le coeur du fonctionnement du systeme."
+        answer: "Oui. Mesaro utilise des blocages de tables en temps réel via Redis — deux clients ne peuvent pas réserver le même créneau simultanément. Le blocage se convertit en réservation confirmée ou se libère automatiquement. C'est le cœur du fonctionnement du système."
       },
       {
         question: "Mon personnel de salle peut-il utiliser ceci sans formation ?",
-        answer: "La plupart des employes sont a l'aise en 10 minutes. L'acces par role signifie qu'ils ne voient que les parties du systeme pertinentes pour leur service."
+        answer: "La plupart des employés sont à l'aise en 10 minutes. L'accès par rôle signifie qu'ils ne voient que les parties du système pertinentes pour leur service."
       },
       {
-        question: "Que devient mes donnees si je resilie ?",
+        question: "Que devient mes données si je résilie ?",
         answer: GUEST_RETENTION_SUMMARY.fr
       },
       {
-        question: "Mesaro remplace-t-il les reservations par telephone ?",
-        answer: "Il gere les reservations en ligne automatiquement. Le personnel peut aussi creer des reservations manuellement pour les appels telephoniques — elles apparaissent dans la meme chronologie."
+        question: "Mesaro remplace-t-il les réservations par téléphone ?",
+        answer: "Il gère les réservations en ligne automatiquement. Le personnel peut aussi créer des réservations manuellement pour les appels téléphoniques — elles apparaissent dans la même chronologie."
       }
     ],
-    finalTitle: "Votre prochain service commence sans conflit de reservation.",
+    finalTitle: "Votre prochain service commence sans conflit de réservation.",
     finalLead: "Essai gratuit de 14 jours. Sans carte bancaire. Sans contrat.",
-    walkthroughTitle: "Vous avez d'abord une question specifique ?",
-    walkthroughLead: "Nous repondons sous un jour ouvre. Pas de reponse automatique, pas de script de vente.",
+    walkthroughTitle: "Vous avez d'abord une question spécifique ?",
+    walkthroughLead: "Nous répondons sous un jour ouvré. Pas de réponse automatique, pas de script de vente.",
     trustItems: [
-      { title: "Essai 14 jours", body: "Acces complet pour tester Mesaro avec votre restaurant. Pas de carte requise." },
+      { title: "Essai 14 jours", body: "Accès complet pour tester Mesaro avec votre restaurant. Pas de carte requise." },
       { title: "49,99 € / mois", body: "Un forfait fixe par restaurant. Aucune commission par couvert." },
-      { title: "Votre URL de reservation", body: "Les clients reservent sur votre page ou widget — pas une marketplace." },
-      { title: "Support", body: "Nous repondons via le formulaire de contact sous un jour ouvre." }
+      { title: "Votre URL de réservation", body: "Les clients réservent sur votre page ou widget — pas une marketplace." },
+      { title: "Support", body: "Nous répondons via le formulaire de contact sous un jour ouvré." }
     ],
     marquee: [
-      "Blocages temps reel",
-      "URL de reservation",
+      "Blocages temps réel",
+      "URL de réservation",
       "Services",
       "Sans commission",
       "Widget",
       "Multi-sites",
       "Journal d'audit",
-      "Roles"
+      "Rôles"
     ],
     monthlyPrice: "49,99 € / mois"
   },
   es: {
-    metaTitle: "Software de Reservas para Restaurantes Sin Comision",
-    metaDescription: "Gestiona reservas, bloqueos de mesa y turnos en un solo lugar. Tarifa fija de 49,99 €/mes, sin comision por comensal, prueba gratuita de 14 dias.",
-    heroBadge: "Construido sobre mas de 10 anos de experiencia en hosteleria",
-    heroTitle: "Tu recepcion deja de atender llamadas de reserva a las 19h. Mesaro no.",
-    heroLead: "Reservas, bloqueos de mesa y planificacion de turnos — gestionados en un solo lugar, disponibles las 24 horas, por una tarifa fija de 49,99 € al mes sin comision por comensal.",
-    heroTrustLine: "Sin tarjeta de credito. Sin contrato. Cancelacion en cualquier momento.",
+    metaTitle: "Software de Reservas para Restaurantes Sin Comisión",
+    metaDescription: "Gestiona reservas, bloqueos de mesa y turnos en un solo lugar. Tarifa fija de 49,99 €/mes, sin comisión por comensal, prueba gratuita de 14 días.",
+    heroBadge: "Construido sobre más de 10 años de experiencia en hostelería",
+    heroTitle: "Tu recepción deja de atender llamadas de reserva a las 19h. Mesaro no.",
+    heroLead: "Reservas, bloqueos de mesa y planificación de turnos — gestionados en un solo lugar, disponibles las 24 horas, por una tarifa fija de 49,99 € al mes sin comisión por comensal.",
+    heroTrustLine: "Sin tarjeta de crédito. Sin contrato. Cancelación en cualquier momento.",
     heroBullets: [
-      "14 dias de prueba gratuita, sin tarjeta",
+      "14 días de prueba gratuita, sin tarjeta",
       "Los clientes reservan en tu propia URL o widget",
       "Bloqueos de mesa en tiempo real — sin dobles reservas",
-      "Gestion de turnos y horarios de apertura",
+      "Gestión de turnos y horarios de apertura",
       "Acceso por roles para todo tu equipo"
     ],
     sideTitle: "Que cambia cuando cambias a Mesaro",
     sideBullets: [
-      "Los clientes nunca pueden reservar una mesa que no esta disponible — los bloqueos Redis la aseguran antes de la confirmacion.",
-      "Tu sala ve el servicio completo del dia siguiente antes de llegar.",
+      "Los clientes nunca pueden reservar una mesa que no está disponible — los bloqueos Redis la aseguran antes de la confirmación.",
+      "Tu sala ve el servicio completo del día siguiente antes de llegar.",
       "Pagas 49,99 € al mes tanto si atiendes 500 como 5.000 comensales."
     ],
     trustedBadge: "Producto nuevo — hechos honestos",
     trustedTitle: "Lo que es cierto hoy",
     problemEyebrow: "¿Te suena familiar?",
-    problemTitle: "La antigua forma de tomar reservas te cuesta mas de lo que crees.",
+    problemTitle: "La antigua forma de tomar reservas te cuesta más de lo que crees.",
     problemItems: [
-      "Las reservas telefonicas se pierden durante un servicio de cena ocupado. Los clientes llegan para reservas de las que tu equipo no tiene registro.",
+      "Las reservas telefónicas se pierden durante un servicio de cena ocupado. Los clientes llegan para reservas de las que tu equipo no tiene registro.",
       "Tu plataforma de reservas cobra 1,50 € por comensal. Atiendes 3.000 clientes al mes. Son 4.500 € perdidos — cada mes.",
-      "Un cliente reserva en linea para el sabado a las 20h. Otro llama y consigue la misma mesa. Uno se va enfadado. Ninguno vuelve."
+      "Un cliente reserva en línea para el sábado a las 20h. Otro llama y consigue la misma mesa. Uno se va enfadado. Ninguno vuelve."
     ],
-    benefitEyebrow: "Como funciona Mesaro",
+    benefitEyebrow: "Cómo funciona Mesaro",
     benefitTitle: "Cada reserva confirmada antes de llegar a tu equipo.",
     benefits: [
       {
         title: "Ninguna reserva puede escaparse",
-        body: "Cuando un cliente empieza a reservar en linea, Mesaro coloca inmediatamente un bloqueo temporal en esa mesa. Ninguna otra reserva puede reclamar ese hueco. Si el cliente no confirma, el bloqueo se libera automaticamente. Sin seguimiento manual. Sin conflictos."
+        body: "Cuando un cliente empieza a reservar en línea, Mesaro coloca inmediatamente un bloqueo temporal en esa mesa. Ninguna otra reserva puede reclamar ese hueco. Si el cliente no confirma, el bloqueo se libera automáticamente. Sin seguimiento manual. Sin conflictos."
       },
       {
         title: "Tu equipo sabe exactamente lo que viene",
-        body: "La vista de cronograma de servicio muestra cada mesa, cada turno, cada reserva — actualizada al cargar. Tu responsable sabe antes del servicio que mesas estan ajustadas. Tu sala no necesita llamar para saber que esta reservado a las 19:30."
+        body: "La vista de cronograma de servicio muestra cada mesa, cada turno, cada reserva — actualizada al cargar. Tu responsable sabe antes del servicio que mesas están ajustadas. Tu sala no necesita llamar para saber que está reservado a las 19:30."
       },
       {
         title: "Una plataforma. Sin marketplace.",
-        body: "Tus clientes reservan a traves de tu propia URL o tu propio widget en tu web. No ven a tus competidores. No compartes datos de clientes con una plataforma. La relacion queda entre tu y tus clientes."
+        body: "Tus clientes reservan a través de tu propia URL o tu propio widget en tu web. No ven a tus competidores. No compartes datos de clientes con una plataforma. La relación queda entre tu y tus clientes."
       }
     ],
-    featureSectionEyebrow: "Que esta incluido",
-    featureSectionTitle: "Todo lo que un restaurante necesita. Nada mas.",
-    featureSectionLead: "Un solo plan cubre toda tu operacion — sin niveles de funciones, sin precio por asiento.",
+    featureSectionEyebrow: "Qué está incluido",
+    featureSectionTitle: "Todo lo que un restaurante necesita. Nada más.",
+    featureSectionLead: "Un solo plan cubre toda tu operación — sin niveles de funciones, sin precio por asiento.",
     features: [
-      { title: "Disponibilidad en tiempo real", description: "Los huecos se actualizan en el momento en que llega una reserva o expira un bloqueo. Los clientes siempre ven lo que realmente esta disponible." },
-      { title: "Widget de reserva integrable", description: "Un solo iframe en tu web. Los clientes reservan sin salir de tu dominio, sin ser redirigidos a un marketplace. Instalacion en dos minutos." },
-      { title: "Gestion de turnos y horarios", description: "Define turnos por dia y servicio. Bloquea cierres y festivos. Mesaro solo muestra huecos reservables que coincidan con tus horarios reales de apertura." },
-      { title: "Acceso del personal por roles", description: "Propietarios, gestores y personal de sala ven exactamente lo que necesitan. Sin configuracion adicional mas alla de asignar el rol al invitar." },
+      { title: "Disponibilidad en tiempo real", description: "Los huecos se actualizan en el momento en que llega una reserva o expira un bloqueo. Los clientes siempre ven lo que realmente está disponible." },
+      { title: "Widget de reserva integrable", description: "Un solo iframe en tu web. Los clientes reservan sin salir de tu dominio, sin ser redirigidos a un marketplace. Instalación en dos minutos." },
+      { title: "Gestión de turnos y horarios", description: "Define turnos por día y servicio. Bloquea cierres y festivos. Mesaro solo muestra huecos reservables que coincidan con tus horarios reales de apertura." },
+      { title: "Acceso del personal por roles", description: "Propietarios, gestores y personal de sala ven exactamente lo que necesitan. Sin configuración adicional más allá de asignar el rol al invitar." },
       { title: "Multi-local bajo un solo acceso", description: "Gestiona todos tus restaurantes desde una cuenta. Cada local es independiente; tu ves el panorama completo." },
-      { title: "Registro de auditoria completo", description: "Cada cambio en una reserva — creacion, edicion, cancelacion — queda registrado con marca de tiempo y nombre del empleado." }
+      { title: "Registro de auditoría completo", description: "Cada cambio en una reserva — creación, edición, cancelación — queda registrado con marca de tiempo y nombre del empleado." }
     ],
     pricingTeaserTitle: "Un plan. Sin sorpresas.",
-    pricingTeaserBody: "49,99 € por restaurante al mes. Cubre cada mesa, cada reserva, cada empleado. Sin comision por comensal. Sin compromiso anual.",
-    pricingTeaserLink: "Ver que esta incluido →",
+    pricingTeaserBody: "49,99 € por restaurante al mes. Cubre cada mesa, cada reserva, cada empleado. Sin comisión por comensal. Sin compromiso anual.",
+    pricingTeaserLink: "Ver qué está incluido →",
     faqTitle: "Antes de empezar",
     faqLead: "Las preguntas que los operadores hacen primero.",
     viewAllFaq: "Ver todas las FAQs",
     faqItems: [
       {
-        question: "¿Es seguro para un sabado por la noche con el aforo completo?",
-        answer: "Si. Mesaro usa bloqueos de mesa en tiempo real respaldados por Redis — dos clientes no pueden reservar el mismo hueco simultaneamente. El bloqueo se convierte en reserva confirmada o se libera automaticamente. Este es el nucleo de como funciona el sistema."
+        question: "¿Es seguro para un sábado por la noche con el aforo completo?",
+        answer: "Sí. Mesaro usa bloqueos de mesa en tiempo real respaldados por Redis — dos clientes no pueden reservar el mismo hueco simultáneamente. El bloqueo se convierte en reserva confirmada o se libera automáticamente. Este es el núcleo de cómo funciona el sistema."
       },
       {
-        question: "¿Puede usar esto el personal de sala sin formacion?",
-        answer: "La mayoria del personal se siente comodo en 10 minutos. El acceso por roles significa que solo ven las partes del sistema relevantes para su turno."
+        question: "¿Puede usar esto el personal de sala sin formación?",
+        answer: "La mayoría del personal se siente cómodo en 10 minutos. El acceso por roles significa que solo ven las partes del sistema relevantes para su turno."
       },
       {
-        question: "¿Que pasa con mis datos si cancelo?",
+        question: "¿Qué pasa con mis datos si cancelo?",
         answer: GUEST_RETENTION_SUMMARY.es
       },
       {
-        question: "¿Mesaro reemplaza las reservas telefonicas?",
-        answer: "Gestiona las reservas en linea automaticamente. El personal tambien puede crear reservas manualmente para llamadas telefonicas — aparecen en el mismo cronograma."
+        question: "¿Mesaro reemplaza las reservas telefónicas?",
+        answer: "Gestiona las reservas en línea automáticamente. El personal también puede crear reservas manualmente para llamadas telefónicas — aparecen en el mismo cronograma."
       }
     ],
-    finalTitle: "Tu proximo servicio empieza sin conflicto de reservas.",
-    finalLead: "14 dias de prueba gratuita. Sin tarjeta de credito. Sin contratos.",
-    walkthroughTitle: "¿Tienes primero una pregunta especifica?",
-    walkthroughLead: "Respondemos en un dia laborable. Sin respuestas automaticas, sin guiones de ventas.",
+    finalTitle: "Tu próximo servicio empieza sin conflicto de reservas.",
+    finalLead: "14 días de prueba gratuita. Sin tarjeta de crédito. Sin contratos.",
+    walkthroughTitle: "¿Tienes primero una pregunta específica?",
+    walkthroughLead: "Respondemos en un día laborable. Sin respuestas automáticas, sin guiones de ventas.",
     trustItems: [
-      { title: "Prueba 14 dias", body: "Acceso completo para probar Mesaro con tu restaurante. Sin tarjeta de credito." },
-      { title: "49,99 € / mes", body: "Una tarifa fija por restaurante. Sin comision por comensal." },
-      { title: "Tu URL de reservas", body: "Los clientes reservan en tu pagina o widget — no en un marketplace." },
-      { title: "Soporte", body: "Respondemos por el formulario de contacto en un dia laborable." }
+      { title: "Prueba 14 días", body: "Acceso completo para probar Mesaro con tu restaurante. Sin tarjeta de crédito." },
+      { title: "49,99 € / mes", body: "Una tarifa fija por restaurante. Sin comisión por comensal." },
+      { title: "Tu URL de reservas", body: "Los clientes reservan en tu página o widget — no en un marketplace." },
+      { title: "Soporte", body: "Respondemos por el formulario de contacto en un día laborable." }
     ],
     marquee: [
       "Bloqueos en tiempo real",
       "URL propia",
       "Turnos",
-      "Sin comision",
+      "Sin comisión",
       "Widget",
       "Multi-local",
-      "Auditoria",
+      "Auditoría",
       "Roles"
     ],
     monthlyPrice: "49,99 € / mes"
@@ -505,9 +505,9 @@ export function HomePage() {
             locale === "nl"
               ? "Sfeervolle restaurantdining room 's avonds"
               : locale === "fr"
-                ? "Salle de restaurant atmospherique le soir"
+                ? "Salle de restaurant atmosphérique le soir"
                 : locale === "es"
-                  ? "Comedor de restaurante atmosferico por la noche"
+                  ? "Comedor de restaurante atmosférico por la noche"
                   : "Atmospheric restaurant dining room at night"
           }
           className="absolute inset-0 h-full w-full object-cover"

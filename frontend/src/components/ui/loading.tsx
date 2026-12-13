@@ -90,7 +90,7 @@ const COPY = {
   fr: {
     loadingContent: "Chargement du contenu...",
     loading: "Chargement...",
-    loadingTableData: "Chargement des donnees du tableau...",
+    loadingTableData: "Chargement des données du tableau...",
     loadingForm: "Chargement du formulaire..."
   },
   es: {

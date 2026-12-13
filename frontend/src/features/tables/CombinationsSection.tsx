@@ -172,8 +172,8 @@ const COPY = {
     combinations: "Combinaisons",
     addCombination: "Ajouter une combinaison",
     unableToLoad: "Impossible de charger les combinaisons.",
-    retry: "Reessayer",
-    noCombinations: "Aucune combinaison de table configuree",
+    retry: "Réessayer",
+    noCombinations: "Aucune combinaison de table configurée",
     combineForLargeParties: "Combinez des tables pour les grands groupes.",
     addCombinationLower: "Ajouter une combinaison",
     guests: "clients",
@@ -183,14 +183,14 @@ const COPY = {
   },
   es: {
     combinations: "Combinaciones",
-    addCombination: "Agregar combinacion",
+    addCombination: "Agregar combinación",
     unableToLoad: "No se pueden cargar combinaciones.",
     retry: "Reintentar",
     noCombinations: "No hay combinaciones de mesas configuradas",
     combineForLargeParties: "Combina mesas para grupos grandes.",
-    addCombinationLower: "Agregar combinacion",
+    addCombinationLower: "Agregar combinación",
     guests: "personas",
-    actionsFor: "Acciones para combinacion",
+    actionsFor: "Acciones para combinación",
     edit: "Editar",
     delete: "Eliminar"
   }
