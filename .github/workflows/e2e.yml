@@ -84,6 +84,9 @@ jobs:
         env:
           SPRING_PROFILES_ACTIVE: dev
           SESSION_STORE_TYPE: none
+          # Playwright binds the dev server to 127.0.0.1, so the browser origin
+          # is not the localhost origin the default CORS list used to allow.
+          API_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173
           # The suite signs in from one address far more often than the
           # production auth window (10/minute) allows.
           RATE_LIMIT_ENABLED: "false"
