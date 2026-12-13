@@ -31,6 +31,7 @@ import { ReservationActions } from "@/features/reservations/components/Reservati
 import { WalkInDialog } from "@/features/reservations/components/WalkInDialog";
 import { useAuth, useSelectedRestaurantId, useUserRole } from "@/hooks/use-auth";
 import { useI18n } from "@/i18n";
+import { reservationStatusLabel } from "@/i18n/reservationStatus";
 import { showSuccess, showWarning } from "@/lib/toast";
 import { RestaurantContext } from "@/stores/restaurant-context";
 
@@ -341,8 +342,10 @@ export function DashboardPage() {
           <CardHeader className="space-y-2">
             <CardTitle>{wizardCopy.resumeBanner}</CardTitle>
             <CardDescription>
-              {onboarding.completedCount}/{onboarding.totalCount} required steps complete
-              {onboarding.nextStep ? ` — next: ${onboarding.nextStep.title}` : ""}.
+              {t("dashboard.requiredSteps")
+                .replace("{done}", String(onboarding.completedCount))
+                .replace("{total}", String(onboarding.totalCount))}
+              {onboarding.nextStep ? ` — ${t("dashboard.nextStep").replace("{title}", onboarding.nextStep.title)}` : ""}.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -418,7 +421,10 @@ export function DashboardPage() {
                         </div>
                         <p className="mt-2 text-xs text-muted-foreground">
                           {restaurant.currentShiftName && restaurant.currentShiftCovers !== null && restaurant.currentShiftMaxCovers !== null
-                            ? `Current shift: ${restaurant.currentShiftName} (${restaurant.currentShiftCovers}/${restaurant.currentShiftMaxCovers})`
+                            ? t("dashboard.currentShift")
+                                .replace("{name}", restaurant.currentShiftName ?? "")
+                                .replace("{covers}", String(restaurant.currentShiftCovers))
+                                .replace("{max}", String(restaurant.currentShiftMaxCovers))
                             : t("dashboard.noActiveShift")}
                         </p>
                         <div className="mt-3 flex justify-end">
@@ -562,7 +568,7 @@ export function DashboardPage() {
                       </div>
                       <Badge className={statusBadgeClasses(reservation.status)}>
                         <span className="sr-only">{t("common.status")}: </span>
-                        {reservation.status}
+                        {reservationStatusLabel(reservation.status, locale)}
                       </Badge>
                     </div>
                     <div className="mt-3 flex items-center justify-end gap-2">
@@ -628,7 +634,7 @@ export function DashboardPage() {
                       </div>
                       <Badge className={statusBadgeClasses(reservation.status)}>
                         <span className="sr-only">{t("common.status")}: </span>
-                        {reservation.status}
+                        {reservationStatusLabel(reservation.status, locale)}
                       </Badge>
                     </div>
                     <div className="mt-3 flex items-center justify-end gap-2">

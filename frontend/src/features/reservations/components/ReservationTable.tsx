@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useIsMobile } from "@/hooks/use-media-query";
 import { useI18n } from "@/i18n";
+import { reservationStatusLabel } from "@/i18n/reservationStatus";
 import { ReservationActions } from "@/features/reservations/components/ReservationActions";
 
 interface ReservationTableProps {
@@ -70,7 +71,7 @@ export function ReservationTable({
               </div>
               <Badge className={statusBadgeClasses(reservation.status)}>
                 <span className="sr-only">{copy.status}: </span>
-                {reservation.status}
+                {reservationStatusLabel(reservation.status, locale)}
               </Badge>
             </div>
             <div className="mt-2">
@@ -114,7 +115,7 @@ export function ReservationTable({
             <TableCell>
               <Badge className={statusBadgeClasses(reservation.status)}>
                 <span className="sr-only">{copy.status}: </span>
-                {reservation.status}
+                {reservationStatusLabel(reservation.status, locale)}
               </Badge>
             </TableCell>
             <TableCell className="text-right">

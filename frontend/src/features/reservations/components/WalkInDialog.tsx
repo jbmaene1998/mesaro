@@ -58,7 +58,7 @@ function roundUpToNextMinute(value: Date) {
 }
 
 export function WalkInDialog({ open, onOpenChange, onCreated }: WalkInDialogProps) {
-  const { locale } = useI18n();
+  const { locale, t } = useI18n();
   const copy = COPY[locale];
   const queryClient = useQueryClient();
   const selectedRestaurantId = useSelectedRestaurantId();
@@ -206,7 +206,7 @@ export function WalkInDialog({ open, onOpenChange, onCreated }: WalkInDialogProp
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-xl">
         <DialogHeader>
-          <DialogTitle>{copy.newWalkIn}</DialogTitle>
+          <DialogTitle>{t("dashboard.newWalkIn")}</DialogTitle>
           <DialogDescription>{copy.createAndSeat}</DialogDescription>
         </DialogHeader>
 
@@ -396,7 +396,6 @@ const COPY = {
     walkInGuest: "Walk-in Guest",
     assigned: "assigned",
     walkInSeatedAt: "Walk-in seated at Table",
-    newWalkIn: "New Walk-in",
     createAndSeat: "Create and seat a walk-in reservation immediately.",
     partySize: "Party Size",
     decreasePartySize: "Decrease party size",
@@ -419,11 +418,10 @@ const COPY = {
     seatWalkIn: "Seat Walk-in"
   },
   nl: {
-    walkInGuest: "Walk-in gast",
+    walkInGuest: "Inloopgast",
     assigned: "toegewezen",
-    walkInSeatedAt: "Walk-in geplaatst aan tafel",
-    newWalkIn: "Nieuwe walk-in",
-    createAndSeat: "Maak een walk-in reservering aan en plaats direct.",
+    walkInSeatedAt: "Inloop geplaatst aan tafel",
+    createAndSeat: "Maak een inloopreservering aan en plaats direct.",
     partySize: "Groepsgrootte",
     decreasePartySize: "Verlaag groepsgrootte",
     increasePartySize: "Verhoog groepsgrootte",
@@ -442,14 +440,13 @@ const COPY = {
     notesOptional: "Notities (optioneel)",
     specialRequests: "Speciale verzoeken",
     cancel: "Annuleren",
-    seatWalkIn: "Plaats walk-in"
+    seatWalkIn: "Plaats inloop"
   },
   fr: {
-    walkInGuest: "Client walk-in",
+    walkInGuest: "Client sans réservation",
     assigned: "assignee",
-    walkInSeatedAt: "Walk-in installe a la table",
-    newWalkIn: "Nouveau walk-in",
-    createAndSeat: "Creez et placez immediatement une reservation walk-in.",
+    walkInSeatedAt: "Client sans réservation installé à la table",
+    createAndSeat: "Créez et installez immédiatement un client sans réservation.",
     partySize: "Taille du groupe",
     decreasePartySize: "Reduire la taille du groupe",
     increasePartySize: "Augmenter la taille du groupe",
@@ -468,14 +465,13 @@ const COPY = {
     notesOptional: "Notes (optionnel)",
     specialRequests: "Demandes speciales",
     cancel: "Annuler",
-    seatWalkIn: "Placer le walk-in"
+    seatWalkIn: "Installer sans réservation"
   },
   es: {
-    walkInGuest: "Cliente walk-in",
+    walkInGuest: "Cliente sin reserva",
     assigned: "asignada",
-    walkInSeatedAt: "Walk-in sentado en mesa",
-    newWalkIn: "Nuevo walk-in",
-    createAndSeat: "Crea y sienta una reserva walk-in de inmediato.",
+    walkInSeatedAt: "Cliente sin reserva sentado en la mesa",
+    createAndSeat: "Crea y sienta de inmediato a un cliente sin reserva.",
     partySize: "Tamano del grupo",
     decreasePartySize: "Disminuir tamano del grupo",
     increasePartySize: "Aumentar tamano del grupo",
@@ -494,6 +490,6 @@ const COPY = {
     notesOptional: "Notas (opcional)",
     specialRequests: "Solicitudes especiales",
     cancel: "Cancelar",
-    seatWalkIn: "Sentar walk-in"
+    seatWalkIn: "Sentar sin reserva"
   }
 } as const;
