@@ -129,7 +129,7 @@ STAFF cancel/switch + STAFF self-vacation create aligned with doctrine.
 
 ### P2 — Outbox incomplete
 
-`OutboxWorker`: `ReservationConfirmed` sends email; some other types still log-only; dead-letter after 3 with **no replay API**.
+`OutboxWorker`: `ReservationConfirmed` sends email. Unknown types log `OUTBOX_UNKNOWN_EVENT` and are marked processed. Failures retry with exponential backoff (about 1 minute, doubling to a 4-hour cap, ±20% jitter, 10 attempts, ~8 hours) and then log `OUTBOX_DEAD_LETTER`. A worker holds `FOR UPDATE SKIP LOCKED` for the send. No replay API.
 
 ### P2 — Token denylist fail-open
 

@@ -179,7 +179,7 @@ Guest booking still allowed if `bookingEnabled` when subscription dead.
 | Job | Entry | Status |
 |-----|-------|--------|
 | Hold expiry | `HoldExpiryScheduler` → cleanup + audit; outbox `HoldExpired` log-only | Cleanup Complete; outbox Stub |
-| Outbox worker | `OutboxWorker` every ~5s | **Partial** — only `ReservationConfirmed` sends email |
+| Outbox worker | `OutboxWorker` every ~5s | **Partial** — `ReservationConfirmed` sends email; failures back off for hours, then `OUTBOX_DEAD_LETTER` |
 | Reservation reminders | cron ~120 min before | Complete |
 | GDPR retention / purge | crons; soft-delete `DELETE /api/auth/current-user` (password + `DELETE` confirm; cancels Stripe; cleans SSA/vacations) | Complete (if enabled) |
 | Staff invite cleanup | hourly | Complete |
