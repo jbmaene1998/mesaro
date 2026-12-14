@@ -26,6 +26,21 @@ describe("buildRoleWalkthroughSteps", () => {
     expect(steps.some((step) => step.id === "owner-settings")).toBe(false);
   });
 
+  it("uses the product terms Walk-in and No-show in English", () => {
+    for (const role of ["STAFF", "MANAGER", "OWNER"] as const) {
+      const steps = buildRoleWalkthroughSteps({ role, locale: "en", onboardingIncomplete: true });
+      const text = steps.flatMap((step) => [step.title, step.body, ...step.bullets]).join("\n");
+      expect(text, role).not.toMatch(/(^|\s)walk-in/);
+      expect(text, role).not.toMatch(/(^|\s)no-show/);
+    }
+
+    const staff = buildRoleWalkthroughSteps({ role: "STAFF", locale: "en" })
+      .flatMap((step) => [step.title, step.body, ...step.bullets])
+      .join("\n");
+    expect(staff).toMatch(/Walk-in/);
+    expect(staff).toMatch(/No-show/);
+  });
+
   it("adds owner settings and optional finish-setup", () => {
     const ready = buildRoleWalkthroughSteps({ role: "OWNER", locale: "en" });
     expect(ready.some((step) => step.id === "owner-settings")).toBe(true);

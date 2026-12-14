@@ -285,6 +285,23 @@ app:
   billing:
     # Daily cron: expire overdue in-app trials and send 3-day reminder emails
     expiry-check-cron: ${BILLING_EXPIRY_CHECK_CRON:0 0 6 * * *}
+    # false (default): €49.99 excludes VAT. Spain pays €60.49. Reverse charge pays €49.99.
+    # true: €49.99 is the Spanish gross (€41.31 + €8.68 IVA).
+    price-includes-vat: ${PRICE_INCLUDES_VAT:false}
+    # true (default): signup requires a VIES-valid VAT number for EU customers outside Spain
+    # (including BE/NL/LU/FR) and a checksum-valid NIF/CIF for Spain. VIES downtime blocks signup.
+    # false: signup is not blocked for a missing or unchecked tax id.
+    require-eu-vat-number: ${REQUIRE_EU_VAT_NUMBER:true}
+    vies-enabled: ${VIES_ENABLED:true}
+    vies-url: ${VIES_CHECK_URL:https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number}
+    seller:
+      legal-name: ${AGASARI_SELLER_LEGAL_NAME:Agasari}
+      # Placeholder until the seller is registered. Not a real NIF.
+      nif: ${AGASARI_SELLER_NIF:ES-NIF-NOT-SET}
+      address-line: ${AGASARI_SELLER_ADDRESS:Calle Ejemplo 1}
+      city: ${AGASARI_SELLER_CITY:Malaga}
+      postal-code: ${AGASARI_SELLER_POSTAL_CODE:29001}
+      country: ES
 
   # ---------------------------------------------------------------------------
   # Stripe Configuration

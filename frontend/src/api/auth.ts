@@ -17,6 +17,8 @@ export interface RegisterPayload {
   password: string;
   ownerName?: string;
   ownerPhone?: string;
+  billingCountry?: string;
+  vatNumber?: string;
 }
 
 interface ResetPasswordPayload {

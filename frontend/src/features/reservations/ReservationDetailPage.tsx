@@ -34,6 +34,7 @@ import {
   canSwitchTables as canSwitchTablesLifecycle
 } from "@/features/reservations/lifecycle";
 import { useI18n } from "@/i18n";
+import { reservationStatusLabel } from "@/i18n/reservationStatus";
 import { showApiError, showSuccess } from "@/lib/toast";
 
 function statusBadgeClasses(status: Reservation["status"]) {
@@ -104,7 +105,7 @@ export function ReservationDetailPage() {
     nl: {
       updated: "Reservering bijgewerkt",
       markedCompleted: "afgerond",
-      markedNoShow: "no-show",
+      markedNoShow: "niet verschenen",
       guest: "Gast",
       loadError: "Kan reserveringsdetails niet laden.",
       retry: "Opnieuw",
@@ -113,7 +114,7 @@ export function ReservationDetailPage() {
       back: "Terug naar reserveringen",
       status: "Status",
       seat: "Plaatsen",
-      noShow: "No-show",
+      noShow: "Niet verschenen",
       complete: "Voltooien",
       cancel: "Annuleren",
       guestInfo: "Gastinformatie",
@@ -135,21 +136,21 @@ export function ReservationDetailPage() {
       notes: "Notities",
       editNotes: "Notities bewerken",
       seatGuest: "Gast plaatsen",
-      markNoShow: "Markeer no-show",
+      markNoShow: "Markeer als niet verschenen",
       markCompleted: "Markeer afgerond",
       metadata: "Boekingsmetadata",
       createdAt: "Aangemaakt op",
       code: "Bevestigingscode",
       reservationId: "Reserverings-ID",
       markCompletedTitle: "Markeer afgerond",
-      markNoShowTitle: "Markeer no-show",
+      markNoShowTitle: "Markeer als niet verschenen",
       confirm: "Bevestigen",
       switchTable: "Tafel wisselen"
     },
     fr: {
       updated: "Reservation mise a jour",
-      markedCompleted: "terminee",
-      markedNoShow: "no-show",
+      markedCompleted: "terminée",
+      markedNoShow: "non-présentation",
       guest: "Client",
       loadError: "Impossible de charger les details de reservation.",
       retry: "Reessayer",
@@ -158,7 +159,7 @@ export function ReservationDetailPage() {
       back: "Retour aux reservations",
       status: "Statut",
       seat: "Placer",
-      noShow: "No-show",
+      noShow: "Non-présentation",
       complete: "Terminer",
       cancel: "Annuler",
       guestInfo: "Informations client",
@@ -180,21 +181,21 @@ export function ReservationDetailPage() {
       notes: "Notes",
       editNotes: "Modifier les notes",
       seatGuest: "Placer le client",
-      markNoShow: "Marquer no-show",
-      markCompleted: "Marquer terminee",
+      markNoShow: "Marquer non-présentation",
+      markCompleted: "Marquer terminée",
       metadata: "Metadonnees de reservation",
       createdAt: "Cree le",
       code: "Code de confirmation",
       reservationId: "ID reservation",
-      markCompletedTitle: "Marquer terminee",
-      markNoShowTitle: "Marquer no-show",
+      markCompletedTitle: "Marquer terminée",
+      markNoShowTitle: "Marquer non-présentation",
       confirm: "Confirmer",
       switchTable: "Changer de table"
     },
     es: {
       updated: "Reserva actualizada",
       markedCompleted: "completada",
-      markedNoShow: "no-show",
+      markedNoShow: "inasistencia",
       guest: "Cliente",
       loadError: "No se pueden cargar los detalles de la reserva.",
       retry: "Reintentar",
@@ -203,7 +204,7 @@ export function ReservationDetailPage() {
       back: "Volver a reservas",
       status: "Estado",
       seat: "Sentar",
-      noShow: "No-show",
+      noShow: "Inasistencia",
       complete: "Completar",
       cancel: "Cancelar",
       guestInfo: "Informacion del cliente",
@@ -225,14 +226,14 @@ export function ReservationDetailPage() {
       notes: "Notas",
       editNotes: "Editar notas",
       seatGuest: "Sentar cliente",
-      markNoShow: "Marcar no-show",
+      markNoShow: "Marcar inasistencia",
       markCompleted: "Marcar completada",
       metadata: "Metadatos de reserva",
       createdAt: "Creada el",
       code: "Codigo de confirmacion",
       reservationId: "ID de reserva",
       markCompletedTitle: "Marcar completada",
-      markNoShowTitle: "Marcar no-show",
+      markNoShowTitle: "Marcar inasistencia",
       confirm: "Confirmar",
       switchTable: "Cambiar mesa"
     }
@@ -365,7 +366,7 @@ export function ReservationDetailPage() {
             <h1 className="text-2xl font-semibold tracking-tight">{reservation.confirmationCode}</h1>
             <Badge className={statusBadgeClasses(reservation.status)}>
               <span className="sr-only">{copy.status}: </span>
-              {reservation.status}
+              {reservationStatusLabel(reservation.status, locale)}
             </Badge>
           </div>
         </div>
@@ -540,7 +541,7 @@ export function ReservationDetailPage() {
             <CardContent className="space-y-3">
               <Badge className={`${statusBadgeClasses(reservation.status)} text-sm`}>
                 <span className="sr-only">{copy.status}: </span>
-                {reservation.status}
+                {reservationStatusLabel(reservation.status, locale)}
               </Badge>
               <div className="flex flex-col gap-2">
                 {canUpdateStatus && canSeatReservation(reservation).allowed ? (

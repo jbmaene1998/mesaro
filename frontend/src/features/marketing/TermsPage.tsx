@@ -30,7 +30,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Subscription & billing",
         body: [
-          "Paid plans are billed per active restaurant at the published price (currently €49.99/month unless otherwise agreed). Trials, if offered, convert to paid only when you subscribe via Stripe.",
+          "Paid plans are billed per active restaurant at the published price (currently €49.99 excl. VAT/month unless otherwise agreed). Trials, if offered, convert to paid only when you subscribe via Stripe.",
           "You can cancel anytime; access continues until the end of the current billing period unless otherwise stated."
         ]
       },
@@ -171,7 +171,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "El servicio",
         body: [
-          "Mesaro ofrece software de reservas y operaciones de sala. Sin marketplace ni comision por comensal."
+          "Mesaro ofrece software de reservas y operaciones de sala. Sin marketplace ni comisión por comensal."
         ]
       },
       {
@@ -181,9 +181,9 @@ const COPY: Record<SupportedLocale, {
         ]
       },
       {
-        heading: "Suscripcion y facturacion",
+        heading: "Suscripción y facturación",
         body: [
-          "Facturacion por restaurante activo al precio publicado. Cancelacion en cualquier momento; acceso hasta fin de periodo."
+          "Facturación por restaurante activo al precio publicado. Cancelación en cualquier momento; acceso hasta fin de periodo."
         ]
       },
       {

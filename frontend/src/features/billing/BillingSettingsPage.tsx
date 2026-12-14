@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { billingApi, type BillingStatusResponse, type SubscriptionStatus } from '../../api/billing';
 import type { AppError } from '../../api/types';
+import { BillingTaxProfileSection } from '@/features/billing/BillingTaxProfileSection';
 import { stripeBillingRedirectUrl } from '@/features/billing/stripe-redirect';
 import { useAuth, useSelectedRestaurantId } from '../../hooks/use-auth';
 import { useI18n } from '@/i18n';
@@ -199,6 +200,8 @@ export default function BillingSettingsPage() {
           </div>
         </dl>
       </div>
+
+      <BillingTaxProfileSection restaurantId={restaurantId} />
 
       <div className="flex flex-col gap-3 sm:flex-row">
         {showSubscribeButton && (

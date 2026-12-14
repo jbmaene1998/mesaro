@@ -33,7 +33,7 @@ test.describe('Billing Settings Page', () => {
     });
 
     test('OWNER: renders Billing heading', async ({ page }) => {
-      await expect(page.getByRole('heading', { name: /billing/i })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Billing', exact: true })).toBeVisible();
     });
 
     test('OWNER: shows Subscribe button when on trial', async ({ page }) => {

@@ -1,6 +1,12 @@
 package com.mesaro.billing;
 
+import com.mesaro.billing.vat.BillingDocumentService;
+import com.mesaro.billing.vat.OwnerTaxProfileRequest;
+import com.mesaro.billing.vat.OwnerTaxProfileResponse;
+import com.mesaro.billing.vat.StripeTaxInstruction;
+import com.mesaro.billing.vat.VatProfileService;
 import com.stripe.exception.StripeException;
+import com.stripe.model.Charge;
 import com.stripe.model.Customer;
 import com.stripe.model.Invoice;
 import com.stripe.model.Subscription;
@@ -66,6 +72,8 @@ public class BillingService {
     private final OutboxService outboxService;
     private final JdbcTemplate jdbcTemplate;
     private final AuditService auditService;
+    private final VatProfileService vatProfileService;
+    private final BillingDocumentService billingDocuments;
 
     public BillingService(StripeService stripeService,
                           UserRestaurantRepository userRestaurantRepository,
@@ -73,7 +81,9 @@ public class BillingService {
                           EmailService emailService,
                           OutboxService outboxService,
                           JdbcTemplate jdbcTemplate,
-                          AuditService auditService) {
+                          AuditService auditService,
+                          VatProfileService vatProfileService,
+                          BillingDocumentService billingDocuments) {
         this.stripeService = stripeService;
         this.userRestaurantRepository = userRestaurantRepository;
         this.userAccountRepository = userAccountRepository;
@@ -81,6 +91,8 @@ public class BillingService {
         this.outboxService = outboxService;
         this.jdbcTemplate = jdbcTemplate;
         this.auditService = auditService;
+        this.vatProfileService = vatProfileService;
+        this.billingDocuments = billingDocuments;
     }
 
     // -------------------------------------------------------------------------
@@ -187,10 +199,11 @@ public class BillingService {
                     "subscription");
         }
         try {
-            String customerId = ensureStripeCustomer(owner, restaurant);
+            StripeTaxInstruction tax = vatProfileService.requireForCheckout(owner);
+            String customerId = ensureStripeCustomer(owner, restaurant, tax);
             long quantity = desiredSubscriptionQuantity(owner.getId());
             String idempotencyKey = "owner_checkout_" + owner.getId() + "_" + UUID.randomUUID();
-            Session session = stripeService.createCheckoutSession(customerId, quantity, idempotencyKey);
+            Session session = stripeService.createCheckoutSession(customerId, quantity, idempotencyKey, tax);
             log.info("Created owner checkout session {} for owner {} quantity={}",
                     session.getId(), owner.getId(), quantity);
             auditService.record(
@@ -560,6 +573,7 @@ public class BillingService {
         UserAccount owner = ownerOpt.get();
         applyCancellation(owner, subscription, Instant.now(), "customer.subscription.deleted",
                 AuditEventType.BILLING_SUBSCRIPTION_DELETED);
+        billingDocuments.creditUnpaidOnCancellation(owner.getId());
     }
 
     /**
@@ -608,6 +622,9 @@ public class BillingService {
         owner.setBillingStatus(SubscriptionStatus.PAST_DUE);
         applyPastDueTimestampTransition(owner, SubscriptionStatus.PAST_DUE, now);
         userAccountRepository.save(owner);
+        if (invoice.getId() != null && !invoice.getId().isBlank()) {
+            billingDocuments.recordFailedRenewal(owner, invoice.getId(), invoiceQuantity(invoice, owner));
+        }
         log.warn("Owner {} payment failed — billing_status set to PAST_DUE", owner.getId());
         auditService.record(
                 AuditEventType.BILLING_INVOICE_FAILED,
@@ -636,12 +653,90 @@ public class BillingService {
         }
 
         UserAccount owner = ownerOpt.get();
+        if (invoice.getId() != null && !invoice.getId().isBlank()) {
+            billingDocuments.issueSubscriptionInvoice(owner, invoice.getId(), invoiceQuantity(invoice, owner));
+            billingDocuments.markPaid(invoice.getId());
+        }
         String subscriptionId = invoice.getSubscription();
         String source = "invoice.payment_succeeded";
         if (invoice.getBillingReason() != null && !invoice.getBillingReason().isBlank()) {
             source = source + ":" + invoice.getBillingReason();
         }
         activatePaidOwner(owner, subscriptionId, source);
+    }
+
+    @Transactional
+    public void handleInvoiceFinalized(Invoice invoice) {
+        UserAccount owner = ownerForInvoice(invoice);
+        if (owner == null || invoice.getId() == null) {
+            return;
+        }
+        billingDocuments.issueSubscriptionInvoice(owner, invoice.getId(), invoiceQuantity(invoice, owner));
+    }
+
+    @Transactional
+    public void handleInvoiceVoided(Invoice invoice) {
+        UserAccount owner = ownerForInvoice(invoice);
+        if (owner == null || invoice.getId() == null) {
+            return;
+        }
+        billingDocuments.markVoided(owner, invoice.getId(), invoiceQuantity(invoice, owner));
+    }
+
+    public void handleInvoiceDeleted(Invoice invoice) {
+        billingDocuments.ignoreDeletedDraft(invoice == null ? null : invoice.getId());
+    }
+
+    /**
+     * Re-checks VIES and updates the Stripe customer before a renewal invoice is finalised.
+     * Manual tax rates only; Stripe Tax stays disabled.
+     */
+    @Transactional
+    public void handleInvoiceCreated(Invoice invoice) {
+        if (invoice == null || invoice.getBillingReason() == null
+                || !invoice.getBillingReason().startsWith("subscription")) {
+            return;
+        }
+        UserAccount owner = ownerForInvoice(invoice);
+        if (owner == null) {
+            return;
+        }
+        StripeTaxInstruction tax = vatProfileService.recheck(owner);
+        try {
+            if (owner.getStripeCustomerId() != null && !owner.getStripeCustomerId().isBlank()) {
+                stripeService.applyCustomerTax(owner.getStripeCustomerId(), tax);
+            }
+            if (owner.getStripeSubscriptionId() != null && !owner.getStripeSubscriptionId().isBlank()) {
+                stripeService.applySubscriptionTax(owner.getStripeSubscriptionId(), tax);
+            }
+            if (invoice.getId() != null && "draft".equals(invoice.getStatus())) {
+                stripeService.applyDraftInvoiceTax(invoice.getId(), tax);
+            }
+        } catch (StripeException e) {
+            throw new RuntimeException("Failed to apply VAT before the invoice was finalised", e);
+        }
+    }
+
+    @Transactional
+    public void handleChargeRefunded(Charge charge) {
+        if (charge == null || charge.getInvoice() == null || charge.getInvoice().isBlank()) {
+            return;
+        }
+        Long refunded = charge.getAmountRefunded();
+        if (refunded == null || refunded <= 0 || refunded > Integer.MAX_VALUE) {
+            return;
+        }
+        String key = "refund-" + (charge.getId() == null ? charge.getInvoice() : charge.getId()) + "-" + refunded;
+        billingDocuments.creditRefund(charge.getInvoice(), refunded.intValue(), key);
+    }
+
+    public OwnerTaxProfileResponse getTaxProfile(Restaurant restaurant) {
+        return vatProfileService.view(resolveOwnerForRestaurant(restaurant.getId()));
+    }
+
+    @Transactional
+    public OwnerTaxProfileResponse updateTaxProfile(Restaurant restaurant, OwnerTaxProfileRequest request) {
+        return vatProfileService.update(resolveOwnerForRestaurant(restaurant.getId()), request);
     }
 
     // -------------------------------------------------------------------------
@@ -754,6 +849,32 @@ public class BillingService {
     // Private helpers
     // -------------------------------------------------------------------------
 
+    private UserAccount ownerForInvoice(Invoice invoice) {
+        if (invoice == null || invoice.getCustomer() == null) {
+            return null;
+        }
+        return userAccountRepository.findByStripeCustomerId(invoice.getCustomer()).orElse(null);
+    }
+
+    private int invoiceQuantity(Invoice invoice, UserAccount owner) {
+        try {
+            if (invoice.getLines() != null && invoice.getLines().getData() != null) {
+                long sum = 0;
+                for (var line : invoice.getLines().getData()) {
+                    if (line.getQuantity() != null && line.getQuantity() > 0) {
+                        sum += line.getQuantity();
+                    }
+                }
+                if (sum >= 1 && sum <= Integer.MAX_VALUE) {
+                    return (int) sum;
+                }
+            }
+        } catch (RuntimeException ignored) {
+            log.debug("Invoice {} has no line quantities; using owner capacity", invoice.getId());
+        }
+        return Math.max(1, owner.getMaxRestaurants());
+    }
+
     private UserAccount resolveOwnerForRestaurant(Long restaurantId) {
         List<UserRestaurant> owners = userRestaurantRepository
                 .findByRestaurantIdAndRoleWithUser(restaurantId, RestaurantRole.OWNER);
@@ -763,8 +884,10 @@ public class BillingService {
         return owners.get(0).getUser();
     }
 
-    private String ensureStripeCustomer(UserAccount owner, Restaurant restaurant) throws StripeException {
+    private String ensureStripeCustomer(UserAccount owner, Restaurant restaurant, StripeTaxInstruction tax)
+            throws StripeException {
         if (owner.getStripeCustomerId() != null && !owner.getStripeCustomerId().isBlank()) {
+            stripeService.applyCustomerTax(owner.getStripeCustomerId(), tax);
             return owner.getStripeCustomerId();
         }
 
@@ -773,7 +896,7 @@ public class BillingService {
                 ? owner.getFullName()
                 : ownerEmail;
 
-        Customer customer = stripeService.createCustomer(ownerEmail, ownerName, restaurant.getId());
+        Customer customer = stripeService.createCustomer(ownerEmail, ownerName, restaurant.getId(), tax);
         owner.setStripeCustomerId(customer.getId());
         userAccountRepository.save(owner);
         log.info("Created Stripe customer {} for owner {}", customer.getId(), owner.getId());

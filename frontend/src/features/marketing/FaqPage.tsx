@@ -39,10 +39,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         id: "pricing",
         title: "Pricing & Billing",
         items: [
-          { question: "How much does Mesaro cost?", answer: "€49.99 per restaurant per month. That covers unlimited reservations, unlimited staff accounts, all features, and all support. There are no per-cover fees, no setup costs, and no annual commitment required." },
+          { question: "How much does Mesaro cost?", answer: "€49.99 excl. VAT per restaurant per month. That covers unlimited reservations, unlimited staff accounts, all features, and all support. There are no per-cover fees, no setup costs, and no annual commitment required." },
           { question: "Is there a free trial?", answer: "Yes. 14 days, fully functional, no credit card required at signup. You can set up your restaurant, configure your tables, and take real bookings during the trial. If you subscribe after the trial, your data carries over." },
           { question: "Do I need a credit card to start a trial?", answer: "No. You sign up with an email address and get 14 days of full access. You only enter payment details if you choose to subscribe at the end of the trial." },
-          { question: "What if I manage three restaurants?", answer: "One Stripe subscription covers your account. Quantity is the number of restaurants — three locations is €149.97/month (3 × €49.99). You manage all locations from one login." },
+          { question: "What if I manage three restaurants?", answer: "One Stripe subscription covers your account. Quantity is the number of restaurants — three locations is €149.97/month (3 × €49.99 excl. VAT). You manage all locations from one login." },
           { question: "Can I cancel at any time?", answer: "Yes. No contracts, no cancellation fees. Your subscription ends at the close of the current billing period when you cancel. Nothing is charged after that." },
           { question: "Are there discounts for annual billing or multiple locations?", answer: "Not at this time. All restaurants are billed monthly at the same flat rate. We keep pricing simple and predictable." }
         ]
@@ -86,7 +86,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         items: [
           { question: "Can I manage multiple restaurants from one account?", answer: "Yes. Mesaro supports multiple restaurants under a single login. Each restaurant has its own tables, shifts, staff, and reservations. You switch between them from the restaurant selector in the navigation." },
           { question: "Can a staff member work across multiple locations?", answer: "Yes. A staff member can belong to multiple restaurants. Each assignment has its own role — someone can be a manager at one location and a staff member at another." },
-          { question: "Is there a limit to how many restaurants I can add?", answer: "No hard limit. Increase your subscription quantity by one seat (€49.99/month) before adding each new location — billed on the same owner subscription." }
+          { question: "Is there a limit to how many restaurants I can add?", answer: "No hard limit. Increase your subscription quantity by one seat (€49.99 excl. VAT/month) before adding each new location — billed on the same owner subscription." }
         ]
       },
       {
@@ -145,10 +145,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         id: "prijzen",
         title: "Prijzen & Facturering",
         items: [
-          { question: "Wat kost Mesaro?", answer: "€49,99 per restaurant per maand. Dat dekt onbeperkte reserveringen, onbeperkte personeelsaccounts, alle functies en alle support. Geen commissies per couvert, geen installatiekosten en geen jaarlijkse verplichting." },
+          { question: "Wat kost Mesaro?", answer: "€49,99 excl. btw per restaurant per maand. Dat dekt onbeperkte reserveringen, onbeperkte personeelsaccounts, alle functies en alle support. Geen commissies per couvert, geen installatiekosten en geen jaarlijkse verplichting." },
           { question: "Is er een gratis proefperiode?", answer: "Ja. 14 dagen, volledig functioneel, geen creditcard nodig bij aanmelding. Je kunt je restaurant instellen en echte boekingen ontvangen tijdens de proefperiode." },
           { question: "Heb ik een creditcard nodig om de proefperiode te starten?", answer: "Nee. Je meldt je aan met een e-mailadres en krijgt 14 dagen volledige toegang. Je voert alleen betalingsgegevens in als je aan het einde van de proefperiode kiest voor een abonnement." },
-          { question: "Wat als ik drie restaurants beheer?", answer: "Eén Stripe-abonnement dekt je account. De quantity is het aantal restaurants — drie locaties is €149,97/maand (3 × €49,99), beheerd vanuit één login." },
+          { question: "Wat als ik drie restaurants beheer?", answer: "Eén Stripe-abonnement dekt je account. De quantity is het aantal restaurants — drie locaties is €149,97/maand (3 × €49,99 excl. btw), beheerd vanuit één login." },
           { question: "Kan ik op elk moment opzeggen?", answer: "Ja. Geen contract, geen opzegkosten. Je abonnement eindigt aan het einde van de lopende factuurperiode bij opzegging." },
           { question: "Zijn er kortingen voor jaarlijkse facturering of meerdere locaties?", answer: "Momenteel niet. Alle restaurants worden maandelijks gefactureerd tegen hetzelfde vaste tarief." }
         ]
@@ -189,7 +189,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         items: [
           { question: "Kan ik meerdere restaurants vanuit één account beheren?", answer: "Ja. Mesaro ondersteunt meerdere restaurants onder één login. Elk restaurant heeft zijn eigen tafels, shifts, personeel en reservaties." },
           { question: "Kan een personeelslid op meerdere locaties werken?", answer: "Ja. Een personeelslid kan bij meerdere restaurants horen. Elke toewijzing heeft een eigen rol." },
-          { question: "Is er een limiet aan het aantal restaurants dat ik kan toevoegen?", answer: "Geen vaste limiet. Elk restaurant wordt gefactureerd à €49,99/maand." }
+          { question: "Is er een limiet aan het aantal restaurants dat ik kan toevoegen?", answer: "Geen vaste limiet. Elk restaurant wordt gefactureerd à €49,99 excl. btw/maand." }
         ]
       },
       {
@@ -246,10 +246,10 @@ const COPY: Record<SupportedLocale, Copy> = {
         id: "tarifs",
         title: "Tarifs & Facturation",
         items: [
-          { question: "Combien coute Mesaro ?", answer: "49,99 € par restaurant et par mois. Cela couvre les reservations illimitees, les comptes du personnel illimites, toutes les fonctionnalites et tout le support. Aucune commission par couvert, aucun frais d'installation, aucun engagement annuel." },
+          { question: "Combien coute Mesaro ?", answer: "49,99 € HT par restaurant et par mois. Cela couvre les reservations illimitees, les comptes du personnel illimites, toutes les fonctionnalites et tout le support. Aucune commission par couvert, aucun frais d'installation, aucun engagement annuel." },
           { question: "Y a-t-il un essai gratuit ?", answer: "Oui. 14 jours, entierement fonctionnel, sans carte bancaire requise. Vous pouvez configurer votre restaurant et prendre de vraies reservations pendant l'essai." },
           { question: "Faut-il une carte bancaire pour commencer l'essai ?", answer: "Non. Vous vous inscrivez avec une adresse email et obtenez 14 jours d'acces complet." },
-          { question: "J'ai trois restaurants. Je paie trois fois ?", answer: "Oui — chaque restaurant est facture separement a 49,99 €/mois sous le meme compte. Total : 149,97 €/mois." },
+          { question: "J'ai trois restaurants. Je paie trois fois ?", answer: "Oui — chaque restaurant est facture separement a 49,99 € HT/mois sous le meme compte. Total : 149,97 €/mois." },
           { question: "Puis-je resilier a tout moment ?", answer: "Oui. Pas de contrat, pas de frais de resiliation. Votre abonnement se termine a la fin de la periode de facturation en cours." },
           { question: "Y a-t-il des remises pour la facturation annuelle ?", answer: "Pas pour l'instant. Tous les restaurants sont factures mensuellement au meme tarif fixe." }
         ]
@@ -290,7 +290,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         items: [
           { question: "Puis-je gerer plusieurs restaurants depuis un seul compte ?", answer: "Oui. Mesaro supporte plusieurs restaurants sous un seul compte. Chaque etablissement a ses propres tables, services, personnel et reservations." },
           { question: "Un employe peut-il travailler dans plusieurs etablissements ?", answer: "Oui. Un employe peut appartenir a plusieurs restaurants, avec un role propre dans chacun." },
-          { question: "Y a-t-il une limite au nombre de restaurants ?", answer: "Pas de limite fixe. Chaque restaurant est facture a 49,99 €/mois." }
+          { question: "Y a-t-il une limite au nombre de restaurants ?", answer: "Pas de limite fixe. Chaque restaurant est facture a 49,99 € HT/mois." }
         ]
       },
       {
@@ -345,14 +345,14 @@ const COPY: Record<SupportedLocale, Copy> = {
     categories: [
       {
         id: "precios",
-        title: "Precios & Facturacion",
+        title: "Precios y facturación",
         items: [
-          { question: "¿Cuanto cuesta Mesaro?", answer: "49,99 € por restaurante al mes. Cubre reservas ilimitadas, cuentas de personal ilimitadas, todas las funciones y todo el soporte. Sin comisiones por comensal, sin costes de instalacion, sin compromiso anual." },
+          { question: "¿Cuánto cuesta Mesaro?", answer: "49,99 € al mes por restaurante, IVA no incluido. Cubre reservas ilimitadas, cuentas de personal ilimitadas, todas las funciones y todo el soporte. Sin comisiones por comensal, sin costes de instalación, sin compromiso anual." },
           { question: "¿Hay una prueba gratuita?", answer: "Si. 14 dias, completamente funcional, sin tarjeta de credito al registrarse. Puedes configurar tu restaurante y recibir reservas reales durante la prueba." },
           { question: "¿Necesito una tarjeta de credito para empezar la prueba?", answer: "No. Te registras con un correo electronico y obtienes 14 dias de acceso completo." },
-          { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Si — cada restaurante se factura por separado a 49,99 €/mes bajo el mismo acceso. Total: 149,97 €/mes." },
-          { question: "¿Puedo cancelar en cualquier momento?", answer: "Si. Sin contratos, sin gastos de cancelacion. Tu suscripcion termina al final del periodo de facturacion actual." },
-          { question: "¿Hay descuentos por facturacion anual?", answer: "Por el momento no. Todos los restaurantes se facturan mensualmente a la misma tarifa plana." }
+          { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Si — cada restaurante se factura por separado a 49,99 € sin IVA/mes bajo el mismo acceso. Total: 149,97 €/mes." },
+          { question: "¿Puedo cancelar en cualquier momento?", answer: "Sí. Sin contratos, sin gastos de cancelación. Tu suscripción termina al final del periodo de facturación actual." },
+          { question: "¿Hay descuentos por facturación anual?", answer: "Por el momento no. Todos los restaurantes se facturan mensualmente a la misma tarifa plana." }
         ]
       },
       {
@@ -391,7 +391,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         items: [
           { question: "¿Puedo gestionar varios restaurantes desde una sola cuenta?", answer: "Si. Mesaro admite varios restaurantes bajo un mismo acceso. Cada local tiene sus propias mesas, turnos, personal y reservas." },
           { question: "¿Puede un empleado trabajar en varios locales?", answer: "Si. Un empleado puede pertenecer a varios restaurantes, con un rol propio en cada uno." },
-          { question: "¿Hay limite de restaurantes que puedo anadir?", answer: "Sin limite fijo. Cada restaurante se factura a 49,99 €/mes." }
+          { question: "¿Hay límite de restaurantes que puedo añadir?", answer: "Sin límite fijo. Cada restaurante se factura a 49,99 € sin IVA/mes." }
         ]
       },
       {
@@ -400,7 +400,7 @@ const COPY: Record<SupportedLocale, Copy> = {
         items: [
           { question: "¿Cuales son los roles del personal en Mesaro?", answer: "Tres roles: Propietario, Gestor y Personal. El propietario tiene acceso completo. El gestor administra reservas, turnos y personal. El personal ve sus turnos y las reservas del dia." },
           { question: "¿Como invito a un nuevo empleado?", answer: "Invitalo desde el asistente go-live o la pagina Personal. Abre el enlace del correo, elige contrasena si es nuevo, y ve un recorrido corto del floor. En menos de dos minutos." },
-          { question: "¿Puede un empleado ver los datos de facturacion?", answer: "No. La facturacion solo es visible para el rol de Propietario." }
+          { question: "¿Puede un empleado ver los datos de facturación?", answer: "No. La facturación solo es visible para el rol de Propietario." }
         ]
       },
       {

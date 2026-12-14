@@ -66,23 +66,23 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "staff-dashboard",
         category: "dashboard",
         title: "Dashboard is your floor view",
-        body: "Start every shift here. You’ll see who’s arriving, walk-ins, and which tables are free or occupied right now.",
+        body: "Start every shift here. You’ll see who’s arriving, Walk-ins, and which tables are free or occupied right now.",
         bullets: [
-          "Tonight’s reservation counts and no-shows",
+          "Tonight’s reservation counts and No-shows",
           "Live table strip: available, arriving soon, occupied",
-          "Quick actions for walk-ins when the door gets busy"
+          "Quick actions for Walk-ins when the door gets busy"
         ],
         href: "/dashboard"
       },
       {
         id: "staff-reservations",
         category: "service",
-        title: "Seat, move, complete, or no-show",
+        title: "Seat, move, complete, or No-show",
         body: "Open a reservation to run the table through service without leaving the floor flow.",
         bullets: [
           "Seat guests when they arrive",
           "Switch tables if the party needs a different size",
-          "Mark complete or no-show so the room stays accurate"
+          "Mark complete or No-show so the room stays accurate"
         ],
         href: "/reservations"
       },
@@ -210,7 +210,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-service",
         category: "service",
         title: "Run the floor from reservations",
-        body: "During service, seat parties, switch tables, complete covers, and take walk-ins from the same flows.",
+        body: "During service, seat parties, switch tables, complete covers, and take Walk-ins from the same flows.",
         bullets: [
           "Walk-in when someone arrives without a booking",
           "Switch tables if the party size changes",
@@ -265,23 +265,23 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "staff-dashboard",
         category: "dashboard",
         title: "Dashboard is je floor-overzicht",
-        body: "Begin elke shift hier. Je ziet wie er aankomt, walk-ins en welke tafels vrij of bezet zijn.",
+        body: "Begin elke shift hier. Je ziet wie er aankomt, inlopen en welke tafels vrij of bezet zijn.",
         bullets: [
-          "Reserveringen en no-shows vanavond",
+          "Reserveringen en niet-verschenen gasten vanavond",
           "Live tafels: vrij, komt eraan, bezet",
-          "Snel walk-ins toevoegen als het druk wordt"
+          "Snel inlopen toevoegen als het druk wordt"
         ],
         href: "/dashboard"
       },
       {
         id: "staff-reservations",
         category: "service",
-        title: "Seat, verplaats, rond af of no-show",
+        title: "Plaats, verplaats, rond af of niet verschenen",
         body: "Open een reservering om de tafel door de service te leiden.",
         bullets: [
           "Seat gasten bij aankomst",
           "Wissel van tafel als de partij een andere grootte nodig heeft",
-          "Markeer complete of no-show zodat de zaal klopt"
+          "Markeer afgerond of niet verschenen zodat de zaal klopt"
         ],
         href: "/reservations"
       },
@@ -319,7 +319,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         bullets: [
           "Capaciteit van de huidige shift",
           "Live seating in de zaal",
-          "Snelkoppelingen voor walk-in en handmatige boeking"
+          "Snelkoppelingen voor inloop en handmatige boeking"
         ],
         href: "/dashboard"
       },
@@ -409,7 +409,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-service",
         category: "service",
         title: "Stuur de floor via reserveringen",
-        body: "Tijdens service: seat, wissel tafels, rond covers af en neem walk-ins.",
+        body: "Tijdens service: plaats gasten, wissel tafels, rond covers af en neem inlopen.",
         bullets: [
           "Walk-in zonder boeking",
           "Wissel tafels bij andere partygrootte",
@@ -464,23 +464,23 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "staff-dashboard",
         category: "dashboard",
         title: "Le tableau de bord est votre vue salle",
-        body: "Commencez chaque service ici. Arrivees, walk-ins et tables libres ou occupees.",
+        body: "Commencez chaque service ici. Arrivées, clients sans réservation et tables libres ou occupées.",
         bullets: [
-          "Reservations et no-shows du soir",
+          "Réservations et non-présentations du soir",
           "Bandeau live: disponible, arrive bientot, occupe",
-          "Walk-ins rapides quand ca s'accelere"
+          "Clients sans réservation, rapidement quand ça s'accélère"
         ],
         href: "/dashboard"
       },
       {
         id: "staff-reservations",
         category: "service",
-        title: "Asseoir, deplacer, terminer ou no-show",
+        title: "Asseoir, déplacer, terminer ou non-présentation",
         body: "Ouvrez une reservation pour faire avancer la table pendant le service.",
         bullets: [
           "Asseyez les invites a l'arrivee",
           "Changez de table si la taille change",
-          "Marquez termine ou no-show pour garder la salle juste"
+          "Marquez terminé ou non-présentation pour garder la salle juste"
         ],
         href: "/reservations"
       },
@@ -518,7 +518,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         bullets: [
           "Capacite du service en cours",
           "Placement live dans la salle",
-          "Raccourcis walk-in et reservation manuelle"
+          "Raccourcis sans réservation et réservation manuelle"
         ],
         href: "/dashboard"
       },
@@ -599,7 +599,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-service",
         category: "service",
         title: "Pilotez la salle via les reservations",
-        body: "Pendant le service: asseoir, changer de table, terminer, walk-ins.",
+        body: "Pendant le service : asseoir, changer de table, terminer et accueillir sans réservation.",
         bullets: [
           "Walk-in sans reservation",
           "Changer de table si la taille change",
@@ -654,23 +654,23 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "staff-dashboard",
         category: "dashboard",
         title: "El panel es tu vista de sala",
-        body: "Empieza cada turno aqui. Quien llega, walk-ins y mesas libres u ocupadas.",
+        body: "Empieza cada turno aquí. Quién llega, clientes sin reserva y mesas libres u ocupadas.",
         bullets: [
-          "Reservas y no-shows de esta noche",
+          "Reservas e inasistencias de esta noche",
           "Franja live: disponible, llega pronto, ocupada",
-          "Walk-ins rapidos cuando hay cola"
+          "Clientes sin reserva, rápido cuando hay cola"
         ],
         href: "/dashboard"
       },
       {
         id: "staff-reservations",
         category: "service",
-        title: "Sentar, mover, completar o no-show",
+        title: "Sentar, mover, completar o inasistencia",
         body: "Abre una reserva para llevar la mesa por el servicio.",
         bullets: [
           "Sienta a los invitados al llegar",
           "Cambia de mesa si el grupo necesita otro tamano",
-          "Marca completo o no-show para mantener la sala al dia"
+          "Marca completada o inasistencia para mantener la sala al día"
         ],
         href: "/reservations"
       },
@@ -708,7 +708,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         bullets: [
           "Capacidad del turno actual",
           "Seating live en sala",
-          "Atajos de walk-in y reserva manual"
+          "Atajos para clientes sin reserva y reserva manual"
         ],
         href: "/dashboard"
       },
@@ -789,7 +789,7 @@ const COPY: Record<WalkthroughLocale, LocaleCopy> = {
         id: "mgr-service",
         category: "service",
         title: "Dirige la sala desde reservas",
-        body: "Durante el servicio: sentar, cambiar mesas, completar y walk-ins.",
+        body: "Durante el servicio: sentar, cambiar mesas, completar y atender sin reserva.",
         bullets: [
           "Walk-in sin reserva",
           "Cambia mesa si cambia el tamano del grupo",
