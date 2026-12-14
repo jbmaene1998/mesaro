@@ -154,120 +154,120 @@ const COPY: Record<SupportedLocale, {
   },
   fr: {
     metaTitle: "Tarifs — 49,99 €/mois, Sans Commission",
-    description: "Un forfait mensuel fixe. Aucune commission par couvert. Reservations et comptes du personnel illimites. Essai gratuit de 14 jours, sans carte bancaire.",
+    description: "Un forfait mensuel fixe. Aucune commission par couvert. Réservations et comptes du personnel illimités. Essai gratuit de 14 jours, sans carte bancaire.",
     heroBadge: "Tarifs",
     heroTitle: "49,99 € par mois. Tout inclus.",
-    heroLead: "Un forfait unique. Aucune commission par couvert. Aucun supplement pour plus de personnel, plus de reservations ou le support.",
+    heroLead: "Un forfait unique. Aucune commission par couvert. Aucun supplément pour plus de personnel, plus de réservations ou le support.",
     comparisonEyebrow: "Pourquoi le tarif fixe gagne",
     comparisonTitle: "Ce que vous obtenez vs. ce que vous paieriez ailleurs",
     comparisonHeaders: ["", "Mesaro", "Alternative avec commission"],
     comparisonRows: [
-      ["Cout mensuel de base", "49,99 €", "0–30 €"],
+      ["Coût mensuel de base", "49,99 €", "0–30 €"],
       ["Commission par couvert", "Aucune", "1,00–2,00 € par couvert"],
-      ["1 000 couverts/mois — cout total", "49,99 €", "1 000–2 030 €"],
-      ["3 000 couverts/mois — cout total", "49,99 €", "3 000–6 030 €"],
-      ["Partage des donnees clients", "Aucun — vos donnees", "Partage avec la plateforme"],
-      ["Listing marketplace", "Non — reservations directes", "Oui — aux cotes des concurrents"],
-      ["URL de reservation personnalisee", "Oui (/r/votre-slug)", "Rarement"]
+      ["1 000 couverts/mois — coût total", "49,99 €", "1 000–2 030 €"],
+      ["3 000 couverts/mois — coût total", "49,99 €", "3 000–6 030 €"],
+      ["Partage des données clients", "Aucun — vos données", "Partage avec la plateforme"],
+      ["Listing marketplace", "Non — réservations directes", "Oui — aux côtés des concurrents"],
+      ["URL de réservation personnalisée", "Oui (/r/votre-slug)", "Rarement"]
     ],
     planName: "Forfait Restaurant",
     planPrice: "49,99 €",
     planPriceNote: "/ mois — moins de 1,70 € par jour",
     planHighlights: [
-      "Reservations illimitees — jamais de commission par couvert",
-      "Comptes du personnel illimites avec acces par role",
-      "Widget de reservation integrable sur votre site",
-      "Blocages de tables en temps reel (pas de doubles reservations)",
+      "Réservations illimitées — jamais de commission par couvert",
+      "Comptes du personnel illimités avec accès par rôle",
+      "Widget de réservation intégrable sur votre site",
+      "Blocages de tables en temps réel (pas de doubles réservations)",
       "Gestion des services, horaires et fermetures",
       "Tableau de bord avec statistiques hebdomadaires et mensuelles",
-      "Historique complet de chaque modification de reservation",
-      "Confirmations par email avec piece jointe ICS",
+      "Historique complet de chaque modification de réservation",
+      "Confirmations par email avec pièce jointe ICS",
       "Essai gratuit de 14 jours — sans carte bancaire",
-      "Pas d'engagement annuel — resiliation a tout moment"
+      "Pas d'engagement annuel — résiliation à tout moment"
     ],
     planCta: "Commencez votre essai gratuit de 14 jours",
     planTrustItems: [
       "Pas de carte bancaire requise",
-      "Resiliation a tout moment, sans frais",
-      "Toutes les fonctionnalites des le premier jour"
+      "Résiliation à tout moment, sans frais",
+      "Toutes les fonctionnalités des le premier jour"
     ],
     onboardingEyebrow: "Pour commencer",
-    onboardingTitle: "Operationnel en moins de 30 minutes.",
+    onboardingTitle: "Opérationnel en moins de 30 minutes.",
     onboardingItems: [
-      { step: "1", title: "Creez votre compte", description: "Sans carte bancaire. En 2 minutes." },
+      { step: "1", title: "Créez votre compte", description: "Sans carte bancaire. En 2 minutes." },
       { step: "2", title: "Ajoutez votre restaurant", description: "Configurez vos tables, plan, services et horaires." },
-      { step: "3", title: "Integrez le widget de reservation", description: "Une ligne de HTML sur votre site. Cinq minutes sur n'importe quel CMS." },
-      { step: "4", title: "Passez en ligne", description: "Votre premiere reservation en ligne peut arriver le jour meme." }
+      { step: "3", title: "Intégrez le widget de réservation", description: "Une ligne de HTML sur votre site. Cinq minutes sur n'importe quel CMS." },
+      { step: "4", title: "Passez en ligne", description: "Votre première réservation en ligne peut arriver le jour même." }
     ],
     faqTitle: "Questions tarifaires",
-    faqLead: "Reponses specifiques a la facturation. Plus sur la page FAQ.",
+    faqLead: "Réponses spécifiques à la facturation. Plus sur la page FAQ.",
     faqItems: [
-      { question: "L'essai de 14 jours est-il vraiment gratuit ?", answer: "Oui. Aucune carte a l'inscription. Vous avez un acces complet pendant 14 jours. Si vous ne souscrivez pas, vous ne payez rien." },
-      { question: "J'ai trois restaurants. Je paie trois fois ?", answer: "Oui — chaque restaurant est facture separement a 49,99 €/mois. Les trois sont geres sous le meme compte. Total : 149,97 €/mois pour trois etablissements." },
-      { question: "Puis-je resilier en cours de mois ?", answer: "Oui. Pas de contrat, pas de frais de resiliation. Votre abonnement se poursuit jusqu'a la fin de la periode de facturation en cours, puis s'arrete." },
-      { question: "Y a-t-il des frais caches pour le support ou les utilisateurs ?", answer: "Non. Chaque compte du personnel, tous les canaux de support, toutes les fonctionnalites — meme prix. Nous ne facturerons jamais par siege." },
-      { question: "Que deviennent mes donnees si je resilie ?", answer: "Votre historique de reservations reste accessible pendant 30 jours apres la resiliation. Vous pouvez l'exporter pendant cette periode. Apres 30 jours, les donnees sont definitivement supprimees." }
+      { question: "L'essai de 14 jours est-il vraiment gratuit ?", answer: "Oui. Aucune carte à l'inscription. Vous avez un accès complet pendant 14 jours. Si vous ne souscrivez pas, vous ne payez rien." },
+      { question: "J'ai trois restaurants. Je paie trois fois ?", answer: "Oui — chaque restaurant est facturé séparément à 49,99 €/mois. Les trois sont gérés sous le même compte. Total : 149,97 €/mois pour trois établissements." },
+      { question: "Puis-je résilier en cours de mois ?", answer: "Oui. Pas de contrat, pas de frais de résiliation. Votre abonnement se poursuit jusqu'à la fin de la période de facturation en cours, puis s'arrête." },
+      { question: "Y a-t-il des frais cachés pour le support ou les utilisateurs ?", answer: "Non. Chaque compte du personnel, tous les canaux de support, toutes les fonctionnalités — même prix. Nous ne facturerons jamais par siège." },
+      { question: "Que deviennent mes données si je résilie ?", answer: "Votre historique de réservations reste accessible pendant 30 jours après la résiliation. Vous pouvez l'exporter pendant cette période. Après 30 jours, les données sont définitivement supprimées." }
     ],
     ctaTitle: "Essayez gratuitement pendant 14 jours.",
-    ctaLead: "Pas de carte requise. Si ca ne convient pas a votre restaurant, vous n'avez rien depense."
+    ctaLead: "Pas de carte requise. Si ça ne convient pas à votre restaurant, vous n'avez rien dépensé."
   },
   es: {
-    metaTitle: "Precios — 49,99 €/mes, Sin Comision",
-    description: "Una tarifa mensual fija. Sin comision por comensal. Reservas y cuentas de personal ilimitadas. Prueba gratuita de 14 dias, sin tarjeta de credito.",
+    metaTitle: "Precios — 49,99 €/mes, Sin Comisión",
+    description: "Una tarifa mensual fija. Sin comisión por comensal. Reservas y cuentas de personal ilimitadas. Prueba gratuita de 14 días, sin tarjeta de crédito.",
     heroBadge: "Precios",
     heroTitle: "49,99 € al mes. Todo incluido.",
-    heroLead: "Una tarifa fija. Sin comision por comensal. Sin cargo adicional por mas personal, mas reservas o soporte.",
+    heroLead: "Una tarifa fija. Sin comisión por comensal. Sin cargo adicional por más personal, más reservas o soporte.",
     comparisonEyebrow: "Por que la tarifa plana gana",
-    comparisonTitle: "Lo que obtienes vs. lo que pagarias en otro lugar",
-    comparisonHeaders: ["", "Mesaro", "Alternativa con comision"],
+    comparisonTitle: "Lo que obtienes vs. lo que pagarías en otro lugar",
+    comparisonHeaders: ["", "Mesaro", "Alternativa con comisión"],
     comparisonRows: [
       ["Coste mensual base", "49,99 €", "0–30 €"],
-      ["Comision por comensal", "Ninguna", "1,00–2,00 € por comensal"],
+      ["Comisión por comensal", "Ninguna", "1,00–2,00 € por comensal"],
       ["1.000 comensales/mes — coste total", "49,99 €", "1.000–2.030 €"],
       ["3.000 comensales/mes — coste total", "49,99 €", "3.000–6.030 €"],
       ["Compartir datos de clientes", "Ninguno — tus datos", "Compartido con la plataforma"],
-      ["Listado en marketplace", "No — reservas directas", "Si — junto a competidores"],
-      ["URL de reserva personalizada", "Si (/r/tu-slug)", "Raramente"]
+      ["Listado en marketplace", "No — reservas directas", "Sí — junto a competidores"],
+      ["URL de reserva personalizada", "Sí (/r/tu-slug)", "Raramente"]
     ],
     planName: "Plan Restaurante",
     planPrice: "49,99 €",
-    planPriceNote: "/ mes — menos de 1,70 € al dia",
+    planPriceNote: "/ mes — menos de 1,70 € al día",
     planHighlights: [
-      "Reservas ilimitadas — sin comision por comensal, nunca",
+      "Reservas ilimitadas — sin comisión por comensal, nunca",
       "Cuentas de personal ilimitadas con acceso por roles",
       "Widget de reserva integrable en tu web",
       "Bloqueos de mesa en tiempo real (sin dobles reservas)",
-      "Gestion de turnos, horarios y cierres",
-      "Panel de control con estadisticas semanales y mensuales",
+      "Gestión de turnos, horarios y cierres",
+      "Panel de control con estadísticas semanales y mensuales",
       "Historial completo de cada cambio de reserva",
       "Confirmaciones por email con archivo ICS adjunto",
-      "14 dias de prueba gratuita — sin tarjeta de credito",
-      "Sin contrato anual — cancelacion en cualquier momento"
+      "14 días de prueba gratuita — sin tarjeta de crédito",
+      "Sin contrato anual — cancelación en cualquier momento"
     ],
-    planCta: "Empieza tu prueba gratuita de 14 dias",
+    planCta: "Empieza tu prueba gratuita de 14 días",
     planTrustItems: [
-      "Sin tarjeta de credito",
-      "Cancelacion en cualquier momento, sin costes",
-      "Todas las funciones desde el primer dia"
+      "Sin tarjeta de crédito",
+      "Cancelación en cualquier momento, sin costes",
+      "Todas las funciones desde el primer día"
     ],
-    onboardingEyebrow: "Como empezar",
+    onboardingEyebrow: "Cómo empezar",
     onboardingTitle: "Operativo en menos de 30 minutos.",
     onboardingItems: [
-      { step: "1", title: "Crea tu cuenta", description: "Sin tarjeta de credito. Tarda 2 minutos." },
-      { step: "2", title: "Anade tu restaurante", description: "Configura tus mesas, plano, turnos y horarios de apertura." },
-      { step: "3", title: "Integra el widget de reservas", description: "Una linea de HTML en tu web. Cinco minutos en cualquier CMS." },
-      { step: "4", title: "Sal en directo", description: "Tu primera reserva en linea puede llegar el mismo dia." }
+      { step: "1", title: "Crea tu cuenta", description: "Sin tarjeta de crédito. Tarda 2 minutos." },
+      { step: "2", title: "Añade tu restaurante", description: "Configura tus mesas, plano, turnos y horarios de apertura." },
+      { step: "3", title: "Integra el widget de reservas", description: "Una línea de HTML en tu web. Cinco minutos en cualquier CMS." },
+      { step: "4", title: "Sal en directo", description: "Tu primera reserva en línea puede llegar el mismo día." }
     ],
     faqTitle: "Preguntas sobre precios",
-    faqLead: "Respuestas especificas sobre facturacion. Mas en la pagina de FAQ.",
+    faqLead: "Respuestas específicas sobre facturación. Más en la página de FAQ.",
     faqItems: [
-      { question: "¿La prueba de 14 dias es realmente gratuita?", answer: "Si. Sin tarjeta al registrarte. Tienes acceso completo a todas las funciones durante 14 dias. Si decides no suscribirte, no pagas nada." },
-      { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Si — cada restaurante se factura por separado a 49,99 €/mes. Los tres se gestionan bajo el mismo acceso. Total: 149,97 €/mes para tres locales." },
-      { question: "¿Puedo cancelar a mitad de mes?", answer: "Si. Sin contratos, sin gastos de cancelacion. Tu suscripcion se mantiene hasta el final del periodo de facturacion actual y luego se detiene." },
+      { question: "¿La prueba de 14 días es realmente gratuita?", answer: "Sí. Sin tarjeta al registrarte. Tienes acceso completo a todas las funciones durante 14 días. Si decides no suscribirte, no pagas nada." },
+      { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Sí — cada restaurante se factura por separado a 49,99 €/mes. Los tres se gestionan bajo el mismo acceso. Total: 149,97 €/mes para tres locales." },
+      { question: "¿Puedo cancelar a mitad de mes?", answer: "Sí. Sin contratos, sin gastos de cancelación. Tu suscripción se mantiene hasta el final del período de facturación actual y luego se detiene." },
       { question: "¿Hay costes ocultos por soporte o usuarios adicionales?", answer: "No. Cada cuenta de personal, todos los canales de soporte, todas las funciones — mismo precio. Nunca cobraremos por asiento." },
-      { question: "¿Que pasa con mis datos si cancelo?", answer: "Tu historial de reservas permanece accesible durante 30 dias tras la cancelacion. Puedes exportarlo durante ese periodo. Despues de 30 dias, los datos se eliminan permanentemente." }
+      { question: "¿Qué pasa con mis datos si cancelo?", answer: "Tu historial de reservas permanece accesible durante 30 días tras la cancelación. Puedes exportarlo durante ese período. Después de 30 días, los datos se eliminan permanentemente." }
     ],
-    ctaTitle: "Pruebalo gratis durante 14 dias.",
+    ctaTitle: "Pruébalo gratis durante 14 días.",
     ctaLead: "Sin tarjeta. Si no funciona para tu restaurante, no has gastado nada."
   }
 };

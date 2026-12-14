@@ -162,11 +162,11 @@ const COPY = {
     confirm: "Bevestigen"
   },
   fr: {
-    markedSeated: "marque comme installe",
+    markedSeated: "marque comme installé",
     title: "Placer le client",
     mark: "Marquer",
-    asSeatedAt: "comme installe a",
-    assignedTable: "table assignee",
+    asSeatedAt: "comme installé à",
+    assignedTable: "table assignée",
     selectDifferentTable: "Choisir une autre table (optionnel)",
     keepCurrentTable: "Conserver l'affectation actuelle",
     seats: "places",
@@ -181,7 +181,7 @@ const COPY = {
     asSeatedAt: "como sentado en",
     assignedTable: "mesa asignada",
     selectDifferentTable: "Seleccionar otra mesa (opcional)",
-    keepCurrentTable: "Mantener asignacion actual",
+    keepCurrentTable: "Mantener asignación actual",
     seats: "asientos",
     available: "Disponible",
     cancel: "Cancelar",

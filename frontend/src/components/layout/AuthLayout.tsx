@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n";
 export function AuthLayout({ children }: PropsWithChildren) {
   const { locale } = useI18n();
   const location = useLocation();
-  const title = locale === "nl" ? "Personeelsconsole" : locale === "fr" ? "Console equipe" : locale === "es" ? "Consola de personal" : "Staff Console";
+  const title = locale === "nl" ? "Personeelsconsole" : locale === "fr" ? "Console équipe" : locale === "es" ? "Consola de personal" : "Staff Console";
   const isRegisterPage = location.pathname === "/register";
 
   return (

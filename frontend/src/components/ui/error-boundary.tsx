@@ -110,18 +110,18 @@ const COPY = {
     goToDashboard: "Ga naar dashboard"
   },
   fr: {
-    pleaseTryAgain: "Veuillez reessayer.",
-    unexpectedError: "Une erreur inattendue est survenue. Veuillez reessayer.",
+    pleaseTryAgain: "Veuillez réessayer.",
+    unexpectedError: "Une erreur inattendue est survenue. Veuillez réessayer.",
     unexpectedErrorShort: "Erreur inattendue",
-    somethingWentWrong: "Un probleme est survenu",
-    tryAgain: "Reessayer",
+    somethingWentWrong: "Un problème est survenu",
+    tryAgain: "Réessayer",
     goToDashboard: "Aller au tableau de bord"
   },
   es: {
-    pleaseTryAgain: "Intentalo de nuevo.",
-    unexpectedError: "Ocurrio un error inesperado. Intentalo de nuevo.",
+    pleaseTryAgain: "Inténtalo de nuevo.",
+    unexpectedError: "Ocurrió un error inesperado. Inténtalo de nuevo.",
     unexpectedErrorShort: "Error inesperado",
-    somethingWentWrong: "Algo salio mal",
+    somethingWentWrong: "Algo salió mal",
     tryAgain: "Reintentar",
     goToDashboard: "Ir al panel"
   }

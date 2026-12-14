@@ -51,14 +51,14 @@ describe("GuestBookingPage", () => {
 
     expect(screen.getByLabelText(/date/i)).toBeInTheDocument();
     expect(screen.getByRole("combobox")).toBeInTheDocument();
-    expect(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilite|disponibilidad/i })).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilit[eé]|disponibilidad/i })).toBeInTheDocument();
   });
 
   it("shows availability slots after checking", async () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilite|disponibilidad/i }));
+    await user.click(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilit[eé]|disponibilidad/i }));
 
     expect(await screen.findByRole("heading", { name: /dinner/i })).toBeInTheDocument();
     expect(await screen.findByRole("button", { name: /18:00/i })).toBeInTheDocument();
@@ -69,7 +69,7 @@ describe("GuestBookingPage", () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilite|disponibilidad/i }));
+    await user.click(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilit[eé]|disponibilidad/i }));
 
     const fullSlot = await screen.findByRole("button", { name: /18:30/i });
     expect(fullSlot).toBeDisabled();
@@ -90,14 +90,14 @@ describe("GuestBookingPage", () => {
     renderPage();
 
     expect(await screen.findByText(/restaurant closed/i)).toBeInTheDocument();
-    expect(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilite|disponibilidad/i })).toBeDisabled();
+    expect(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilit[eé]|disponibilidad/i })).toBeDisabled();
   });
 
   it("creates hold on slot click", async () => {
     const user = userEvent.setup();
     renderPage();
 
-    await user.click(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilite|disponibilidad/i }));
+    await user.click(await screen.findByRole("button", { name: /check|beschikbaarheid|disponibilit[eé]|disponibilidad/i }));
     await user.click(await screen.findByRole("button", { name: /18:00/i }));
 
     await waitFor(() => {

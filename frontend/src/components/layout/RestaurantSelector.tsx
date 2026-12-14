@@ -97,7 +97,7 @@ const COPY = {
   },
   fr: {
     noRestaurants: "Aucun restaurant",
-    selectRestaurant: "Selectionner un restaurant"
+    selectRestaurant: "Sélectionner un restaurant"
   },
   es: {
     noRestaurants: "No hay restaurantes",

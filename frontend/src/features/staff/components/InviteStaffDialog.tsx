@@ -222,35 +222,35 @@ const COPY = {
     sendInvitation: "Uitnodiging versturen"
   },
   fr: {
-    invitationSentTo: "Invitation envoyee a",
-    firstNameRequired: "Le prenom est requis",
+    invitationSentTo: "Invitation envoyée à",
+    firstNameRequired: "Le prénom est requis",
     lastNameRequired: "Le nom est requis",
     emailRequired: "L'e-mail est requis",
     enterValidEmail: "Entrez une adresse e-mail valide",
-    notAllowedRole: "Vous n'etes pas autorise a inviter ce role",
+    notAllowedRole: "Vous n'êtes pas autorisé à inviter ce rôle",
     inviteStaff: "Inviter le personnel",
     sendInviteEmail: "Envoyez un e-mail d'invitation pour rejoindre l'espace restaurant.",
-    firstName: "Prenom",
+    firstName: "Prénom",
     lastName: "Nom",
     email: "E-mail",
-    role: "Role",
+    role: "Rôle",
     cancel: "Annuler",
     sendInvitation: "Envoyer l'invitation"
   },
   es: {
-    invitationSentTo: "Invitacion enviada a",
+    invitationSentTo: "Invitación enviada a",
     firstNameRequired: "El nombre es obligatorio",
     lastNameRequired: "El apellido es obligatorio",
     emailRequired: "El correo es obligatorio",
-    enterValidEmail: "Introduce un correo valido",
+    enterValidEmail: "Introduce un correo válido",
     notAllowedRole: "No tienes permiso para invitar este rol",
     inviteStaff: "Invitar personal",
-    sendInviteEmail: "Envia una invitacion por correo para unirse al espacio del restaurante.",
+    sendInviteEmail: "Envía una invitación por correo para unirse al espacio del restaurante.",
     firstName: "Nombre",
     lastName: "Apellido",
     email: "Correo",
     role: "Rol",
     cancel: "Cancelar",
-    sendInvitation: "Enviar invitacion"
+    sendInvitation: "Enviar invitación"
   }
 } as const;

@@ -146,7 +146,7 @@ const COPY = {
     inactive: "Inactif",
     edit: "Modifier",
     publish: "Publier",
-    deactivate: "Desactiver",
+    deactivate: "Désactiver",
     deleteShiftQuestion: "Supprimer le service ?",
     deleteShiftDescription: "Supprimer",
     keepShift: "Conserver le service",
@@ -154,7 +154,7 @@ const COPY = {
   },
   es: {
     deleteShift: "Eliminar turno",
-    maxCovers: "Maximo cubiertos:",
+    maxCovers: "Máximo cubiertos:",
     active: "Activo",
     draft: "Borrador",
     inactive: "Inactivo",

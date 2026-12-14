@@ -230,100 +230,100 @@ const COPY: Record<SupportedLocale, Copy> = {
     ]
   },
   fr: {
-    metaTitle: "FAQ — Logiciel de Reservation Restaurant Mesaro",
-    description: "Reponses aux questions frequentes sur les tarifs Mesaro, la configuration, le widget de reservation, le RGPD, les roles du personnel et la fiabilite technique.",
+    metaTitle: "FAQ — Logiciel de Réservation Restaurant Mesaro",
+    description: "Réponses aux questions fréquentes sur les tarifs Mesaro, la configuration, le widget de réservation, le RGPD, les rôles du personnel et la fiabilité technique.",
     heroBadge: "FAQ",
-    heroTitle: "Questions frequentes sur Mesaro.",
-    heroLead: "Regroupees par sujet. Si votre question n'est pas couverte, utilisez le formulaire de contact — nous repondrons et l'ajouterons.",
-    ctaTitle: "Pret a essayer ?",
-    ctaLead: "Essai gratuit de 14 jours. Sans carte bancaire. Resiliation a tout moment.",
+    heroTitle: "Questions fréquentes sur Mesaro.",
+    heroLead: "Regroupées par sujet. Si votre question n'est pas couverte, utilisez le formulaire de contact — nous répondrons et l'ajouterons.",
+    ctaTitle: "Prêt à essayer ?",
+    ctaLead: "Essai gratuit de 14 jours. Sans carte bancaire. Résiliation à tout moment.",
     categories: [
       {
         id: "tarifs",
         title: "Tarifs & Facturation",
         items: [
-          { question: "Combien coute Mesaro ?", answer: "49,99 € par restaurant et par mois. Cela couvre les reservations illimitees, les comptes du personnel illimites, toutes les fonctionnalites et tout le support. Aucune commission par couvert, aucun frais d'installation, aucun engagement annuel." },
-          { question: "Y a-t-il un essai gratuit ?", answer: "Oui. 14 jours, entierement fonctionnel, sans carte bancaire requise. Vous pouvez configurer votre restaurant et prendre de vraies reservations pendant l'essai." },
-          { question: "Faut-il une carte bancaire pour commencer l'essai ?", answer: "Non. Vous vous inscrivez avec une adresse email et obtenez 14 jours d'acces complet." },
-          { question: "J'ai trois restaurants. Je paie trois fois ?", answer: "Oui — chaque restaurant est facture separement a 49,99 €/mois sous le meme compte. Total : 149,97 €/mois." },
-          { question: "Puis-je resilier a tout moment ?", answer: "Oui. Pas de contrat, pas de frais de resiliation. Votre abonnement se termine a la fin de la periode de facturation en cours." },
-          { question: "Y a-t-il des remises pour la facturation annuelle ?", answer: "Pas pour l'instant. Tous les restaurants sont factures mensuellement au meme tarif fixe." }
+          { question: "Combien coûte Mesaro ?", answer: "49,99 € par restaurant et par mois. Cela couvre les réservations illimitées, les comptes du personnel illimités, toutes les fonctionnalités et tout le support. Aucune commission par couvert, aucun frais d'installation, aucun engagement annuel." },
+          { question: "Y a-t-il un essai gratuit ?", answer: "Oui. 14 jours, entièrement fonctionnel, sans carte bancaire requise. Vous pouvez configurer votre restaurant et prendre de vraies réservations pendant l'essai." },
+          { question: "Faut-il une carte bancaire pour commencer l'essai ?", answer: "Non. Vous vous inscrivez avec une adresse email et obtenez 14 jours d'accès complet." },
+          { question: "J'ai trois restaurants. Je paie trois fois ?", answer: "Oui — chaque restaurant est facturé séparément à 49,99 €/mois sous le même compte. Total : 149,97 €/mois." },
+          { question: "Puis-je résilier à tout moment ?", answer: "Oui. Pas de contrat, pas de frais de résiliation. Votre abonnement se termine à la fin de la période de facturation en cours." },
+          { question: "Y a-t-il des remises pour la facturation annuelle ?", answer: "Pas pour l'instant. Tous les restaurants sont facturés mensuellement au même tarif fixe." }
         ]
       },
       {
         id: "fonctionnalites",
-        title: "Fonctionnalites",
+        title: "Fonctionnalités",
         items: [
-          { question: "Mesaro peut-il empecher les doubles reservations ?", answer: "Oui. Quand un client commence a reserver en ligne, Mesaro place un blocage temporaire sur cette table. Aucune autre reservation ne peut prendre ce creneau." },
-          { question: "Puis-je prendre des reservations par telephone et utiliser Mesaro ?", answer: "Oui. Le personnel avec le bon role peut creer des reservations manuellement. Elles apparaissent dans la meme chronologie que les reservations en ligne." },
-          { question: "Mesaro gere-t-il les combinaisons de tables ?", answer: "Oui. Vous pouvez definir quelles tables peuvent etre combinees. Mesaro integre les combinaisons dans les calculs de disponibilite." },
+          { question: "Mesaro peut-il empêcher les doubles réservations ?", answer: "Oui. Quand un client commence à réserver en ligne, Mesaro place un blocage temporaire sur cette table. Aucune autre réservation ne peut prendre ce créneau." },
+          { question: "Puis-je prendre des réservations par téléphone et utiliser Mesaro ?", answer: "Oui. Le personnel avec le bon rôle peut créer des réservations manuellement. Elles apparaissent dans la même chronologie que les réservations en ligne." },
+          { question: "Mesaro gere-t-il les combinaisons de tables ?", answer: "Oui. Vous pouvez définir quelles tables peuvent être combinées. Mesaro intègre les combinaisons dans les calculs de disponibilité." },
           { question: "Quels rapports Mesaro fournit-il ?", answer: "Le tableau de bord affiche les couverts quotidiens, hebdomadaires et mensuels, les tendances d'occupation et les no-shows." },
-          { question: "Puis-je bloquer des dates pour les jours feries ?", answer: "Oui. Creez une fermeture pour n'importe quelle date ou plage de dates. Mesaro supprime automatiquement ces dates du calendrier de disponibilite." }
+          { question: "Puis-je bloquer des dates pour les jours fériés ?", answer: "Oui. Créez une fermeture pour n'importe quelle date ou plage de dates. Mesaro supprime automatiquement ces dates du calendrier de disponibilité." }
         ]
       },
       {
         id: "widget",
-        title: "Widget & Experience Client",
+        title: "Widget & Expérience Client",
         items: [
-          { question: "Comment fonctionne le widget de reservation ?", answer: "Mesaro genere un iframe integrable. Copiez une ligne de HTML et collez-la sur votre site. Les clients reservent sans quitter votre page." },
-          { question: "A quoi ressemble la page de reservation pour les clients ?", answer: "Les clients visitent /r/votre-slug — une URL dediee. Pas de creation de compte. Pas de marque marketplace." },
-          { question: "Mesaro envoie-t-il des emails de confirmation aux clients ?", answer: "Oui. Les emails de confirmation incluent les details de reservation et une piece jointe ICS." },
-          { question: "Le widget est-il adapte au mobile ?", answer: "Oui. Le widget et la page client sont entierement responsifs et testes sur les navigateurs mobiles." }
+          { question: "Comment fonctionne le widget de réservation ?", answer: "Mesaro génère un iframe intégrable. Copiez une ligne de HTML et collez-la sur votre site. Les clients réservent sans quitter votre page." },
+          { question: "À quoi ressemble la page de réservation pour les clients ?", answer: "Les clients visitent /r/votre-slug — une URL dédiée. Pas de création de compte. Pas de marque marketplace." },
+          { question: "Mesaro envoie-t-il des emails de confirmation aux clients ?", answer: "Oui. Les emails de confirmation incluent les détails de réservation et une pièce jointe ICS." },
+          { question: "Le widget est-il adapté au mobile ?", answer: "Oui. Le widget et la page client sont entièrement responsifs et testés sur les navigateurs mobiles." }
         ]
       },
       {
         id: "installation",
         title: "Installation & Migration",
         items: [
-          { question: "Combien de temps faut-il pour configurer Mesaro ?", answer: "La plupart des restaurants sont en ligne en 30 minutes. L'integration du widget sur votre site prend moins de cinq minutes sur n'importe quel CMS." },
-          { question: "Puis-je importer des reservations depuis un autre systeme ?", answer: "Il n'y a pas d'outil d'importation automatique pour l'instant. Nous recommandons de lancer Mesaro pour les nouvelles reservations et de saisir manuellement les reservations confirmees existantes." },
-          { question: "Faut-il des competences techniques pour configurer Mesaro ?", answer: "Non. L'interface d'administration est concue pour les exploitants. L'integration du widget necessite de coller une ligne de HTML." }
+          { question: "Combien de temps faut-il pour configurer Mesaro ?", answer: "La plupart des restaurants sont en ligne en 30 minutes. L'intégration du widget sur votre site prend moins de cinq minutes sur n'importe quel CMS." },
+          { question: "Puis-je importer des réservations depuis un autre système ?", answer: "Il n'y a pas d'outil d'importation automatique pour l'instant. Nous recommandons de lancer Mesaro pour les nouvelles réservations et de saisir manuellement les réservations confirmées existantes." },
+          { question: "Faut-il des compétences techniques pour configurer Mesaro ?", answer: "Non. L'interface d'administration est conçue pour les exploitants. L'intégration du widget nécessite de coller une ligne de HTML." }
         ]
       },
       {
         id: "multi-etablissements",
-        title: "Multi-etablissements",
+        title: "Multi-établissements",
         items: [
-          { question: "Puis-je gerer plusieurs restaurants depuis un seul compte ?", answer: "Oui. Mesaro supporte plusieurs restaurants sous un seul compte. Chaque etablissement a ses propres tables, services, personnel et reservations." },
-          { question: "Un employe peut-il travailler dans plusieurs etablissements ?", answer: "Oui. Un employe peut appartenir a plusieurs restaurants, avec un role propre dans chacun." },
-          { question: "Y a-t-il une limite au nombre de restaurants ?", answer: "Pas de limite fixe. Chaque restaurant est facture a 49,99 €/mois." }
+          { question: "Puis-je gérer plusieurs restaurants depuis un seul compte ?", answer: "Oui. Mesaro supporte plusieurs restaurants sous un seul compte. Chaque établissement a ses propres tables, services, personnel et réservations." },
+          { question: "Un employé peut-il travailler dans plusieurs établissements ?", answer: "Oui. Un employé peut appartenir à plusieurs restaurants, avec un rôle propre dans chacun." },
+          { question: "Y a-t-il une limite au nombre de restaurants ?", answer: "Pas de limite fixe. Chaque restaurant est facturé à 49,99 €/mois." }
         ]
       },
       {
         id: "personnel",
-        title: "Personnel & Roles",
+        title: "Personnel & Rôles",
         items: [
-          { question: "Quels sont les roles du personnel dans Mesaro ?", answer: "Trois roles : Proprietaire, Manager et Personnel. Le proprietaire a un acces complet. Le manager gere les reservations, les services et le personnel. Le personnel voit ses services et les reservations du jour." },
-          { question: "Comment inviter un nouveau membre du personnel ?", answer: "Invitez-les depuis l'assistant go-live ou la page Personnel. Ils ouvrent le lien email, definissent un mot de passe s'ils sont nouveaux, puis voient une courte visite du floor. En moins de deux minutes." },
-          { question: "Un employe peut-il voir les informations de facturation ?", answer: "Non. La facturation n'est visible que pour le role Proprietaire." }
+          { question: "Quels sont les rôles du personnel dans Mesaro ?", answer: "Trois rôles : Propriétaire, Manager et Personnel. Le propriétaire a un accès complet. Le manager gère les réservations, les services et le personnel. Le personnel voit ses services et les réservations du jour." },
+          { question: "Comment inviter un nouveau membre du personnel ?", answer: "Invitez-les depuis l'assistant go-live ou la page Personnel. Ils ouvrent le lien email, définissent un mot de passe s'ils sont nouveaux, puis voient une courte visite du floor. En moins de deux minutes." },
+          { question: "Un employé peut-il voir les informations de facturation ?", answer: "Non. La facturation n'est visible que pour le rôle Propriétaire." }
         ]
       },
       {
         id: "technique",
-        title: "Technique & Fiabilite",
+        title: "Technique & Fiabilité",
         items: [
-          { question: "Quel taux de disponibilite Mesaro vise-t-il ?", answer: "Mesaro est un produit en phase initiale. Nous surveillons le service et pouvons restaurer les donnees de reservation a partir de sauvegardes si necessaire. Nous n'avons pas publie de SLA de disponibilite formel." },
-          { question: "Que se passe-t-il si Mesaro tombe en panne pendant un service ?", answer: "Toutes les reservations confirmees sont dans la base de donnees. Quand le service reprend, les donnees sont intactes." },
-          { question: "Quels navigateurs et appareils Mesaro supporte-t-il ?", answer: "Tous les navigateurs modernes. Responsive pour tablette et desktop. La plupart des equipes de salle utilisent une tablette a l'accueil." },
-          { question: "Comment les sauvegardes de base de donnees sont-elles gerees ?", answer: "Nous effectuons des sauvegardes automatiques regulieres des donnees de reservation. Contactez support@mesaro.com pour la frequence et la duree de conservation actuelles." }
+          { question: "Quel taux de disponibilité Mesaro vise-t-il ?", answer: "Mesaro est un produit en phase initiale. Nous surveillons le service et pouvons restaurer les données de réservation à partir de sauvegardes si nécessaire. Nous n'avons pas publié de SLA de disponibilité formel." },
+          { question: "Que se passe-t-il si Mesaro tombe en panne pendant un service ?", answer: "Toutes les réservations confirmées sont dans la base de données. Quand le service reprend, les données sont intactes." },
+          { question: "Quels navigateurs et appareils Mesaro supporte-t-il ?", answer: "Tous les navigateurs modernes. Responsive pour tablette et desktop. La plupart des équipes de salle utilisent une tablette à l'accueil." },
+          { question: "Comment les sauvegardes de base de données sont-elles gérées ?", answer: "Nous effectuons des sauvegardes automatiques régulières des données de réservation. Contactez support@mesaro.com pour la fréquence et la durée de conservation actuelles." }
         ]
       },
       {
         id: "rgpd",
-        title: "RGPD & Donnees",
+        title: "RGPD & Données",
         items: [
-          { question: "Mesaro est-il conforme au RGPD ?", answer: "Mesaro stocke les donnees de reservation des clients — nom, e-mail, taille du groupe, date — dans PostgreSQL pour votre restaurant. Nous ne vendons pas les donnees clients et ne les utilisons pas pour notre propre marketing. Nous visons a aligner notre traitement sur le RGPD; pour les sous-traitants, un accord de traitement (DPA) ou une demande formelle : support@mesaro.com." },
-          { question: "Ou sont stockees mes donnees ?", answer: "Les donnees de reservation et de compte sont stockees pour faire fonctionner le service. L'infrastructure de production est hebergee chez Hostinger dans l'Union europeenne. Le paiement (Stripe) et les fournisseurs d'e-mail peuvent traiter des donnees limitees selon leurs conditions. Contactez support@mesaro.com pour la liste actuelle des sous-traitants et un DPA." },
-          { question: "Qui possede les donnees de reservation des clients ?", answer: "Vous. Les noms, emails et historiques de reservation sont vos donnees. Mesaro ne les vend pas et ne les partage pas." },
-          { question: "Que deviennent mes donnees en cas de resiliation ?", answer: "Vos donnees restent accessibles pendant 30 jours. Vous pouvez les exporter. Apres 30 jours, elles sont definitivement supprimees." }
+          { question: "Mesaro est-il conforme au RGPD ?", answer: "Mesaro stocke les données de réservation des clients — nom, e-mail, taille du groupe, date — dans PostgreSQL pour votre restaurant. Nous ne vendons pas les données clients et ne les utilisons pas pour notre propre marketing. Nous visons à aligner notre traitement sur le RGPD; pour les sous-traitants, un accord de traitement (DPA) ou une demande formelle : support@mesaro.com." },
+          { question: "Où sont stockées mes données ?", answer: "Les données de réservation et de compte sont stockées pour faire fonctionner le service. L'infrastructure de production est hébergée chez Hostinger dans l'Union européenne. Le paiement (Stripe) et les fournisseurs d'e-mail peuvent traiter des données limitées selon leurs conditions. Contactez support@mesaro.com pour la liste actuelle des sous-traitants et un DPA." },
+          { question: "Qui possède les données de réservation des clients ?", answer: "Vous. Les noms, emails et historiques de réservation sont vos données. Mesaro ne les vend pas et ne les partage pas." },
+          { question: "Que deviennent mes données en cas de résiliation ?", answer: "Vos données restent accessibles pendant 30 jours. Vous pouvez les exporter. Après 30 jours, elles sont définitivement supprimées." }
         ]
       },
       {
         id: "support",
         title: "Support",
         items: [
-          { question: "Comment obtenir de l'aide si quelque chose ne fonctionne pas ?", answer: "Utilisez la page Contact. Decrivez ce que vous attendiez et ce qui s'est passe. Indiquez le nom de votre restaurant. Reponse sous un jour ouvre." },
-          { question: "Y a-t-il un support telephonique ?", answer: "Pas pour l'instant. Tout le support est gere par email et formulaire de contact. Delai cible : un jour ouvre." },
+          { question: "Comment obtenir de l'aide si quelque chose ne fonctionne pas ?", answer: "Utilisez la page Contact. Décrivez ce que vous attendiez et ce qui s'est passé. Indiquez le nom de votre restaurant. Réponse sous un jour ouvré." },
+          { question: "Y a-t-il un support téléphonique ?", answer: "Pas pour l'instant. Tout le support est géré par email et formulaire de contact. Délai cible : un jour ouvré." },
           { question: "Y a-t-il de la documentation ?", answer: "Elle est en cours de construction. La FAQ couvre les questions les plus courantes. Pour le reste, utilisez le formulaire de contact." }
         ]
       }
@@ -331,81 +331,81 @@ const COPY: Record<SupportedLocale, Copy> = {
   },
   es: {
     metaTitle: "FAQ — Software de Reservas para Restaurantes Mesaro",
-    description: "Respuestas a preguntas frecuentes sobre precios de Mesaro, configuracion, el widget de reservas, RGPD, roles del personal y fiabilidad tecnica.",
+    description: "Respuestas a preguntas frecuentes sobre precios de Mesaro, configuración, el widget de reservas, RGPD, roles del personal y fiabilidad técnica.",
     heroBadge: "FAQ",
     heroTitle: "Preguntas frecuentes sobre Mesaro.",
-    heroLead: "Agrupadas por tema. Si tu pregunta no esta aqui, usa el formulario de contacto — responderemos y la anadiremos.",
+    heroLead: "Agrupadas por tema. Si tu pregunta no está aquí, usa el formulario de contacto — responderemos y la añadiremos.",
     ctaTitle: "¿Listo para probarlo?",
-    ctaLead: "14 dias de prueba gratuita. Sin tarjeta de credito. Cancelacion en cualquier momento.",
+    ctaLead: "14 días de prueba gratuita. Sin tarjeta de crédito. Cancelación en cualquier momento.",
     categories: [
       {
         id: "precios",
-        title: "Precios & Facturacion",
+        title: "Precios & Facturación",
         items: [
-          { question: "¿Cuanto cuesta Mesaro?", answer: "49,99 € por restaurante al mes. Cubre reservas ilimitadas, cuentas de personal ilimitadas, todas las funciones y todo el soporte. Sin comisiones por comensal, sin costes de instalacion, sin compromiso anual." },
-          { question: "¿Hay una prueba gratuita?", answer: "Si. 14 dias, completamente funcional, sin tarjeta de credito al registrarse. Puedes configurar tu restaurante y recibir reservas reales durante la prueba." },
-          { question: "¿Necesito una tarjeta de credito para empezar la prueba?", answer: "No. Te registras con un correo electronico y obtienes 14 dias de acceso completo." },
-          { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Si — cada restaurante se factura por separado a 49,99 €/mes bajo el mismo acceso. Total: 149,97 €/mes." },
-          { question: "¿Puedo cancelar en cualquier momento?", answer: "Si. Sin contratos, sin gastos de cancelacion. Tu suscripcion termina al final del periodo de facturacion actual." },
-          { question: "¿Hay descuentos por facturacion anual?", answer: "Por el momento no. Todos los restaurantes se facturan mensualmente a la misma tarifa plana." }
+          { question: "¿Cuánto cuesta Mesaro?", answer: "49,99 € por restaurante al mes. Cubre reservas ilimitadas, cuentas de personal ilimitadas, todas las funciones y todo el soporte. Sin comisiones por comensal, sin costes de instalación, sin compromiso anual." },
+          { question: "¿Hay una prueba gratuita?", answer: "Sí. 14 días, completamente funcional, sin tarjeta de crédito al registrarse. Puedes configurar tu restaurante y recibir reservas reales durante la prueba." },
+          { question: "¿Necesito una tarjeta de crédito para empezar la prueba?", answer: "No. Te registras con un correo electrónico y obtienes 14 días de acceso completo." },
+          { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Sí — cada restaurante se factura por separado a 49,99 €/mes bajo el mismo acceso. Total: 149,97 €/mes." },
+          { question: "¿Puedo cancelar en cualquier momento?", answer: "Sí. Sin contratos, sin gastos de cancelación. Tu suscripción termina al final del período de facturación actual." },
+          { question: "¿Hay descuentos por facturación anual?", answer: "Por el momento no. Todos los restaurantes se facturan mensualmente a la misma tarifa plana." }
         ]
       },
       {
         id: "funciones",
         title: "Funciones",
         items: [
-          { question: "¿Puede Mesaro evitar las dobles reservas?", answer: "Si. Cuando un cliente empieza a reservar en linea, Mesaro coloca un bloqueo temporal en esa mesa. Ninguna otra reserva puede tomar ese hueco." },
-          { question: "¿Puedo tomar reservas por telefono y usar Mesaro?", answer: "Si. El personal con el rol correcto puede crear reservas manualmente. Aparecen en el mismo cronograma que las reservas en linea." },
-          { question: "¿Mesaro gestiona combinaciones de mesas?", answer: "Si. Puedes definir que mesas se pueden combinar. Mesaro incorpora las combinaciones en los calculos de disponibilidad." },
-          { question: "¿Que informes proporciona Mesaro?", answer: "El panel muestra comensales diarios, semanales y mensuales, tendencias de ocupacion y datos de no-shows." },
-          { question: "¿Puedo bloquear fechas para festivos?", answer: "Si. Crea un cierre para cualquier fecha o rango. Mesaro elimina automaticamente esas fechas del calendario de disponibilidad." }
+          { question: "¿Puede Mesaro evitar las dobles reservas?", answer: "Sí. Cuando un cliente empieza a reservar en línea, Mesaro coloca un bloqueo temporal en esa mesa. Ninguna otra reserva puede tomar ese hueco." },
+          { question: "¿Puedo tomar reservas por teléfono y usar Mesaro?", answer: "Sí. El personal con el rol correcto puede crear reservas manualmente. Aparecen en el mismo cronograma que las reservas en línea." },
+          { question: "¿Mesaro gestiona combinaciones de mesas?", answer: "Sí. Puedes definir qué mesas se pueden combinar. Mesaro incorpora las combinaciones en los cálculos de disponibilidad." },
+          { question: "¿Qué informes proporciona Mesaro?", answer: "El panel muestra comensales diarios, semanales y mensuales, tendencias de ocupación y datos de no-shows." },
+          { question: "¿Puedo bloquear fechas para festivos?", answer: "Sí. Crea un cierre para cualquier fecha o rango. Mesaro elimina automáticamente esas fechas del calendario de disponibilidad." }
         ]
       },
       {
         id: "widget",
         title: "Widget & Experiencia del Cliente",
         items: [
-          { question: "¿Como funciona el widget de reservas?", answer: "Mesaro genera un iframe integrable. Copia una linea de HTML y pegala en tu web. Los clientes reservan sin salir de tu pagina." },
-          { question: "¿Como es la pagina de reservas para los clientes?", answer: "Los clientes visitan /r/tu-slug — una URL propia. Sin creacion de cuenta. Sin marca de marketplace." },
-          { question: "¿Mesaro envia correos de confirmacion a los clientes?", answer: "Si. Los correos incluyen detalles de la reserva y un archivo ICS adjunto." },
-          { question: "¿El widget es compatible con moviles?", answer: "Si. El widget y la pagina del cliente son totalmente responsivos." }
+          { question: "¿Cómo funciona el widget de reservas?", answer: "Mesaro genera un iframe integrable. Copia una línea de HTML y pégala en tu web. Los clientes reservan sin salir de tu página." },
+          { question: "¿Cómo es la página de reservas para los clientes?", answer: "Los clientes visitan /r/tu-slug — una URL propia. Sin creación de cuenta. Sin marca de marketplace." },
+          { question: "¿Mesaro envía correos de confirmación a los clientes?", answer: "Sí. Los correos incluyen detalles de la reserva y un archivo ICS adjunto." },
+          { question: "¿El widget es compatible con móviles?", answer: "Sí. El widget y la página del cliente son totalmente responsivos." }
         ]
       },
       {
         id: "configuracion",
-        title: "Configuracion & Migracion",
+        title: "Configuración & Migración",
         items: [
-          { question: "¿Cuanto tarda configurar Mesaro?", answer: "La mayoria de restaurantes estan en marcha en 30 minutos. Integrar el widget en tu web lleva menos de cinco minutos en cualquier CMS." },
-          { question: "¿Puedo importar reservas desde otro sistema?", answer: "No hay herramienta de importacion automatica por el momento. Recomendamos arrancar Mesaro para nuevas reservas e introducir manualmente las reservas confirmadas existentes." },
-          { question: "¿Necesito conocimientos tecnicos para configurar Mesaro?", answer: "No. La interfaz de administracion esta disenada para operadores de restaurantes. Integrar el widget solo requiere pegar una linea de HTML." }
+          { question: "¿Cuánto tarda configurar Mesaro?", answer: "La mayoría de restaurantes están en marcha en 30 minutos. Integrar el widget en tu web lleva menos de cinco minutos en cualquier CMS." },
+          { question: "¿Puedo importar reservas desde otro sistema?", answer: "No hay herramienta de importación automática por el momento. Recomendamos arrancar Mesaro para nuevas reservas e introducir manualmente las reservas confirmadas existentes." },
+          { question: "¿Necesito conocimientos técnicos para configurar Mesaro?", answer: "No. La interfaz de administración está diseñada para operadores de restaurantes. Integrar el widget solo requiere pegar una línea de HTML." }
         ]
       },
       {
         id: "multi-local",
         title: "Multi-local",
         items: [
-          { question: "¿Puedo gestionar varios restaurantes desde una sola cuenta?", answer: "Si. Mesaro admite varios restaurantes bajo un mismo acceso. Cada local tiene sus propias mesas, turnos, personal y reservas." },
-          { question: "¿Puede un empleado trabajar en varios locales?", answer: "Si. Un empleado puede pertenecer a varios restaurantes, con un rol propio en cada uno." },
-          { question: "¿Hay limite de restaurantes que puedo anadir?", answer: "Sin limite fijo. Cada restaurante se factura a 49,99 €/mes." }
+          { question: "¿Puedo gestionar varios restaurantes desde una sola cuenta?", answer: "Sí. Mesaro admite varios restaurantes bajo un mismo acceso. Cada local tiene sus propias mesas, turnos, personal y reservas." },
+          { question: "¿Puede un empleado trabajar en varios locales?", answer: "Sí. Un empleado puede pertenecer a varios restaurantes, con un rol propio en cada uno." },
+          { question: "¿Hay límite de restaurantes que puedo añadir?", answer: "Sin límite fijo. Cada restaurante se factura a 49,99 €/mes." }
         ]
       },
       {
         id: "personal",
         title: "Personal & Roles",
         items: [
-          { question: "¿Cuales son los roles del personal en Mesaro?", answer: "Tres roles: Propietario, Gestor y Personal. El propietario tiene acceso completo. El gestor administra reservas, turnos y personal. El personal ve sus turnos y las reservas del dia." },
-          { question: "¿Como invito a un nuevo empleado?", answer: "Invitalo desde el asistente go-live o la pagina Personal. Abre el enlace del correo, elige contrasena si es nuevo, y ve un recorrido corto del floor. En menos de dos minutos." },
-          { question: "¿Puede un empleado ver los datos de facturacion?", answer: "No. La facturacion solo es visible para el rol de Propietario." }
+          { question: "¿Cuáles son los roles del personal en Mesaro?", answer: "Tres roles: Propietario, Gestor y Personal. El propietario tiene acceso completo. El gestor administra reservas, turnos y personal. El personal ve sus turnos y las reservas del día." },
+          { question: "¿Cómo invito a un nuevo empleado?", answer: "Invítalo desde el asistente go-live o la página Personal. Abre el enlace del correo, elige contraseña si es nuevo, y ve un recorrido corto del floor. En menos de dos minutos." },
+          { question: "¿Puede un empleado ver los datos de facturación?", answer: "No. La facturación solo es visible para el rol de Propietario." }
         ]
       },
       {
         id: "tecnico",
-        title: "Tecnico & Fiabilidad",
+        title: "Técnico & Fiabilidad",
         items: [
-          { question: "¿Que disponibilidad objetivo tiene Mesaro?", answer: "Mesaro es un producto en fase inicial. Monitorizamos el servicio y podemos restaurar datos de reserva desde copias de seguridad cuando haga falta. No hemos publicado un SLA de disponibilidad formal." },
-          { question: "¿Que pasa si Mesaro cae durante un servicio?", answer: "Todas las reservas confirmadas estan en la base de datos. Cuando se reanuda el servicio, los datos estan intactos." },
-          { question: "¿Que navegadores y dispositivos admite Mesaro?", answer: "Todos los navegadores modernos. Responsive para tableta y escritorio. La mayoria del personal de sala lo usa en un iPad." },
-          { question: "¿Como se gestionan las copias de seguridad de la base de datos?", answer: "Realizamos copias de seguridad automaticas regulares de los datos de reserva. Escribe a support@mesaro.com para conocer la frecuencia y retencion actuales." }
+          { question: "¿Qué disponibilidad objetivo tiene Mesaro?", answer: "Mesaro es un producto en fase inicial. Monitorizamos el servicio y podemos restaurar datos de reserva desde copias de seguridad cuando haga falta. No hemos publicado un SLA de disponibilidad formal." },
+          { question: "¿Qué pasa si Mesaro cae durante un servicio?", answer: "Todas las reservas confirmadas están en la base de datos. Cuando se reanuda el servicio, los datos están intactos." },
+          { question: "¿Qué navegadores y dispositivos admite Mesaro?", answer: "Todos los navegadores modernos. Responsive para tableta y escritorio. La mayoría del personal de sala lo usa en un iPad." },
+          { question: "¿Cómo se gestionan las copias de seguridad de la base de datos?", answer: "Realizamos copias de seguridad automáticas regulares de los datos de reserva. Escribe a support@mesaro.com para conocer la frecuencia y retención actuales." }
         ]
       },
       {
@@ -413,18 +413,18 @@ const COPY: Record<SupportedLocale, Copy> = {
         title: "RGPD & Datos",
         items: [
           { question: "¿Es Mesaro compatible con el RGPD?", answer: "Mesaro almacena datos de reserva de clientes — nombre, email, comensales, fecha — en PostgreSQL para tu restaurante. No vendemos datos de clientes ni los usamos para nuestro propio marketing. Buscamos alinear el tratamiento con el RGPD; para subencargados, un DPA o una consulta formal: support@mesaro.com." },
-          { question: "¿Donde se almacenan mis datos?", answer: "Los datos de reserva y cuenta se almacenan para operar el servicio. La infraestructura de produccion esta alojada en Hostinger en la Union Europea. El pago (Stripe) y los proveedores de email pueden tratar datos limitados bajo sus propias condiciones. Contacta support@mesaro.com para subencargados actuales y un DPA." },
-          { question: "¿Quien posee los datos de reservas de clientes?", answer: "Tu. Los nombres, correos e historiales de reservas son tus datos. Mesaro no los vende ni los comparte." },
-          { question: "¿Que pasa con mis datos si cancelo?", answer: "Tus datos son accesibles durante 30 dias tras la cancelacion para exportarlos. Despues de 30 dias se eliminan permanentemente." }
+          { question: "¿Dónde se almacenan mis datos?", answer: "Los datos de reserva y cuenta se almacenan para operar el servicio. La infraestructura de producción está alojada en Hostinger en la Unión Europea. El pago (Stripe) y los proveedores de email pueden tratar datos limitados bajo sus propias condiciones. Contacta support@mesaro.com para subencargados actuales y un DPA." },
+          { question: "¿Quién posee los datos de reservas de clientes?", answer: "Tú. Los nombres, correos e historiales de reservas son tus datos. Mesaro no los vende ni los comparte." },
+          { question: "¿Qué pasa con mis datos si cancelo?", answer: "Tus datos son accesibles durante 30 días tras la cancelación para exportarlos. Después de 30 días se eliminan permanentemente." }
         ]
       },
       {
         id: "soporte",
         title: "Soporte",
         items: [
-          { question: "¿Como obtengo ayuda si algo no funciona?", answer: "Usa la pagina de Contacto. Describe lo que esperabas y lo que ocurrio. Incluye el nombre de tu restaurante. Respondemos en un dia laborable." },
-          { question: "¿Hay soporte telefonico?", answer: "Por el momento no. Todo el soporte se gestiona por correo y formulario de contacto. Objetivo: un dia laborable." },
-          { question: "¿Hay documentacion o centro de ayuda?", answer: "Esta en construccion. La FAQ cubre las preguntas mas frecuentes. Para el resto, usa el formulario de contacto." }
+          { question: "¿Cómo obtengo ayuda si algo no funciona?", answer: "Usa la página de Contacto. Describe lo que esperabas y lo que ocurrió. Incluye el nombre de tu restaurante. Respondemos en un día laborable." },
+          { question: "¿Hay soporte telefónico?", answer: "Por el momento no. Todo el soporte se gestiona por correo y formulario de contacto. Objetivo: un día laborable." },
+          { question: "¿Hay documentación o centro de ayuda?", answer: "Está en construcción. La FAQ cubre las preguntas más frecuentes. Para el resto, usa el formulario de contacto." }
         ]
       }
     ]

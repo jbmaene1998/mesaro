@@ -156,12 +156,12 @@ const COPY = {
     editOrDelete: "Modifier ou supprimer la table",
     edit: "Modifier",
     delete: "Supprimer",
-    until: "jusqu a",
+    until: "jusqu'à",
     unknown: "INCONNU",
     unavailable: "Indisponible",
     available: "Disponible",
-    occupied: "Occupe",
-    occupiedCannotEdit: "La table est actuellement occupee et ne peut pas etre modifiee"
+    occupied: "Occupé",
+    occupiedCannotEdit: "La table est actuellement occupée et ne peut pas être modifiée"
   },
   es: {
     seats: "asientos",
@@ -173,7 +173,7 @@ const COPY = {
     unavailable: "No disponible",
     available: "Disponible",
     occupied: "Ocupada",
-    occupiedCannotEdit: "La mesa esta actualmente ocupada y no se puede editar"
+    occupiedCannotEdit: "La mesa está actualmente ocupada y no se puede editar"
   }
 } as const;
 

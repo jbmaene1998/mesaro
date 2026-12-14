@@ -23,7 +23,7 @@ function usePublicRestaurantName() {
 
 export function GuestLayout({ children }: PropsWithChildren) {
   const { locale, setLocale, t } = useI18n();
-  const poweredBy = locale === "nl" ? "Aangedreven door" : locale === "fr" ? "Propulse par" : locale === "es" ? "Impulsado por" : "Powered by";
+  const poweredBy = locale === "nl" ? "Aangedreven door" : locale === "fr" ? "Propulsé par" : locale === "es" ? "Impulsado por" : "Powered by";
   const restaurantName = usePublicRestaurantName();
 
   return (
