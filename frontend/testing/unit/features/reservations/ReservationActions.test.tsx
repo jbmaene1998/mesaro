@@ -14,13 +14,7 @@ import { RestaurantContext } from "@/stores/restaurant-context";
 function buildReservation(status: Reservation["status"], when: "today" | "tomorrow" = "today"): Reservation {
   const timezone = "UTC";
   const now = Date.now();
-  let start = new Date(when === "tomorrow" ? now + 26 * 60 * 60 * 1000 : now + 30 * 60 * 1000);
-  if (when === "today") {
-    const today = formatInTimeZone(now, timezone, "yyyy-MM-dd");
-    if (formatInTimeZone(start, timezone, "yyyy-MM-dd") !== today) {
-      start = new Date(now);
-    }
-  }
+  const start = new Date(when === "tomorrow" ? now + 26 * 60 * 60 * 1000 : now + 30 * 60 * 1000);
   const end = new Date(start.getTime() + 90 * 60 * 1000);
   const date = formatInTimeZone(start, timezone, "yyyy-MM-dd");
   return {
