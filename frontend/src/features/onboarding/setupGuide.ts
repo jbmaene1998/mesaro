@@ -118,7 +118,7 @@ export function buildSetupGuideSteps(status: OnboardingGuideStatus, locale: Supp
       title: copy.vatTitle,
       help: copy.vatHelp,
       linkLabel: copy.vatLink,
-      linkTo: "/account#vat",
+      linkTo: "/settings/billing",
       complete: status.vatVerified
     },
     {

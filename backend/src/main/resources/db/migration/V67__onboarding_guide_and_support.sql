@@ -1,17 +1,7 @@
--- Setup-guide facts and the in-app support email type.
+-- Setup-guide widget fact and the in-app support email type.
 -- Merge after #62 (V63), #111 (V64), and #113 (V65, V66).
--- V64 may already have created user_account.vat_number (VARCHAR(32)).
--- This file does not change that column when it exists.
+-- VAT number and vat_validation_status belong to #111. This file does not touch them.
 -- booking_surface_seen_at is set when the public booking page or embed widget loads.
-
-ALTER TABLE user_account
-    ADD COLUMN IF NOT EXISTS vat_number VARCHAR(32);
-
-ALTER TABLE user_account
-    ADD COLUMN IF NOT EXISTS vat_verified_at TIMESTAMP;
-
-COMMENT ON COLUMN user_account.vat_verified_at IS
-    'When the stored VAT number passed the local format check on this branch. Not a VIES confirmation.';
 
 ALTER TABLE restaurant
     ADD COLUMN IF NOT EXISTS booking_surface_seen_at TIMESTAMP;

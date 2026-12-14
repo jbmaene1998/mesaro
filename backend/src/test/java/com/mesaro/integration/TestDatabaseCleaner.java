@@ -36,6 +36,7 @@ public class TestDatabaseCleaner {
         for (int attempt = 0; attempt < 3; attempt++) {
             try {
                 jdbcTemplate.execute("TRUNCATE " + tables + " RESTART IDENTITY CASCADE");
+                reseedBillingNumberSeries();
                 return;
             } catch (DataAccessException ex) {
                 last = ex;
@@ -45,5 +46,21 @@ public class TestDatabaseCleaner {
             }
         }
         throw last;
+    }
+
+    /**
+     * Truncate removes the V64 counter rows. Tests that issue invoices need them back at 1.
+     */
+    private void reseedBillingNumberSeries() {
+        Integer present = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM information_schema.tables "
+                        + "WHERE table_schema = 'public' AND table_name = 'billing_number_sequence'",
+                Integer.class);
+        if (present == null || present == 0) {
+            return;
+        }
+        jdbcTemplate.update(
+                "INSERT INTO billing_number_sequence (series, next_value) VALUES ('INVOICE', 1), ('CREDIT_NOTE', 1) "
+                        + "ON CONFLICT (series) DO NOTHING");
     }
 }

@@ -16,9 +16,6 @@ public record UpdateCurrentUserRequest(
         String fullName,
 
         @Size(max = 30, message = "Phone must not exceed 30 characters")
-        String phone,
-
-        @Size(max = 32, message = "VAT number must not exceed 32 characters")
-        String vatNumber
+        String phone
 ) {
 }

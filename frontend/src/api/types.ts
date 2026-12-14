@@ -251,6 +251,4 @@ export interface CurrentUser {
   fullName?: string | null;
   phone?: string | null;
   restaurants: UserRestaurant[];
-  vatNumber?: string | null;
-  vatVerified?: boolean;
 }

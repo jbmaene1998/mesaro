@@ -1,5 +1,6 @@
 package com.mesaro.onboarding;
 
+import com.mesaro.billing.vat.VatValidationStatus;
 import com.mesaro.reservation.ReservationRepository;
 import com.mesaro.restaurant.Restaurant;
 import com.mesaro.restaurant.RestaurantService;
@@ -43,7 +44,7 @@ public class OnboardingGuideService {
         boolean tablesConfigured = diningTableRepository.existsByRestaurantId(restaurantId);
         boolean testBookingRecorded = reservationRepository.existsByRestaurant_Id(restaurantId);
         return new OnboardingGuideResponse(
-                user.isVatVerified(),
+                user.getVatValidationStatus() == VatValidationStatus.VALID,
                 user.isEmailVerified(),
                 shiftsConfigured,
                 tablesConfigured,

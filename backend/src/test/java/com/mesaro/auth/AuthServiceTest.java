@@ -80,6 +80,8 @@ class AuthServiceTest {
     private AuditService auditService;
     @Mock
     private TokenDenylistService tokenDenylistService;
+    @Mock
+    private com.mesaro.billing.vat.VatProfileService vatProfileService;
 
     private AuthService authService;
 
@@ -103,6 +105,7 @@ class AuthServiceTest {
                 emailVerificationService,
                 auditService,
                 tokenDenylistService,
+                vatProfileService,
                 7
         );
     }
@@ -240,7 +243,8 @@ class AuthServiceTest {
                 "secret123",
                 null,
                 null,
-                "BE0123456749"
+                null,
+                null
         ));
 
         assertThat(response.email()).isEqualTo("owner@example.com");

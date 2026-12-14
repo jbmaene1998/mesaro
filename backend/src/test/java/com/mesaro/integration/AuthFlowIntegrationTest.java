@@ -143,7 +143,8 @@ class AuthFlowIntegrationTest extends IntegrationTestBase {
                 "secret123",
                 null,
                 null,
-                "BE0123456749"
+                null,
+                null
         );
 
         mockMvc.perform(post("/api/auth/register")
@@ -156,8 +157,6 @@ class AuthFlowIntegrationTest extends IntegrationTestBase {
 
         UserAccount user = userAccountRepository.findByEmail("signup-owner@example.com").orElseThrow();
         assertThat(user.isEmailVerified()).isFalse();
-        assertThat(user.getVatNumber()).isEqualTo("BE0123456749");
-        assertThat(user.isVatVerified()).isTrue();
 
         mockMvc.perform(post("/api/auth/login")
                         .with(requestPost -> {
@@ -177,7 +176,8 @@ class AuthFlowIntegrationTest extends IntegrationTestBase {
                 "secret123",
                 null,
                 null,
-                "BE0123456749"
+                null,
+                null
         );
 
         RegisterRequest second = new RegisterRequest(
@@ -185,7 +185,8 @@ class AuthFlowIntegrationTest extends IntegrationTestBase {
                 "secret123",
                 null,
                 null,
-                "BE0123456749"
+                null,
+                null
         );
 
         mockMvc.perform(post("/api/auth/register")

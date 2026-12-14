@@ -1,6 +1,7 @@
 package com.mesaro.user;
 
 import com.mesaro.billing.SubscriptionStatus;
+import com.mesaro.billing.vat.VatValidationStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -60,6 +61,28 @@ public class UserAccount {
     @Column(name = "past_due_since")
     private Instant pastDueSince;
 
+    @Column(name = "billing_country", length = 2)
+    private String billingCountry;
+
+    @Column(name = "billing_legal_name", length = 200)
+    private String billingLegalName;
+
+    @Column(name = "billing_address_line", length = 200)
+    private String billingAddressLine;
+
+    @Column(name = "billing_city", length = 120)
+    private String billingCity;
+
+    @Column(name = "billing_postal_code", length = 20)
+    private String billingPostalCode;
+
+    @Column(name = "vat_number", length = 32)
+    private String vatNumber;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "vat_validation_status", nullable = false, length = 20)
+    private VatValidationStatus vatValidationStatus = VatValidationStatus.NONE;
+
     /**
      * When billing status is CANCELED, platform access continues until this instant
      * (the end of the Stripe period already paid for). Null means no leftover paid period.
@@ -75,13 +98,6 @@ public class UserAccount {
 
     @Column(name = "email_verified_at")
     private Instant emailVerifiedAt;
-
-    /** EU VAT number after a local format check. Not a VIES lookup. */
-    @Column(name = "vat_number", length = 32)
-    private String vatNumber;
-
-    @Column(name = "vat_verified_at")
-    private Instant vatVerifiedAt;
 
     protected UserAccount() {
     }
@@ -240,6 +256,46 @@ public class UserAccount {
         this.billingAccessUntil = billingAccessUntil;
     }
 
+    public String getBillingCountry() {
+        return billingCountry;
+    }
+
+    public void setBillingCountry(String billingCountry) {
+        this.billingCountry = billingCountry;
+    }
+
+    public String getBillingLegalName() {
+        return billingLegalName;
+    }
+
+    public void setBillingLegalName(String billingLegalName) {
+        this.billingLegalName = billingLegalName;
+    }
+
+    public String getBillingAddressLine() {
+        return billingAddressLine;
+    }
+
+    public void setBillingAddressLine(String billingAddressLine) {
+        this.billingAddressLine = billingAddressLine;
+    }
+
+    public String getBillingCity() {
+        return billingCity;
+    }
+
+    public void setBillingCity(String billingCity) {
+        this.billingCity = billingCity;
+    }
+
+    public String getBillingPostalCode() {
+        return billingPostalCode;
+    }
+
+    public void setBillingPostalCode(String billingPostalCode) {
+        this.billingPostalCode = billingPostalCode;
+    }
+
     public String getVatNumber() {
         return vatNumber;
     }
@@ -248,17 +304,12 @@ public class UserAccount {
         this.vatNumber = vatNumber;
     }
 
-    public Instant getVatVerifiedAt() {
-        return vatVerifiedAt;
+    public VatValidationStatus getVatValidationStatus() {
+        return vatValidationStatus == null ? VatValidationStatus.NONE : vatValidationStatus;
     }
 
-    public boolean isVatVerified() {
-        return vatNumber != null && !vatNumber.isBlank() && vatVerifiedAt != null;
-    }
-
-    public void markVatVerified(String normalizedVatNumber, Instant when) {
-        this.vatNumber = normalizedVatNumber;
-        this.vatVerifiedAt = when;
+    public void setVatValidationStatus(VatValidationStatus vatValidationStatus) {
+        this.vatValidationStatus = vatValidationStatus == null ? VatValidationStatus.NONE : vatValidationStatus;
     }
 
 }

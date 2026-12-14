@@ -17,7 +17,8 @@ export interface RegisterPayload {
   password: string;
   ownerName?: string;
   ownerPhone?: string;
-  vatNumber: string;
+  billingCountry?: string;
+  vatNumber?: string;
 }
 
 interface ResetPasswordPayload {
@@ -29,7 +30,6 @@ interface UpdateCurrentUserPayload {
   email: string;
   fullName?: string;
   phone?: string;
-  vatNumber?: string;
 }
 
 interface ChangePasswordPayload {

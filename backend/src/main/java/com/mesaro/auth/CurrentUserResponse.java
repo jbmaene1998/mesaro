@@ -8,8 +8,6 @@ public record CurrentUserResponse(
         String fullName,
         String phone,
         List<AuthRestaurantSummary> restaurants,
-        int maxRestaurants,
-        String vatNumber,
-        boolean vatVerified
+        int maxRestaurants
 ) {
 }

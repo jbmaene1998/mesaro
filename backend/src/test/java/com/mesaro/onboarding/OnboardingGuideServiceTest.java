@@ -1,5 +1,6 @@
 package com.mesaro.onboarding;
 
+import com.mesaro.billing.vat.VatValidationStatus;
 import com.mesaro.reservation.ReservationRepository;
 import com.mesaro.restaurant.Restaurant;
 import com.mesaro.restaurant.RestaurantService;
@@ -46,7 +47,7 @@ class OnboardingGuideServiceTest {
     void readsStoredFactsInsteadOfClickState() {
         UserAccount owner = new UserAccount("owner@example.com", "hash");
         owner.markEmailUnverified();
-        owner.markVatVerified("BE0123456749", Instant.parse("2026-01-01T00:00:00Z"));
+        owner.setVatValidationStatus(VatValidationStatus.VALID);
         Restaurant restaurant = new Restaurant("North", "north", "Europe/Brussels");
         restaurant.setBookingEnabled(true);
         restaurant.setBookingSurfaceSeenAt(Instant.parse("2026-02-01T00:00:00Z"));
