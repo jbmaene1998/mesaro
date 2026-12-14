@@ -23,6 +23,9 @@ import com.mesaro.user.UserRestaurant;
 import com.mesaro.user.UserRestaurantRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -32,10 +35,11 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
@@ -47,7 +51,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@Import(AdminReservationLifecycleIntegrationTest.MiddayClockConfig.class)
 class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
+
+    /** Monday 15 June 2026, 12:00 UTC. Seating and the slot stay on this service day. */
+    private static final Instant MIDDAY = Instant.parse("2026-06-15T12:00:00Z");
+    private static final LocalDate SERVICE_DAY = LocalDate.of(2026, 6, 15);
+    private static final LocalTime SLOT = LocalTime.of(12, 20);
+
+    @TestConfiguration
+    static class MiddayClockConfig {
+        @Bean
+        Clock clock() {
+            return Clock.fixed(MIDDAY, ZoneOffset.UTC);
+        }
+    }
 
     @Autowired
     private MockMvc mockMvc;
@@ -82,12 +100,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
-        LocalDate date = soon.toLocalDate();
-        LocalTime time = soon.toLocalTime();
-
-        Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
+        Shift shift = new Shift(restaurant, "Service", SERVICE_DAY.getDayOfWeek(),
                 LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
@@ -99,8 +112,8 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         Authentication auth = authFor(staff.getId(), staff.getEmail(), restaurant.getId(), RestaurantRole.MANAGER);
 
         AdminReservationCreateRequest createRequest = new AdminReservationCreateRequest(
-                date,
-                time,
+                SERVICE_DAY,
+                SLOT,
                 2,
                 "Walk-in Guest",
                 "guest@example.com",
@@ -173,12 +186,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
-        LocalDate date = soon.toLocalDate();
-        LocalTime time = soon.toLocalTime();
-
-        Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
+        Shift shift = new Shift(restaurant, "Service", SERVICE_DAY.getDayOfWeek(),
                 LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
         shift.setStatus(ShiftStatus.ACTIVE);
         shiftRepository.save(shift);
@@ -190,8 +198,8 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         Authentication auth = authFor(staff.getId(), staff.getEmail(), restaurant.getId(), RestaurantRole.MANAGER);
 
         AdminReservationCreateRequest createRequest = new AdminReservationCreateRequest(
-                date,
-                time,
+                SERVICE_DAY,
+                SLOT,
                 2,
                 "Walk-in Guest",
                 null,

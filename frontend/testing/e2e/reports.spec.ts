@@ -3,14 +3,22 @@ import { test, expect } from '@playwright/test';
 import { loginAs } from './helpers/auth';
 
 const mockSummary = {
-  totalReservations: 42,
-  totalCovers: 98,
-  avgPartySize: 2.3,
-  noShowRate: 5.2,
-  cancellationRate: 8.1,
-  byStatus: {},
-  dailyTrend: [],
-  shiftPerformance: []
+  restaurantId: "1",
+  restaurantName: "Bonita Calle Larios",
+  timezone: "Europe/Brussels",
+  startDate: "2026-12-01",
+  endDate: "2026-12-13",
+  generatedAt: "2026-12-13T12:00:00Z",
+  totals: {
+    totalReservations: 42,
+    totalCovers: 98,
+    averagePartySize: 2.3,
+    noShowRatePercent: 5.2,
+    cancellationRatePercent: 8.1
+  },
+  statusBreakdown: {},
+  dailyBreakdown: [],
+  shiftBreakdown: []
 };
 
 test.describe('Reports Page', () => {
@@ -38,11 +46,11 @@ test.describe('Reports Page', () => {
     });
 
     test('renders Reports heading', async ({ page }) => {
-      await expect(page.getByRole('heading', { name: /reports/i })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();
     });
 
     test('metric cards are visible', async ({ page }) => {
-      await expect(page.getByText(/total reservations/i)).toBeVisible();
+      await expect(page.getByText("42", { exact: true })).toBeVisible();
     });
 
     test('date range quick buttons are visible', async ({ page }) => {
@@ -54,14 +62,17 @@ test.describe('Reports Page', () => {
     });
 
     test('shows error state when summary API returns 500', async ({ page }) => {
-      await page.route('**/api/reports/summary**', route => route.fulfill({ status: 500 }));
-      await page.reload();
-      await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+      await page.unroute('**/api/reports/summary**');
+      await page.route('**/reports/summary**', route =>
+        route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' })
+      );
+      await page.goto('/reports');
+      await expect(page.getByText(/unable to load report summary/i)).toBeVisible();
     });
 
     test('responsive: heading and quick buttons visible at 375 × 812', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
-      await expect(page.getByRole('heading', { name: /reports/i })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();
     });
   });
 });
