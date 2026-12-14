@@ -12,7 +12,6 @@ test.describe('Billing Success Page', () => {
     await page.route('**/api/billing/checkout/confirm**', route =>
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
-    await loginAs(page, 'owner');
     await page.goto('/billing/success?session_id=mock-session-123');
     await expect(page.getByRole('heading', { name: /you're all set/i })).toBeVisible();
   });
@@ -22,7 +21,6 @@ test.describe('Billing Success Page', () => {
     await page.route('**/api/billing/checkout/confirm**', route =>
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
-    await loginAs(page, 'owner');
     await page.goto('/billing/success?session_id=mock-session-123');
     const decline = page.getByRole('button', { name: 'Decline' });
     if (await decline.isVisible()) {
@@ -35,7 +33,6 @@ test.describe('Billing Success Page', () => {
   test('shows error when confirmation API returns 500', async ({ page }) => {
     await loginAs(page, 'owner');
     await page.route('**/api/billing/checkout/confirm**', route => route.fulfill({ status: 500 }));
-    await loginAs(page, 'owner');
     await page.goto('/billing/success?session_id=mock-session-123');
     await expect(page.getByRole('heading', { name: /something went wrong/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /retry/i })).toBeVisible();
