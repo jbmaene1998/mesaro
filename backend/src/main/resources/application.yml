@@ -189,6 +189,20 @@ app:
       api-base-url: ${RESEND_API_BASE_URL:https://api.resend.com}
 
   # ---------------------------------------------------------------------------
+  # Outbox
+  # Failed handlers retry with exponential backoff (1m, 2m, 4m, … capped at 4h,
+  # ±20% jitter) and are dead-lettered after 10 attempts. A worker holds the row
+  # lock for the duration of the send.
+  # ---------------------------------------------------------------------------
+  outbox:
+    interval-ms: ${OUTBOX_INTERVAL_MS:5000}
+    max-attempts: ${OUTBOX_MAX_ATTEMPTS:10}
+    initial-delay: ${OUTBOX_INITIAL_DELAY:PT1M}
+    multiplier: ${OUTBOX_MULTIPLIER:2.0}
+    max-delay: ${OUTBOX_MAX_DELAY:PT4H}
+    jitter-ratio: ${OUTBOX_JITTER_RATIO:0.2}
+
+  # ---------------------------------------------------------------------------
   # Hold Configuration
   # ---------------------------------------------------------------------------
   hold:
@@ -312,8 +326,10 @@ app:
   # ---------------------------------------------------------------------------
   gdpr:
     retention-enabled: ${GDPR_RETENTION_ENABLED:true}
-    # Also used to purge processed outbox_event rows that may contain guest PII.
     reservation-pii-retention-days: ${GDPR_RESERVATION_PII_RETENTION_DAYS:365}
+    # Processed outbox_event rows are email logs. GdprRetentionService deletes them
+    # after 30 days. That cutoff is fixed: it does not follow this 365-day value
+    # or email-log-retention-days. Unprocessed rows stay on guest anonymisation.
     email-log-retention-days: ${GDPR_EMAIL_LOG_RETENTION_DAYS:365}
     audit-log-retention-days: ${GDPR_AUDIT_LOG_RETENTION_DAYS:365}
     retention-cron: ${GDPR_RETENTION_CRON:0 15 2 * * *}

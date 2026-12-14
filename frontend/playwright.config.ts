@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const remoteBaseURL = process.env.PLAYWRIGHT_BASE_URL?.trim();
+const remoteBaseURL = (process.env.E2E_BASE_URL || process.env.PLAYWRIGHT_BASE_URL || "").trim();
 const localPort = 3000;
 const localBaseURL = `http://127.0.0.1:${localPort}`;
 const baseURL = remoteBaseURL || localBaseURL;
@@ -48,6 +48,14 @@ export default defineConfig({
         {
           name: "webkit",
           use: { ...devices["Desktop Safari"] }
+        },
+        {
+          name: "mobile-chrome",
+          use: { ...devices["Pixel 7"] }
+        },
+        {
+          name: "mobile-safari",
+          use: { ...devices["iPhone 14"] }
         }
       ]
 });
