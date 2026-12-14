@@ -36,7 +36,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
-import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
@@ -76,15 +75,15 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
 
     @Test
     void adminReservationLifecycle_create_seat_complete() throws Exception {
-        ZoneId zone = middayZone();
-        Restaurant restaurantDraft = new Restaurant("Test", "test", zone.getId());
+        Restaurant restaurantDraft = new Restaurant("Test", "test", "UTC");
         restaurantDraft.setBookingEnabled(true);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        LocalDateTime soon = LocalDateTime.now(zone).plusMinutes(20).withSecond(0).withNano(0);
+        ZoneId utc = ZoneId.of("UTC");
+        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
@@ -167,15 +166,15 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
 
     @Test
     void walkIn_createWithSeatImmediately_setsSeatedStatus() throws Exception {
-        ZoneId zone = middayZone();
-        Restaurant restaurantDraft = new Restaurant("Test Seat", "test-seat", zone.getId());
+        Restaurant restaurantDraft = new Restaurant("Test Seat", "test-seat", "UTC");
         restaurantDraft.setBookingEnabled(true);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        LocalDateTime soon = LocalDateTime.now(zone).plusMinutes(20).withSecond(0).withNano(0);
+        ZoneId utc = ZoneId.of("UTC");
+        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
@@ -212,13 +211,6 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.status").value("SEATED"))
                 .andExpect(jsonPath("$.data.guestEmail").value(""));
-    }
-
-    /** Local noon, so a +20 minute booking still fits a same-day shift near UTC midnight. */
-    private static ZoneId middayZone() {
-        int utcHour = LocalDateTime.now(ZoneOffset.UTC).getHour();
-        int offsetHours = Math.max(-12, Math.min(14, 12 - utcHour));
-        return ZoneOffset.ofHours(offsetHours);
     }
 
     private Authentication authFor(Long userId, String email, Long restaurantId, RestaurantRole role) {
