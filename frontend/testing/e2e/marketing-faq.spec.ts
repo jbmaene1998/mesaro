@@ -10,9 +10,10 @@ test.describe('FAQ Page', () => {
   });
 
   test('accordion items expand on click', async ({ page }) => {
-    const trigger = page.locator('button[aria-expanded]').first();
-    await trigger.click();
+    const trigger = page.getByRole('button', { name: /how much does mesaro cost/i });
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('try it free CTA link navigates to /register', async ({ page }) => {

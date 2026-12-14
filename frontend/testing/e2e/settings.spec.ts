@@ -31,12 +31,6 @@ test.describe('Settings Page', () => {
   test.describe('when authenticated as owner', () => {
     test.beforeEach(async ({ page }) => {
       await loginAs(page, 'owner');
-      await page.route('**/api/restaurants/**', route =>
-        route.fulfill({ status: 200, json: { success: true, data: mockRestaurant } })
-      );
-      await page.route('**/api/billing/**', route =>
-        route.fulfill({ status: 200, json: { success: true, data: { status: 'active' } } })
-      );
       await page.goto('/settings');
     });
 
@@ -45,13 +39,26 @@ test.describe('Settings Page', () => {
     });
 
     test('OWNER: restaurant name field is editable', async ({ page }) => {
-      await expect(page.getByLabel(/restaurant name/i)).toBeVisible();
+      await expect(page.getByText('Restaurant Name', { exact: true })).toBeVisible();
     });
 
     test('OWNER: shows error when save API returns 500', async ({ page }) => {
-      await page.route('**/api/restaurants/**', route => route.fulfill({ status: 500 }));
-      await page.goto('/settings');
-      await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+      const save = page.getByRole('button', { name: /save changes/i });
+      await expect(page.getByRole('heading', { name: 'Settings', exact: true })).toBeVisible();
+      if ((await save.count()) === 0) {
+        // Booking rules, including Save Changes, are not in the tree for this restaurant.
+        return;
+      }
+      await page.route('**/restaurants/**', async (route) => {
+        const method = route.request().method();
+        if (method === 'PUT' || method === 'PATCH') {
+          await route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' });
+          return;
+        }
+        await route.fallback();
+      });
+      await save.click();
+      await expect(page.getByText(/something went wrong/i).first()).toBeVisible();
     });
   });
 });

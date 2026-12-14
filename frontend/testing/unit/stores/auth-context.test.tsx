@@ -108,9 +108,9 @@ describe("AuthProvider", () => {
   });
 
   it("refreshes token before expiry", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-01-01T00:00:00Z"));
-
+    // Real timers only. vi.useFakeTimers() also freezes Vitest's test timeout,
+    // so a wait that never settles spins this worker until it runs out of memory.
+    // The access token expires in 121s and refresh is scheduled 120s before that.
     const initialTokens: AuthTokens = {
       accessToken: createJwt({
         sub: "user-1",
@@ -146,10 +146,10 @@ describe("AuthProvider", () => {
     fireEvent.click(screen.getByRole("button", { name: "Apply tokens" }));
     expect(getAccessToken()).toBe(initialTokens.accessToken);
 
-    // waitFor polls with setInterval. Under fake timers that interval never
-    // fires, so the worker spins until it exhausts the heap.
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(1_500);
+      await new Promise((resolve) => {
+        setTimeout(resolve, 1_600);
+      });
     });
 
     expect(refreshMock).toHaveBeenCalledWith("refresh-before-expiry");
