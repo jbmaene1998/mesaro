@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { formatInTimeZone } from "date-fns-tz";
 import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Reservation, UserRole } from "@/api/types";
 import { ReservationActions } from "@/features/reservations/components/ReservationActions";
@@ -11,9 +11,11 @@ import { I18nProvider } from "@/i18n";
 import { AuthContext } from "@/stores/auth-context";
 import { RestaurantContext } from "@/stores/restaurant-context";
 
+const MIDDAY_UTC = new Date("2026-06-15T12:00:00Z");
+
 function buildReservation(status: Reservation["status"], when: "today" | "tomorrow" = "today"): Reservation {
   const timezone = "UTC";
-  const now = Date.now();
+  const now = MIDDAY_UTC.getTime();
   const start = new Date(when === "tomorrow" ? now + 26 * 60 * 60 * 1000 : now + 30 * 60 * 1000);
   const end = new Date(start.getTime() + 90 * 60 * 1000);
   const date = formatInTimeZone(start, timezone, "yyyy-MM-dd");
@@ -82,6 +84,15 @@ function renderActions(role: UserRole, reservation: Reservation) {
 }
 
 describe("ReservationActions", () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(MIDDAY_UTC);
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("shows Seat for CONFIRMED reservation on its service day", async () => {
     const user = userEvent.setup();
     renderActions("MANAGER", buildReservation("CONFIRMED", "today"));
