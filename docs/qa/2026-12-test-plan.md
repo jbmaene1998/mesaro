@@ -34,12 +34,14 @@ Synthetic identities only: `*@example.com`, `+32000000000`, names such as `QA Gu
 - Register at `/register`. Login before verification returns `EMAIL_NOT_VERIFIED`.
 - Verify with the token from the email. Resend. Expired and reused tokens.
 - Edge: duplicate email, invalid email, huge payload, accents and long names, double submit.
+- Spanish signup form: every English key has an `es` string. Accents are stripped (`Contraseña`, `sesión`, `verificación`) — FAIL #116. The verification email subject is `Verify your account` in both Resend and SMTP — FAIL #117.
 - **BLOCKED here:** real inbox delivery.
 
 ### 2. Login and roles
 
 - Owner, manager, staff. Billing and restaurant settings are owner-only. Staff can seat, complete, no-show, cancel, switch tables. Manager adds shifts, staff, closures, reports.
 - Expired access token refreshes. Logout denylists the access token. Wrong password. Unverified account.
+- Owner dashboard in Spanish: every `dashboard.*` and `nav.*` key has an `es` value. Accents are stripped (`Métricas`, `Próximas`, `Configuración`, `Cerrar sesión`) and the walk-in action stays `Nuevo walk-in` — FAIL #116. Loanwords left as-is: FAQ, No-show, Zoom.
 
 ### 3. Restaurant setup and go-live wizard
 
@@ -58,6 +60,7 @@ Synthetic identities only: `*@example.com`, `+32000000000`, names such as `QA Gu
 
 - `/r/:slug` and `/embed/:slug`. Date, shift, party size, guest details, confirm. No guest account.
 - Past dates, party size above the restaurant maximum, fully booked slot, double submit, XSS and SQL text stored as text, slow network.
+- Spanish (`es`): the demo restaurant locale is `es-ES`, so `/r/demo-restaurant` opens in Spanish. Playwright `Guest booking page renders in Spanish` checks the date step, the slot list (`disponible`), and the confirm form (`Nombre`, `Correo`, `Confirmar reserva`) with no English `Check Availability` / `Confirm Reservation` / `Hold Timer`. Accent-stripped booking copy (`numero`, `Tamano`) is FAIL #86. Confirm-step validation (`Name must be at least 2 characters` and the email, phone, and notes messages) stays English — FAIL #115.
 
 ### 7. Holds and concurrency
 
@@ -70,9 +73,9 @@ Synthetic identities only: `*@example.com`, `+32000000000`, names such as `QA Gu
 
 ### 9. Guest emails EN/NL/FR/ES
 
-- Promise: confirmation with ICS in the restaurant language. Code today is English only (issue #90).
+- Promise: confirmation with ICS in the restaurant language, including Spanish. Confirmation subject is `Reservation Confirmed`. Cancellation subject is `Your reservation was cancelled`. Both are `Locale.ENGLISH` / hardcoded English in `ReservationEmailComposer`, `ResendEmailService`, and `SmtpEmailService` — FAIL #90 for es as well as nl and fr.
 - Reminder job exists (about 2 hours before). Production switch is **[CONFIRM]**.
-- **BLOCKED:** real delivery and spam-folder checks.
+- **BLOCKED:** real delivery and spam-folder checks. Owner verification mail is a separate FAIL (#117), not this flow.
 
 ### 10. Reports
 

@@ -6,7 +6,7 @@ Restaurant: the staging demo slug from the environment, not a customer.
 
 1. On mobile data, open the marketing home page. The cookie banner is visible. Do not accept yet. The page text is readable without horizontal scrolling.
 2. Decline analytics. Reload. The choice sticks.
-3. Switch the site language to NL, then FR, then ES, then back to EN. Buttons and headings change. Accents in FR and ES are still visible (see #86 if they are not).
+3. Switch the site language to NL, then FR, then ES, then back to EN. Buttons and headings change. Accents in FR and ES are still visible (see #86 on the booking form, and #116 on the owner dashboard and signup, if they are not).
 4. Open the public booking page `/r/<slug>` in EN.
 5. Pick tomorrow, party size 2, and a lunch or dinner time. The slot list is tappable (about 44px). No console error is required for this checklist; if the browser offers one, note it.
 6. Enter the synthetic guest and confirm. The confirmation screen shows the code. Leave the tab open.

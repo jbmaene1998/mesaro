@@ -62,7 +62,10 @@ The 15-minute duration fixture that makes those two tests pass after 22:00 UTC i
 
 | Issue | Severity | State |
 |-------|----------|--------|
-| #90 Guest emails are English only | P1 | Open. Not fixed |
+| #90 Guest emails are English only | P1 | Open. Not fixed. Includes Spanish confirmation and cancellation |
+| #115 Guest confirm form validation stays English | P2 | Open. Not fixed |
+| #116 Spanish owner dashboard and signup copy drops accents | P2 | Open. Not fixed. Booking-form accents stay #86 |
+| #117 Owner signup emails are English only | P1 | Open. Not fixed |
 | #91 Google Fonts load before consent | P2 | Open. Not fixed |
 | #92 VAT, reverse charge, IVA, credit notes, invoice numbers | P1 | Open. Not implemented. Not built in this pass |
 | #93 No owner data export | P2 | Open. Not implemented |
@@ -107,7 +110,7 @@ Source: the 13 December FAQ and onboarding checklist. **[OPEN]** and **[CONFIRM]
 | Product name Agasari, €49.99 per restaurant per month | Billing copy and `BillingService` | PASS on the price constant and copy. Live charge BLOCKED |
 | 14-day trial, no card **[CONFIRM]** | `UserAccount` sets `trialEndsAt` to now + 14 days | PASS in code. Founder confirmation still open |
 | Email verification before first sign-in | `AuthService` | PASS |
-| Languages EN/NL/FR/ES | UI locales exist; emails do not | FAIL #90 for emails. Guest booking starts in Spanish (`es-ES` seed) and the spec switches the header control to English; that booking passed |
+| Languages EN/NL/FR/ES | UI locales exist; Spanish is a launch market | Guest booking page renders in Spanish on Chromium, Firefox, WebKit, Pixel 7, and iPhone 14 (14 Dec). Accents FAIL #86. Confirm validation FAIL #115. Owner dashboard and signup accents FAIL #116. Guest confirmation and cancel mail FAIL #90. Owner verify/welcome/reset mail FAIL #117 |
 | Hold about 3 minutes | `HoldService` default | PASS |
 | Guests cannot modify or reschedule | No guest modify API | PASS as a current limitation. #84 tracks the UX gap |
 | Reminder about 2 hours before **[CONFIRM]** | Reminder job exists | BLOCKED on the production switch |
