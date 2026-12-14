@@ -19,6 +19,8 @@ describe("buildReservationIcs", () => {
   it("stores a winter Brussels start as restaurant-local time with TZID", () => {
     const content = ics("2026-12-14", "11:30");
     expect(content).toContain("DTSTART;TZID=Europe/Brussels:20261214T113000");
+    expect(content).not.toContain("mesaro.com");
+    expect(content).toContain("UID:RES-1@example.test");
     expect(content).toContain("DTEND;TZID=Europe/Brussels:20261214T130000");
     expect(content).not.toContain("DTSTART:20261214T103000Z");
     expect(content).not.toContain("DTSTART:20261214T123000Z");

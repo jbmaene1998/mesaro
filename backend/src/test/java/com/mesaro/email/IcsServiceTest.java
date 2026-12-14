@@ -15,7 +15,7 @@ class IcsServiceTest {
 
     @BeforeEach
     void setUp() {
-        icsService = new IcsService();
+        icsService = new IcsService("example.test");
     }
 
     @Test
@@ -28,7 +28,7 @@ class IcsServiceTest {
         Instant startUtc = Instant.parse("2024-12-15T18:00:00Z");
         Instant endUtc = Instant.parse("2024-12-15T20:00:00Z");
         ZoneId timezone = ZoneId.of("Europe/Brussels");
-        String organizerEmail = "noreply@mesaro.com";
+        String organizerEmail = "noreply@example.test";
 
         // When
         byte[] icsBytes = icsService.generateReservationIcs(
@@ -42,7 +42,7 @@ class IcsServiceTest {
         assertTrue(icsContent.contains("END:VEVENT"), "Should contain VEVENT end");
 
         // Required fields per RFC5545
-        assertTrue(icsContent.contains("UID:" + uid + "@mesaro.com"), "Should contain UID");
+        assertTrue(icsContent.contains("UID:" + uid + "@example.test"), "Should contain UID");
         assertTrue(icsContent.contains("DTSTART;TZID=Europe/Brussels:"), "Should contain DTSTART with timezone");
         assertTrue(icsContent.contains("DTEND;TZID=Europe/Brussels:"), "Should contain DTEND with timezone");
         assertTrue(icsContent.contains("DTSTAMP:"), "Should contain DTSTAMP");
@@ -129,12 +129,35 @@ class IcsServiceTest {
         String icsContent = new String(icsBytes, StandardCharsets.UTF_8);
 
         // Then - should not throw and should contain required fields
-        assertTrue(icsContent.contains("UID:TEST-003@mesaro.com"));
+        assertTrue(icsContent.contains("UID:TEST-003@example.test"));
         assertTrue(icsContent.contains("DTSTART;"));
         assertTrue(icsContent.contains("DTEND;"));
         assertFalse(icsContent.contains("DESCRIPTION:"), "Should not contain empty DESCRIPTION");
         assertFalse(icsContent.contains("LOCATION:"), "Should not contain empty LOCATION");
         assertFalse(icsContent.contains("ORGANIZER:"), "Should not contain empty ORGANIZER");
+    }
+
+    @Test
+    void generateReservationIcs_usesConfiguredSenderDomain() {
+        IcsService custom = new IcsService("calendar.example.test");
+        byte[] icsBytes = custom.generateReservationIcs(
+                "TEST-UID", "Test", null, null,
+                Instant.parse("2024-12-15T18:00:00Z"),
+                Instant.parse("2024-12-15T20:00:00Z"),
+                ZoneId.of("UTC"),
+                null);
+        String icsContent = new String(icsBytes, StandardCharsets.UTF_8);
+        IcsService named = new IcsService("example.test", "Northstar");
+        String namedIcs = new String(named.generateReservationIcs(
+                "TEST-UID", "Test", null, null,
+                Instant.parse("2024-12-15T18:00:00Z"),
+                Instant.parse("2024-12-15T20:00:00Z"),
+                ZoneId.of("UTC"),
+                null), StandardCharsets.UTF_8);
+        assertTrue(namedIcs.contains("PRODID:-//Northstar//Reservation System//EN"));
+        assertTrue(icsContent.contains("UID:TEST-UID@calendar.example.test"));
+        assertFalse(icsContent.contains("mesaro.com"));
+        assertFalse(icsContent.contains("mesaro.app"));
     }
 
     @Test

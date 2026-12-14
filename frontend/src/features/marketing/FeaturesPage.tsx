@@ -8,6 +8,7 @@ import { GsapSplitReveal } from "@/features/marketing/motion/GsapText";
 import { ParallaxImage } from "@/features/marketing/motion/ParallaxImage";
 import { Reveal } from "@/features/marketing/motion/Reveal";
 import { useI18n, type SupportedLocale } from "@/i18n";
+import { fillSupportEmail, PRODUCT_NAME } from "@/lib/publicSite";
 
 const COPY: Record<SupportedLocale, {
   metaTitle: string;
@@ -237,7 +238,7 @@ const COPY: Record<SupportedLocale, {
 
 export function FeaturesPage() {
   const { locale, t } = useI18n();
-  const copy = COPY[locale];
+  const copy = fillSupportEmail(COPY[locale]);
 
   usePageMeta({ title: copy.metaTitle, description: copy.description });
 
@@ -261,7 +262,7 @@ export function FeaturesPage() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
           >
-            <p className="mk-display text-[clamp(3rem,10vw,6rem)] leading-[1.05] text-[var(--mk-mist)]">Mesaro</p>
+            <p className="mk-display text-[clamp(3rem,10vw,6rem)] leading-[1.05] text-[var(--mk-mist)]">{PRODUCT_NAME}</p>
             <p className="mk-eyebrow mt-6">{copy.heroBadge}</p>
             <h1 className="mt-3 text-2xl font-medium text-[var(--mk-stone)] sm:text-3xl">{copy.heroTitle}</h1>
             <p className="mt-4 max-w-xl text-[var(--mk-pewter)]">{copy.heroLead}</p>

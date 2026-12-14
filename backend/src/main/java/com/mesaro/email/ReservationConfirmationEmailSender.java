@@ -37,7 +37,7 @@ public class ReservationConfirmationEmailSender {
             EmailService emailService,
             IcsService icsService,
             @Value("${app.frontend-url:http://localhost:3000}") String frontendUrl,
-            @Value("${app.email.from-address:noreply@mesaro.com}") String fromEmail) {
+            @Value("${app.email.from-address:noreply@example.test}") String fromEmail) {
         this.emailService = emailService;
         this.icsService = icsService;
         this.frontendUrl = frontendUrl;

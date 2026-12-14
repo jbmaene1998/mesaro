@@ -1,6 +1,7 @@
 import { formatInTimeZone } from "date-fns-tz";
 
 import { zonedWallTimeToUtc } from "@/features/booking/zonedWallTime";
+import { PRODUCT_NAME, senderDomain } from "@/lib/publicSite";
 
 const DEFAULT_DURATION_MS = 90 * 60 * 1000;
 
@@ -30,9 +31,9 @@ export function buildReservationIcs(input: ReservationCalendarInput): string {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Mesaro//Reservation//EN",
+    `PRODID:-//${PRODUCT_NAME}//Reservation//EN`,
     "BEGIN:VEVENT",
-    `UID:${input.confirmationCode}@mesaro.com`,
+    `UID:${input.confirmationCode}@${senderDomain()}`,
     `DTSTAMP:${dtStamp}`,
     `DTSTART;TZID=${zone}:${dtStart}`,
     `DTEND;TZID=${zone}:${dtEnd}`,

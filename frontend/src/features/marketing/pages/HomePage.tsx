@@ -10,6 +10,8 @@ import { ParallaxImage } from "@/features/marketing/motion/ParallaxImage";
 import { Reveal } from "@/features/marketing/motion/Reveal";
 import { useI18n, type SupportedLocale } from "@/i18n";
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
+import { CANCELLATION_SUMMARY, GUEST_RETENTION_SUMMARY } from "@/lib/guestRetentionCopy";
+import { fillSupportEmail, marketingAbsolute, marketingHreflang, PRODUCT_NAME } from "@/lib/publicSite";
 
 type Copy = {
   metaTitle: string;
@@ -124,7 +126,11 @@ const COPY: Record<SupportedLocale, Copy> = {
       },
       {
         question: "What happens to my reservation data if I cancel?",
-        answer: "Your data stays accessible for 30 days after your subscription ends. You can export it during that window. After 30 days, it is permanently deleted."
+        answer: CANCELLATION_SUMMARY.en
+      },
+      {
+        question: "How long is guest data kept?",
+        answer: GUEST_RETENTION_SUMMARY.en
       },
       {
         question: "Does Mesaro replace phone reservations?",
@@ -227,7 +233,11 @@ const COPY: Record<SupportedLocale, Copy> = {
       },
       {
         question: "Wat gebeurt er met mijn gegevens als ik opzeg?",
-        answer: "Je gegevens blijven 30 dagen na het einde van je abonnement toegankelijk. Je kunt ze in die periode exporteren. Na 30 dagen worden ze permanent verwijderd."
+        answer: CANCELLATION_SUMMARY.nl
+      },
+      {
+        question: "Hoe lang worden gastgegevens bewaard?",
+        answer: GUEST_RETENTION_SUMMARY.nl
       },
       {
         question: "Vervangt Mesaro telefonische reservaties?",
@@ -330,7 +340,11 @@ const COPY: Record<SupportedLocale, Copy> = {
       },
       {
         question: "Que devient mes donnees si je resilie ?",
-        answer: "Vos donnees restent accessibles pendant 30 jours apres la fin de votre abonnement. Vous pouvez les exporter pendant cette periode. Apres 30 jours, elles sont definitivement supprimees."
+        answer: CANCELLATION_SUMMARY.fr
+      },
+      {
+        question: "Combien de temps les donnees clients sont-elles conservees ?",
+        answer: GUEST_RETENTION_SUMMARY.fr
       },
       {
         question: "Mesaro remplace-t-il les reservations par telephone ?",
@@ -433,7 +447,11 @@ const COPY: Record<SupportedLocale, Copy> = {
       },
       {
         question: "¿Que pasa con mis datos si cancelo?",
-        answer: "Tus datos permanecen accesibles durante 30 dias tras el fin de tu suscripcion. Puedes exportarlos durante ese periodo. Despues de 30 dias, se eliminan permanentemente."
+        answer: CANCELLATION_SUMMARY.es
+      },
+      {
+        question: "¿Cuanto tiempo se conservan los datos de los clientes?",
+        answer: GUEST_RETENTION_SUMMARY.es
       },
       {
         question: "¿Mesaro reemplaza las reservas telefonicas?",
@@ -467,7 +485,7 @@ const COPY: Record<SupportedLocale, Copy> = {
 
 export function HomePage() {
   const { locale, t } = useI18n();
-  const copy = COPY[locale];
+  const copy = fillSupportEmail(COPY[locale]);
   const reduceMotion = useReducedMotion();
   const howLabel =
     locale === "nl"
@@ -481,11 +499,11 @@ export function HomePage() {
   usePageMeta({
     title: copy.metaTitle,
     description: copy.metaDescription,
-    ogImage: "https://mesaro.com/marketing/ui-dashboard.jpg",
+    ogImage: marketingAbsolute("/marketing/ui-dashboard.jpg"),
     jsonLd: {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      name: "Mesaro",
+      name: PRODUCT_NAME,
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       description: copy.metaDescription,
@@ -494,15 +512,9 @@ export function HomePage() {
         price: "49.99",
         priceCurrency: "EUR"
       },
-      url: "https://mesaro.com/"
+      url: marketingAbsolute("/")
     },
-    hreflang: [
-      { locale: "en", href: "https://mesaro.com/?lang=en" },
-      { locale: "nl", href: "https://mesaro.com/?lang=nl" },
-      { locale: "fr", href: "https://mesaro.com/?lang=fr" },
-      { locale: "es", href: "https://mesaro.com/?lang=es" },
-      { locale: "x-default", href: "https://mesaro.com/" }
-    ]
+    hreflang: marketingHreflang("/")
   });
 
   return (

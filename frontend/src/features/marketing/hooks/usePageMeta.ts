@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 
-const DEFAULT_TITLE = "Mesaro";
+import { MARKETING_URL, PRODUCT_NAME } from "@/lib/publicSite";
+
+const DEFAULT_TITLE = PRODUCT_NAME;
 const DEFAULT_DESCRIPTION = "Mesaro helps restaurant owners and managers run reservations, staffing, and service in one platform.";
-const SITE_URL = "https://mesaro.com";
 
 interface HreflangEntry {
   locale: string;
@@ -99,7 +100,7 @@ export function usePageMeta({
     // --- canonical ---
     let canonicalLink: HTMLLinkElement | null = null;
     let prevCanonical = "";
-    const canonicalHref = canonical ?? `${SITE_URL}${window.location.pathname}`;
+    const canonicalHref = canonical ?? `${MARKETING_URL}${window.location.pathname}`;
     canonicalLink = document.querySelector('link[rel="canonical"]');
     if (!canonicalLink) {
       canonicalLink = document.createElement("link");

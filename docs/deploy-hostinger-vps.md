@@ -45,10 +45,12 @@ curl -fsSI https://app.yourdomain.com
 | `JWT_SECRET`, `HOLD_TOKEN_SECRET`, `RESERVATION_TOKEN_SECRET`, `STAFF_TOKEN_SECRET` | ≥32 chars each |
 | `EMAIL_PROVIDER` | `resend` or `smtp` — **not** `log` |
 | `EMAIL_FROM` / `EMAIL_FROM_NAME` | Transactional sender (`noreply@…`) |
-| `EMAIL_SUPPORT_ADDRESS` | Contact-form inbox (`support@…`) |
+| `EMAIL_SUPPORT_ADDRESS` | Support inbox shown on the site and in email footers (`support@…`) |
+| `MARKETING_URL` | Public marketing origin (canonical, sitemap). Placeholder in examples: `https://www.example.test` |
 | `RESEND_API_KEY` | Required when `EMAIL_PROVIDER=resend`; domain must be verified in Resend |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID` | Live or test |
-| `APP_BASE_URL`, `API_BASE_URL`, `FRONTEND_URL`, `API_CORS_ORIGINS` | `https://…` |
+| `APP_BASE_URL`, `API_BASE_URL`, `FRONTEND_URL`, `MARKETING_URL`, `API_CORS_ORIGINS` | `https://…` |
+| `VITE_APP_URL`, `VITE_MARKETING_URL`, `VITE_SUPPORT_EMAIL`, `VITE_SENDER_EMAIL` | Same public identity, baked into the frontend build |
 
 Optional Elasticsearch + Kibana: `--profile elastic` and set `ELASTICSEARCH_URIS=http://elasticsearch-prod:9200` + `APP_LOG_ELASTIC_ENABLED=true`. Kibana is bound to `127.0.0.1:5601`. In Discover use data views `mesaro-api-actions*` (HTTP) and `mesaro-audit-events*` (domain audit).
 

@@ -165,6 +165,9 @@ app:
   base-url: ${APP_BASE_URL:http://localhost:8080}
   api-base-url: ${API_BASE_URL:http://localhost:8080}
   frontend-url: ${FRONTEND_URL:http://localhost:3000}
+  # Public marketing origin. Placeholder only — set MARKETING_URL per environment.
+  marketing-url: ${MARKETING_URL:https://www.example.test}
+  product-name: ${PRODUCT_NAME:Mesaro}
 
   # ---------------------------------------------------------------------------
   # CORS
@@ -178,9 +181,9 @@ app:
   # ---------------------------------------------------------------------------
   email:
     provider: ${EMAIL_PROVIDER:log}
-    from-address: ${EMAIL_FROM:noreply@mesaro.com}
-    from-name: ${EMAIL_FROM_NAME:Mesaro}
-    support-address: ${EMAIL_SUPPORT_ADDRESS:support@mesaro.com}
+    from-address: ${EMAIL_FROM:noreply@example.test}
+    from-name: ${EMAIL_FROM_NAME:${PRODUCT_NAME:Mesaro}}
+    support-address: ${EMAIL_SUPPORT_ADDRESS:support@example.test}
     resend:
       api-key: ${RESEND_API_KEY:}
       api-base-url: ${RESEND_API_BASE_URL:https://api.resend.com}
@@ -322,10 +325,10 @@ app:
     retention-enabled: ${GDPR_RETENTION_ENABLED:true}
     reservation-pii-retention-days: ${GDPR_RESERVATION_PII_RETENTION_DAYS:365}
     # Processed outbox_event rows are email logs. GdprRetentionService deletes them
-    # after 30 days. That cutoff is fixed: it does not follow this 365-day value
+    # after 30 days. That cutoff is fixed: it does not follow reservation-pii-retention-days
     # or email-log-retention-days. Unprocessed rows stay on guest anonymisation.
-    email-log-retention-days: ${GDPR_EMAIL_LOG_RETENTION_DAYS:365}
-    audit-log-retention-days: ${GDPR_AUDIT_LOG_RETENTION_DAYS:365}
+    email-log-retention-days: ${GDPR_EMAIL_LOG_RETENTION_DAYS:90}
+    audit-log-retention-days: ${GDPR_AUDIT_LOG_RETENTION_DAYS:90}
     retention-cron: ${GDPR_RETENTION_CRON:0 15 2 * * *}
     purge-deleted-after-days: ${GDPR_PURGE_DELETED_AFTER_DAYS:7}
     purge-cron: ${GDPR_PURGE_CRON:0 30 2 * * *}

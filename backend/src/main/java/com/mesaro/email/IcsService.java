@@ -1,12 +1,13 @@
 package com.mesaro.email;
 
+import com.mesaro.config.AppProperties;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.util.UUID;
 
 /**
  * Service for generating RFC5545 ICS calendar files.
@@ -16,6 +17,26 @@ public class IcsService {
 
     private static final DateTimeFormatter ICS_DATE_FORMAT = DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss");
     private static final String CRLF = "\r\n";
+
+    private final String uidDomain;
+    private final String productName;
+
+    @Autowired
+    public IcsService(AppProperties appProperties) {
+        this(appProperties.getEmail().fromDomain(), appProperties.getProductName());
+    }
+
+    /**
+     * @param uidDomain host appended to calendar UIDs, taken from the sender address in production
+     */
+    public IcsService(String uidDomain) {
+        this(uidDomain, "Mesaro");
+    }
+
+    public IcsService(String uidDomain, String productName) {
+        this.uidDomain = uidDomain == null || uidDomain.isBlank() ? "example.test" : uidDomain.trim();
+        this.productName = productName == null || productName.isBlank() ? "Mesaro" : productName.trim();
+    }
 
     /**
      * Generate an ICS calendar file for a reservation.
@@ -48,7 +69,7 @@ public class IcsService {
         StringBuilder ics = new StringBuilder();
         ics.append("BEGIN:VCALENDAR").append(CRLF);
         ics.append("VERSION:2.0").append(CRLF);
-        ics.append("PRODID:-//Mesaro//Reservation System//EN").append(CRLF);
+        ics.append("PRODID:-//").append(escapeIcsText(productName)).append("//Reservation System//EN").append(CRLF);
         ics.append("CALSCALE:GREGORIAN").append(CRLF);
         ics.append("METHOD:PUBLISH").append(CRLF);
 
@@ -59,7 +80,7 @@ public class IcsService {
 
         // Event
         ics.append("BEGIN:VEVENT").append(CRLF);
-        ics.append("UID:").append(escapeIcsText(uid)).append("@mesaro.com").append(CRLF);
+        ics.append("UID:").append(escapeIcsText(uid)).append("@").append(uidDomain).append(CRLF);
         ics.append("DTSTAMP:").append(dtstamp).append(CRLF);
         ics.append("DTSTART;TZID=").append(tzid).append(":").append(dtStart).append(CRLF);
         ics.append("DTEND;TZID=").append(tzid).append(":").append(dtEnd).append(CRLF);
