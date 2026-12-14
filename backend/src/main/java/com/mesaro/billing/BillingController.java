@@ -1,5 +1,7 @@
 package com.mesaro.billing;
 
+import com.mesaro.billing.vat.OwnerTaxProfileRequest;
+import com.mesaro.billing.vat.OwnerTaxProfileResponse;
 import com.mesaro.common.ApiResponse;
 import com.mesaro.restaurant.Restaurant;
 import com.mesaro.restaurant.RestaurantRepository;
@@ -9,6 +11,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -89,6 +92,21 @@ public class BillingController {
     // -------------------------------------------------------------------------
     // POST /api/restaurants/{id}/billing/quantity
     // -------------------------------------------------------------------------
+
+    @GetMapping("/tax-profile")
+    @PreAuthorize("@restaurantAccessGuard.hasAtLeastRole(#id, 'OWNER')")
+    public ResponseEntity<ApiResponse<OwnerTaxProfileResponse>> getTaxProfile(@PathVariable Long id) {
+        return ResponseEntity.ok(ApiResponse.success(billingService.getTaxProfile(loadRestaurant(id))));
+    }
+
+    @PutMapping("/tax-profile")
+    @PreAuthorize("@restaurantAccessGuard.hasAtLeastRole(#id, 'OWNER')")
+    public ResponseEntity<ApiResponse<OwnerTaxProfileResponse>> updateTaxProfile(
+            @PathVariable Long id,
+            @Valid @RequestBody OwnerTaxProfileRequest request) {
+        return ResponseEntity.ok(ApiResponse.success(
+                billingService.updateTaxProfile(loadRestaurant(id), request)));
+    }
 
     @PostMapping("/quantity")
     @PreAuthorize("@restaurantAccessGuard.hasAtLeastRole(#id, 'OWNER')")

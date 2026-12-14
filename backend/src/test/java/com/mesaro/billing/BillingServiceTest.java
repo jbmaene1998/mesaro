@@ -45,6 +45,8 @@ class BillingServiceTest {
     @Mock private OutboxService outboxService;
     @Mock private JdbcTemplate jdbcTemplate;
     @Mock private AuditService auditService;
+    @Mock private com.mesaro.billing.vat.VatProfileService vatProfileService;
+    @Mock private com.mesaro.billing.vat.BillingDocumentService billingDocuments;
 
     private BillingService billingService;
 
@@ -52,7 +54,8 @@ class BillingServiceTest {
     void setUp() {
         billingService = new BillingService(
                 stripeService, userRestaurantRepository, userAccountRepository,
-                emailService, outboxService, jdbcTemplate, auditService);
+                emailService, outboxService, jdbcTemplate, auditService,
+                vatProfileService, billingDocuments);
     }
 
     @Test
@@ -110,7 +113,10 @@ class BillingServiceTest {
         com.stripe.model.checkout.Session session = mock(com.stripe.model.checkout.Session.class);
         when(session.getId()).thenReturn("cs_123");
         when(session.getUrl()).thenReturn("https://stripe.example/checkout");
-        when(stripeService.createCheckoutSession(eq("cus_owner"), eq(3L), any()))
+        com.mesaro.billing.vat.StripeTaxInstruction tax =
+                mock(com.mesaro.billing.vat.StripeTaxInstruction.class);
+        when(vatProfileService.requireForCheckout(owner)).thenReturn(tax);
+        when(stripeService.createCheckoutSession(eq("cus_owner"), eq(3L), any(), eq(tax)))
                 .thenReturn(session);
 
         String url = billingService.createCheckoutSession(restaurant);
@@ -139,7 +145,7 @@ class BillingServiceTest {
         assertThatThrownBy(() -> billingService.createCheckoutSession(restaurant))
                 .isInstanceOf(com.mesaro.common.exception.ConflictException.class);
 
-        verify(stripeService, never()).createCheckoutSession(any(), anyLong(), any());
+        verify(stripeService, never()).createCheckoutSession(any(), anyLong(), any(), any());
     }
 
     @Test
@@ -736,7 +742,7 @@ class BillingServiceTest {
 
         assertThatThrownBy(() -> billingService.createCheckoutSession(restaurant))
                 .isInstanceOf(com.mesaro.common.exception.ConflictException.class);
-        verify(stripeService, never()).createCheckoutSession(any(), anyLong(), any());
+        verify(stripeService, never()).createCheckoutSession(any(), anyLong(), any(), any());
     }
 
     private void mockOwnerLookup(Long restaurantId, UserAccount owner) {
