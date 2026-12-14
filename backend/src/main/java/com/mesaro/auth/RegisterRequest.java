@@ -23,6 +23,6 @@ public record RegisterRequest(
         String ownerPhone,
 
         @NotBlank(message = "VAT number is required")
-        @Size(max = 20, message = "VAT number must not exceed 20 characters")
+        @Size(max = 32, message = "VAT number must not exceed 32 characters")
         String vatNumber
 ) {}

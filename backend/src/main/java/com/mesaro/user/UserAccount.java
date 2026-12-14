@@ -77,7 +77,7 @@ public class UserAccount {
     private Instant emailVerifiedAt;
 
     /** EU VAT number after a local format check. Not a VIES lookup. */
-    @Column(name = "vat_number", length = 20)
+    @Column(name = "vat_number", length = 32)
     private String vatNumber;
 
     @Column(name = "vat_verified_at")

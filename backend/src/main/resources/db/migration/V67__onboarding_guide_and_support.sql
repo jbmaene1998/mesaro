@@ -1,15 +1,17 @@
 -- Setup-guide facts and the in-app support email type.
--- VAT is format-checked in the API. booking_surface_seen_at is set when the
--- public booking page or embed widget is actually loaded.
+-- Merge after #62 (V63), #111 (V64), and #113 (V65, V66).
+-- V64 may already have created user_account.vat_number (VARCHAR(32)).
+-- This file does not change that column when it exists.
+-- booking_surface_seen_at is set when the public booking page or embed widget loads.
 
 ALTER TABLE user_account
-    ADD COLUMN IF NOT EXISTS vat_number VARCHAR(20),
+    ADD COLUMN IF NOT EXISTS vat_number VARCHAR(32);
+
+ALTER TABLE user_account
     ADD COLUMN IF NOT EXISTS vat_verified_at TIMESTAMP;
 
-COMMENT ON COLUMN user_account.vat_number IS
-    'EU VAT number supplied by the owner. Format-checked locally. Not a VIES confirmation.';
 COMMENT ON COLUMN user_account.vat_verified_at IS
-    'When the stored VAT number passed the local format check.';
+    'When the stored VAT number passed the local format check on this branch. Not a VIES confirmation.';
 
 ALTER TABLE restaurant
     ADD COLUMN IF NOT EXISTS booking_surface_seen_at TIMESTAMP;
