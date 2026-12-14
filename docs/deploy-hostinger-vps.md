@@ -73,10 +73,10 @@ curl -fsS https://api.<domain>/actuator/health/readiness
 | API readiness | `GET /actuator/health/readiness` (via Caddy) |
 | Prometheus metrics | Actuator `:9090` **internal only** — scrape from localhost/VPN |
 | Webhook failures | Logs: `StripeWebhookController` + rows with `status=failed` in `stripe_webhook_event` |
-| Outbox dead-letters | Logs from `OutboxWorker`; alert if age > N minutes |
+| Outbox dead-letters | Error log token `OUTBOX_DEAD_LETTER` from `OutboxWorker`; metric `mesaro.outbox.dead_letters` |
 | 5xx rate | Reverse-proxy / Caddy access logs |
 
-The API logs `OPS alert` and marks `opsSignal` DOWN for failed webhooks and outbox rows older than 15 minutes. Readiness stays independent. Page on that indicator, 5xx rate, and readiness flaps from the host.
+The API logs `OPS alert` and marks `opsSignal` DOWN for failed webhooks and outbox rows that are already due and older than 15 minutes. Rows waiting on backoff are not counted. Dead-lettered rows are the `OUTBOX_DEAD_LETTER` log line. Readiness stays independent. Page on that indicator, 5xx rate, and readiness flaps from the host.
 
 ## Security notes
 

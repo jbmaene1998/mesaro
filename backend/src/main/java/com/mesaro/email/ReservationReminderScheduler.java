@@ -2,7 +2,6 @@ package com.mesaro.email;
 
 import com.mesaro.email.layout.ReservationEmailComposer;
 import com.mesaro.infra.EmailService;
-import com.mesaro.infra.LogSanitizer;
 import com.mesaro.infra.TimeService;
 import com.mesaro.reservation.Reservation;
 import com.mesaro.reservation.ReservationRepository;
@@ -101,8 +100,7 @@ public class ReservationReminderScheduler {
                         ex.getMessage()
                 );
                 failed++;
-                log.warn("Failed reservation reminder for reservation {} and guest {}",
-                        reservation.getConfirmationCode(), LogSanitizer.maskEmail(reservation.getGuestEmail()));
+                log.warn("email failed template=reservation-reminder messageId=none");
             }
         }
 

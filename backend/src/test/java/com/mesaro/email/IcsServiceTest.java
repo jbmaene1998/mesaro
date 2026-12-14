@@ -73,6 +73,31 @@ class IcsServiceTest {
     }
 
     @Test
+    void generateReservationIcs_keepsBrusselsWallClockAcrossWinterSummerAndDst() {
+        assertLocalStart("2026-12-14T10:30:00Z", "20261214T113000");
+        assertLocalStart("2026-07-14T09:30:00Z", "20260714T113000");
+        assertLocalStart("2026-03-29T00:30:00Z", "20260329T013000");
+        assertLocalStart("2026-03-29T01:30:00Z", "20260329T033000");
+        assertLocalStart("2026-10-25T00:30:00Z", "20261025T023000");
+        assertLocalStart("2026-10-25T01:30:00Z", "20261025T023000");
+        // Previous UTC date, still the restaurant-local morning.
+        assertLocalStart("2026-12-13T23:30:00Z", "20261214T003000");
+        assertLocalStart("2026-07-13T22:30:00Z", "20260714T003000");
+        assertLocalStart("2026-10-24T22:30:00Z", "20261025T003000");
+    }
+
+    private void assertLocalStart(String startUtc, String expectedLocal) {
+        Instant start = Instant.parse(startUtc);
+        byte[] icsBytes = icsService.generateReservationIcs(
+                "RES-TZ", "Dinner", null, "Bonita Calle Larios",
+                start, start.plusSeconds(90 * 60),
+                ZoneId.of("Europe/Brussels"), null);
+        String icsContent = new String(icsBytes, StandardCharsets.UTF_8);
+        assertTrue(icsContent.contains("DTSTART;TZID=Europe/Brussels:" + expectedLocal),
+                "Expected " + expectedLocal + " but was:\n" + icsContent);
+    }
+
+    @Test
     void generateReservationIcs_escapesSpecialCharacters() {
         // Given
         String summary = "Dinner, Party; Celebration";

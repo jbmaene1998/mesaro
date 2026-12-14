@@ -22,6 +22,14 @@ public class GdprRetentionService {
 
     private static final Logger log = LoggerFactory.getLogger(GdprRetentionService.class);
 
+    /**
+     * Processed outbox rows are email logs. Thirty days sits inside the public
+     * "up to 90 days" window and overrides {@code reservation-pii-retention-days}
+     * (365) and {@code email-log-retention-days}. Unprocessed rows are not deleted
+     * here; they are anonymised with the guest reservation.
+     */
+    static final int PROCESSED_OUTBOX_RETENTION_DAYS = 30;
+
     private final AppProperties appProperties;
     private final ReservationRepository reservationRepository;
     private final JdbcTemplate jdbcTemplate;
@@ -48,20 +56,23 @@ public class GdprRetentionService {
         Instant reservationCutoff = now.minus(appProperties.getGdpr().getReservationPiiRetentionDays(), ChronoUnit.DAYS);
         Instant emailCutoff = now.minus(appProperties.getGdpr().getEmailLogRetentionDays(), ChronoUnit.DAYS);
         Instant auditCutoff = now.minus(appProperties.getGdpr().getAuditLogRetentionDays(), ChronoUnit.DAYS);
-        Instant outboxCutoff = now.minus(appProperties.getGdpr().getReservationPiiRetentionDays(), ChronoUnit.DAYS);
+        Instant processedOutboxCutoff = now.minus(PROCESSED_OUTBOX_RETENTION_DAYS, ChronoUnit.DAYS);
 
         int anonymizedReservations = reservationRepository.anonymizePersonalDataBefore(reservationCutoff);
         int anonymizedEmailLogs = anonymizeReservationEmailLogs();
+        int anonymizedUnprocessedOutbox = anonymizeUnprocessedGuestOutbox();
         int deletedEmailLogs = deleteEmailLogsBefore(emailCutoff);
         int deletedAuditEvents = deleteAuditEventsBefore(auditCutoff);
-        int deletedOutboxEvents = deleteProcessedOutboxEventsBefore(outboxCutoff);
+        int deletedOutboxEvents = deleteProcessedOutboxEventsBefore(processedOutboxCutoff);
 
-        if (anonymizedReservations > 0 || anonymizedEmailLogs > 0 || deletedEmailLogs > 0 || deletedAuditEvents > 0 || deletedOutboxEvents > 0) {
-            log.info("GDPR retention cleanup complete: anonymizedReservations={}, anonymizedEmailLogs={}, deletedEmailLogs={}, deletedAuditEvents={}, deletedOutboxEvents={}",
-                    anonymizedReservations, anonymizedEmailLogs, deletedEmailLogs, deletedAuditEvents, deletedOutboxEvents);
+        if (anonymizedReservations > 0 || anonymizedEmailLogs > 0 || anonymizedUnprocessedOutbox > 0
+                || deletedEmailLogs > 0 || deletedAuditEvents > 0 || deletedOutboxEvents > 0) {
+            log.info("GDPR retention cleanup complete: anonymizedReservations={}, anonymizedEmailLogs={}, anonymizedUnprocessedOutbox={}, deletedEmailLogs={}, deletedAuditEvents={}, deletedOutboxEvents={}",
+                    anonymizedReservations, anonymizedEmailLogs, anonymizedUnprocessedOutbox, deletedEmailLogs, deletedAuditEvents, deletedOutboxEvents);
             Map<String, Object> details = new LinkedHashMap<>();
             details.put("anonymizedReservations", anonymizedReservations);
             details.put("anonymizedEmailLogs", anonymizedEmailLogs);
+            details.put("anonymizedUnprocessedOutbox", anonymizedUnprocessedOutbox);
             details.put("deletedEmailLogs", deletedEmailLogs);
             details.put("deletedAuditEvents", deletedAuditEvents);
             details.put("deletedOutboxEvents", deletedOutboxEvents);
@@ -108,6 +119,48 @@ public class GdprRetentionService {
         );
     }
 
+    /**
+     * Rewrites guest fields on outbox rows that have not been sent yet, using the
+     * same anonymised reservation. Processed rows are left for the 30-day delete.
+     */
+    private int anonymizeUnprocessedGuestOutbox() {
+        int anonymized = jdbcTemplate.update("""
+                UPDATE outbox_event
+                SET payload = jsonb_set(
+                        jsonb_set(
+                            jsonb_set(
+                                payload,
+                                '{guestEmail}',
+                                to_jsonb('deleted+' || aggregate_id || '@anonymized.invalid'),
+                                true
+                            ),
+                            '{guestName}',
+                            to_jsonb('Deleted Guest #' || aggregate_id),
+                            true
+                        ),
+                        '{cancelToken}',
+                        to_jsonb(''::text),
+                        true
+                    )
+                WHERE processed_at IS NULL
+                  AND aggregate_type = 'RESERVATION'
+                  AND aggregate_id IN (
+                      SELECT id FROM reservation
+                      WHERE guest_email LIKE 'deleted+%@anonymized.invalid'
+                  )
+                  AND COALESCE(payload->>'guestEmail', '') NOT LIKE '%@anonymized.invalid'
+                """);
+        if (anonymized > 0) {
+            log.info("GDPR: anonymized guest fields in {} unprocessed outbox_event rows", anonymized);
+        }
+        return anonymized;
+    }
+
+    /**
+     * Deletes every processed outbox payload older than {@link #PROCESSED_OUTBOX_RETENTION_DAYS}.
+     * Guest reservation mail and owner mail share this table, so the statement does not
+     * filter on event type. Rows with {@code processed_at} still null are not deleted.
+     */
     private int deleteProcessedOutboxEventsBefore(Instant cutoff) {
         return jdbcTemplate.update(
                 "DELETE FROM outbox_event WHERE processed_at IS NOT NULL AND processed_at < ?",
