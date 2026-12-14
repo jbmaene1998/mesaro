@@ -2,6 +2,8 @@ import { test, expect } from '@playwright/test';
 
 import { loginAs } from './helpers/auth';
 
+const today = new Date().toISOString().slice(0, 10);
+
 const mockReservation = {
   id: 'res-001',
   confirmationCode: 'RES-001',
@@ -10,12 +12,15 @@ const mockReservation = {
   guestEmail: 'alice@example.com',
   guestPhone: '+32 470 111 222',
   partySize: 3,
-  date: '2026-03-10',
-  startTime: '19:00',
-  endTime: '21:00',
+  date: today,
+  time: '19:00',
+  timezone: 'Europe/Brussels',
+  startAtUtc: `${today}T18:00:00Z`,
+  endAtUtc: `${today}T23:59:00Z`,
   notes: '',
-  tables: [{ id: 't1', label: 'Table 1' }],
   shiftName: 'Dinner',
+  tableLabels: ['Table 1'],
+  tables: [{ id: 't1', label: 'Table 1' }],
   createdAt: '2026-03-01T10:00:00Z'
 };
 
@@ -31,6 +36,7 @@ test.describe('Reservation Detail Page', () => {
       await page.route('**/admin/reservations/res-001**', route =>
         route.fulfill({
           status: 200,
+          headers: { etag: '"res-001"' },
           json: { success: true, data: mockReservation }
         })
       );
@@ -39,7 +45,7 @@ test.describe('Reservation Detail Page', () => {
 
     test('renders confirmation code and CONFIRMED status badge', async ({ page }) => {
       await expect(page.getByRole('heading', { name: 'RES-001' })).toBeVisible();
-      await expect(page.getByText(/confirmed/i).first()).toBeVisible();
+      await expect(page.getByText('CONFIRMED').first()).toBeVisible();
     });
 
     test('guest information is displayed', async ({ page }) => {
@@ -58,8 +64,8 @@ test.describe('Reservation Detail Page', () => {
 
     test('shows error state when reservation API returns 500', async ({ page }) => {
       await page.route('**/admin/reservations/res-001**', route => route.fulfill({ status: 500 }));
-      await page.reload();
-      await expect(page.getByText(/something went wrong|error|not found/i)).toBeVisible();
+      await page.goto('/reservations/res-001');
+      await expect(page.getByText(/unable to load reservation details/i)).toBeVisible();
     });
 
     test('responsive: reservation info visible at 375 × 812', async ({ page }) => {

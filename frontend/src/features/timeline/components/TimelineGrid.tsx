@@ -120,12 +120,11 @@ export function TimelineGrid({
   return (
     <TooltipProvider delayDuration={120}>
       <div ref={containerRef} className="overflow-auto rounded-md border">
-        <div className="relative min-w-max bg-background" style={{ width: totalWidth }} role="grid" aria-label="Timeline grid by table and time">
-          <div className="sticky top-0 z-30 flex border-b bg-background" role="row">
+        <div className="relative min-w-max bg-background" style={{ width: totalWidth }}>
+          <div className="sticky top-0 z-30 flex border-b bg-background">
             <div
               className="sticky left-0 z-40 flex items-center border-r bg-background px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
               style={{ width: LEFT_COLUMN_WIDTH, minWidth: LEFT_COLUMN_WIDTH, height: HEADER_HEIGHT }}
-              role="columnheader"
             >
               Tables
             </div>
@@ -138,7 +137,6 @@ export function TimelineGrid({
                     key={`slot-${minute}`}
                     className={`flex items-center border-r px-1 text-xs text-muted-foreground ${hourLabel ? "font-medium" : ""}`}
                     style={{ width: CELL_WIDTH, minWidth: CELL_WIDTH, height: HEADER_HEIGHT }}
-                    role="columnheader"
                   >
                     {hourLabel ? `${String(Math.floor(minute / 60)).padStart(2, "0")}:00` : ""}
                   </div>
@@ -176,11 +174,10 @@ export function TimelineGrid({
 
             <div className="relative z-10">
               {tables.map((table, rowIndex) => (
-                <div key={table.id} className="flex border-b last:border-b-0" style={{ height: ROW_HEIGHT }} role="row">
+                <div key={table.id} className="flex border-b last:border-b-0" style={{ height: ROW_HEIGHT }}>
                   <div
                     className="sticky left-0 z-20 flex items-center border-r bg-background px-3"
                     style={{ width: LEFT_COLUMN_WIDTH, minWidth: LEFT_COLUMN_WIDTH }}
-                    role="rowheader"
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">{table.label}</p>
@@ -201,7 +198,6 @@ export function TimelineGrid({
                             cellRefs.current[cellKey] = element;
                           }}
                           type="button"
-                          role="gridcell"
                           tabIndex={isActive ? 0 : -1}
                           aria-label={`${table.label} at ${formatMinuteLabel(minute)}`}
                           className={`border-r focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${isHourBoundary ? "bg-muted/20" : ""}`}

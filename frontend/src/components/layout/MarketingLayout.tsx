@@ -4,6 +4,7 @@ import { useEffect, useState, type PropsWithChildren } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { SkipLink } from "@/components/layout/SkipLink";
 import { SmoothScroll } from "@/features/marketing/motion/SmoothScroll";
 import "@/features/marketing/marketing.css";
 import { useAuth } from "@/hooks/use-auth";
@@ -72,6 +73,7 @@ export function MarketingLayout({ children }: PropsWithChildren) {
 
   return (
     <div className="marketing-root min-h-screen">
+      <SkipLink />
       <SmoothScroll>
         <header
           className={cn(
@@ -190,7 +192,7 @@ export function MarketingLayout({ children }: PropsWithChildren) {
           ) : null}
         </header>
 
-        <main>{children ?? <Outlet />}</main>
+        <main id="main-content">{children ?? <Outlet />}</main>
 
         <footer className="mt-20 border-t border-[var(--mk-line)]">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-12 sm:flex-row sm:items-end sm:justify-between">

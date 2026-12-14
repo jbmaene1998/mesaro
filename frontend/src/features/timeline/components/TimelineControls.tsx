@@ -51,11 +51,13 @@ export function TimelineControls({
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
+          <label htmlFor="timeline-date" className="sr-only">{t("timeline.date")}</label>
           <input
+            id="timeline-date"
             type="date"
             value={selectedDate}
             onChange={(event) => onDateChange(event.target.value)}
-            className="h-11 rounded-md border border-input bg-background px-3 text-sm md:h-9"
+            className="h-11 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:h-9"
           />
           <Button
             type="button"

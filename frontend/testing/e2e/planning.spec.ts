@@ -41,20 +41,13 @@ test.describe('Staff Planning Page', () => {
     });
 
     test('Today button navigates back to current week', async ({ page }) => {
-      await page.getByRole('button', { name: /today/i }).first().click();
-      // After clicking Today, week range text should still be visible
+      await page.getByRole('button', { name: 'Today', exact: true }).click();
       await expect(page.getByRole('heading', { name: /staff planning/i })).toBeVisible();
     });
 
     test('shows error state when API returns 500', async ({ page }) => {
-      await page.route('**/restaurants/**/staff-planning**', async (route) => {
-        if (route.request().method() === 'GET') {
-          await route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' });
-          return;
-        }
-        await route.continue();
-      });
-      await page.reload();
+      await page.route('**/staff-planning**', route => route.fulfill({ status: 500 }));
+      await page.goto('/planning');
       await expect(page.getByText(/unable to load planning/i).first()).toBeVisible();
     });
 

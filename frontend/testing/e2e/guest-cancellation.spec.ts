@@ -1,32 +1,26 @@
 import { expect, test } from "@playwright/test";
 
 test("Guest can cancel their reservation", async ({ page }) => {
+  let status = "CONFIRMED";
   const reservation = {
     confirmationCode: "RES-TEST-001",
     partySize: 2,
     date: "2026-12-20",
     time: "19:00",
     timezone: "Europe/Brussels",
-    status: "CONFIRMED",
     shiftName: "Dinner",
     tableLabels: ["T1"]
   };
-
-  let cancelled = false;
-  await page.route("**/api/reservations/RES-TEST-001**", async (route) => {
-    if (route.request().method() !== "GET") {
-      cancelled = true;
+  await page.route("**/api/reservations/RES-TEST-001**", route => {
+    if (route.request().url().includes("/cancel")) {
+      status = "CANCELLED";
     }
-    await route.fulfill({
+    return route.fulfill({
       status: 200,
-      json: {
-        success: true,
-        data: cancelled ? { ...reservation, status: "CANCELLED" } : reservation
-      }
+      json: { success: true, data: { ...reservation, status } }
     });
   });
-
-  await page.goto("/r/test-restaurant/reservation/RES-TEST-001?cancelToken=xxx");
+  await page.goto("/r/test-restaurant/reservation/RES-TEST-001?cancelToken=xxx&lang=en");
 
   await expect(page.getByText("Cancel Reservation")).toBeVisible();
   await expect(page.getByText("RES-TEST-001")).toBeVisible();

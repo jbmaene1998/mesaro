@@ -3,12 +3,12 @@ import { test, expect } from '@playwright/test';
 import { loginAs } from './helpers/auth';
 
 const mockSummary = {
-  restaurantId: "1",
-  restaurantName: "Bonita Calle Larios",
-  timezone: "Europe/Brussels",
-  startDate: "2026-12-01",
-  endDate: "2026-12-13",
-  generatedAt: "2026-12-13T12:00:00Z",
+  restaurantId: '1',
+  restaurantName: 'Test Restaurant',
+  timezone: 'Europe/Brussels',
+  startDate: '2026-11-14',
+  endDate: '2026-12-13',
+  generatedAt: '2026-12-13T12:00:00Z',
   totals: {
     totalReservations: 42,
     totalCovers: 98,
@@ -50,7 +50,8 @@ test.describe('Reports Page', () => {
     });
 
     test('metric cards are visible', async ({ page }) => {
-      await expect(page.getByText("42", { exact: true })).toBeVisible();
+      await expect(page.getByText('42', { exact: true })).toBeVisible();
+      await expect(page.getByText(/avg party/i)).toBeVisible();
     });
 
     test('date range quick buttons are visible', async ({ page }) => {
@@ -62,10 +63,7 @@ test.describe('Reports Page', () => {
     });
 
     test('shows error state when summary API returns 500', async ({ page }) => {
-      await page.unroute('**/api/reports/summary**');
-      await page.route('**/reports/summary**', route =>
-        route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' })
-      );
+      await page.route('**/reports/summary**', route => route.fulfill({ status: 500 }));
       await page.goto('/reports');
       await expect(page.getByText(/unable to load report summary/i)).toBeVisible();
     });

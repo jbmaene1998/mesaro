@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { chooseEnglishBookingUi, e2eRestaurantSlug, localDatePlusDays } from "./helpers/auth";
+import { e2eRestaurantSlug, localDatePlusDays } from "./helpers/auth";
 
 test("Guest can book a reservation", { tag: "@smoke" }, async ({ page }) => {
   const remote = Boolean((process.env.E2E_BASE_URL || process.env.PLAYWRIGHT_BASE_URL || "").trim());
@@ -9,14 +9,12 @@ test("Guest can book a reservation", { tag: "@smoke" }, async ({ page }) => {
   test.skip(remote && !configuredSlug, "Missing E2E_RESTAURANT_SLUG for remote smoke");
 
   const slug = e2eRestaurantSlug();
-  await page.goto(`/r/${slug}`);
-  await chooseEnglishBookingUi(page);
+  await page.goto(`/r/${slug}?lang=en`);
 
   // Prefer tomorrow so we are past min-notice and still inside advance window.
   await page.getByLabel("Date").fill(localDatePlusDays(1));
 
-  // The header language control is also a combobox. Party size is the other one.
-  const partySizeTrigger = page.getByRole("combobox").last();
+  const partySizeTrigger = page.getByRole("combobox", { name: "Party Size" });
   await partySizeTrigger.click();
   await page.getByRole("option", { name: "2", exact: true }).click();
 

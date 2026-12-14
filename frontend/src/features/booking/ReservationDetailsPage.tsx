@@ -69,13 +69,13 @@ export function ReservationDetailsPage() {
       {reservationQuery.isLoading ? <p className="text-sm text-muted-foreground">{copy.loadingReservation}</p> : null}
 
       {reservationQuery.error ? (
-        <p className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+        <p className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">
           {getReservationLoadError(reservationQuery.error, copy)}
         </p>
       ) : null}
 
       {!cancelToken ? (
-        <div className="space-y-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+        <div className="space-y-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">
           <p>{copy.missingCancelToken}</p>
           <p className="text-xs text-destructive/90">{copy.missingCancelTokenHelp}</p>
           <Button asChild variant="outline" size="sm">
@@ -177,13 +177,13 @@ function CancelReservationSection({
       </Dialog>
 
       {isSuccess ? (
-        <p className="rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700">
+        <p className="rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-700" role="status">
           {copy.cancelledSuccessfully}
         </p>
       ) : null}
 
       {errorMessage ? (
-        <p className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+        <p className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">
           {errorMessage}
         </p>
       ) : null}

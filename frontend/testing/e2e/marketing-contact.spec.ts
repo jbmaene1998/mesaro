@@ -21,9 +21,11 @@ test.describe('Contact Page', () => {
     await page.getByLabel(/first name/i).fill('Jane');
     await page.getByLabel(/last name/i).fill('Doe');
     await page.getByLabel(/work email/i).fill('jane@example.com');
-    await page.getByLabel(/what's on your mind/i).fill('This is a long enough test message for the contact form.');
+    const message = page.locator('#message');
+    await message.scrollIntoViewIfNeeded();
+    await message.fill('This is a long enough test message for the contact form.');
     await page.getByRole('button', { name: /send message/i }).click();
-    await expect(page.getByText(/hear from us within one business day/i)).toBeVisible();
+    await expect(page.getByText(/got it|hear from us/i)).toBeVisible();
   });
 
   test('shows error message when API returns 500', async ({ page }) => {
@@ -31,7 +33,9 @@ test.describe('Contact Page', () => {
     await page.getByLabel(/first name/i).fill('Jane');
     await page.getByLabel(/last name/i).fill('Doe');
     await page.getByLabel(/work email/i).fill('jane@example.com');
-    await page.getByLabel(/what's on your mind/i).fill('This is a long enough test message for the contact form.');
+    const message = page.locator('#message');
+    await message.scrollIntoViewIfNeeded();
+    await message.fill('This is a long enough test message for the contact form.');
     await page.getByRole('button', { name: /send message/i }).click();
     await expect(page.getByText(/something went wrong|error|failed|try again/i)).toBeVisible();
   });

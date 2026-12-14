@@ -49,9 +49,11 @@ test.describe('Accept Invite Page', () => {
         json: {
           success: true,
           data: {
-            accessToken,
-            refreshToken: 'mock-refresh',
-            expiresIn: 3600
+            verificationRequired: true,
+            email: 'staff@example.com',
+            accessToken: null,
+            refreshToken: null,
+            expiresIn: null
           }
         }
       })
@@ -61,8 +63,7 @@ test.describe('Accept Invite Page', () => {
     await page.getByLabel(/^password$/i).fill('password123');
     await page.getByLabel(/confirm password/i).fill('password123');
     await page.getByRole('button', { name: /accept invite/i }).click();
-    // A fake access token cannot open a session, so the app returns to sign-in.
-    await expect(page).toHaveURL(/\/login/);
+    await expect(page.getByRole('heading', { name: 'Welcome to Mesaro' })).toBeVisible();
   });
 
   test('shows error for expired token from preview', async ({ page }) => {

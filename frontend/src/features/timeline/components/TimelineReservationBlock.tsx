@@ -30,7 +30,7 @@ export function TimelineReservationBlock({ reservation, style, onClick }: Timeli
         <button
           type="button"
           onClick={() => onClick(reservation.id)}
-          className={`absolute z-20 overflow-hidden rounded-md px-2 py-1 text-left text-xs shadow transition-all hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-ring ${reservationColorClasses(reservation.status)}`}
+          className={`absolute z-20 overflow-hidden rounded-md px-2 py-1 text-left text-xs shadow transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${reservationColorClasses(reservation.status)}`}
           style={{
             ...style,
             opacity: isCancelled ? 0.35 : 1,
@@ -40,8 +40,9 @@ export function TimelineReservationBlock({ reservation, style, onClick }: Timeli
           }}
         >
           <p className="truncate font-semibold">{reservation.guestName}</p>
+          <p className="truncate">{reservation.status}</p>
           <p className="inline-flex items-center gap-1 truncate">
-            <Users className="h-3 w-3" />
+            <Users className="h-3 w-3" aria-hidden="true" />
             {reservation.partySize}
           </p>
         </button>

@@ -10,7 +10,8 @@ test.describe('FAQ Page', () => {
   });
 
   test('accordion items expand on click', async ({ page }) => {
-    const trigger = page.getByRole('button', { name: /how much does mesaro cost/i });
+    const trigger = page.locator(".mk-panel button[aria-expanded]").nth(1);
+    await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'false');

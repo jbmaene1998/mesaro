@@ -3,6 +3,7 @@ import type { PropsWithChildren } from "react";
 import { Outlet, useParams, useSearchParams } from "react-router-dom";
 
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { SkipLink } from "@/components/layout/SkipLink";
 import { getRestaurantBySlug } from "@/features/booking/api";
 import { useI18n } from "@/i18n";
 import type { SupportedLocale } from "@/i18n";
@@ -28,6 +29,7 @@ export function GuestLayout({ children }: PropsWithChildren) {
 
   return (
     <div className="min-h-screen bg-muted/10 text-foreground">
+      <SkipLink />
       <header className="border-b bg-background/95">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4">
           <div className="truncate text-sm font-medium text-muted-foreground">{restaurantName}</div>
@@ -48,7 +50,7 @@ export function GuestLayout({ children }: PropsWithChildren) {
         </div>
       </header>
 
-      <main className="mx-auto flex min-h-[calc(100vh-7rem)] w-full max-w-[600px] items-center justify-center px-4 py-8">
+      <main id="main-content" className="mx-auto flex min-h-[calc(100vh-7rem)] w-full max-w-[600px] items-center justify-center px-4 py-8">
         {children ?? <Outlet />}
       </main>
 

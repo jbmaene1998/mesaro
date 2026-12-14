@@ -8,25 +8,31 @@ test.describe('Go-live onboarding wizard', () => {
     await expect(page).toHaveURL(/\/login/);
   });
 
-  // Demo users already belong to a restaurant, and that list is inside the access token.
-  // A fresh owner with zero restaurants cannot sign in until email verification.
-  test.describe('when authenticated with the seeded restaurant', () => {
+  test.describe('when authenticated with a restaurant', () => {
     test.beforeEach(async ({ page }) => {
-      await loginAs(page, 'owner');
-      await page.goto('/onboarding');
+      await loginAs(page, 'manager');
+      await page.goto('/onboarding?step=restaurant');
     });
 
     test('renders go-live wizard heading', async ({ page }) => {
-      await expect(page.getByRole('heading', { name: /go live with mesaro/i })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: /go live with mesaro/i })).toBeVisible();
     });
 
-    test('shows the current setup step', async ({ page }) => {
-      await expect(page.getByText(/step \d+ of \d+/i).first()).toBeVisible();
+    test('existing restaurant is shown instead of the create form', async ({ page }) => {
+      await expect(page.getByRole('heading', { name: /your restaurant/i })).toBeVisible();
+      await expect(page.getByText(/\/r\/demo-restaurant/i)).toBeVisible();
+      await expect(page.getByRole('button', { name: /^continue$/i })).toBeVisible();
+    });
+
+    test('continue advances the wizard', async ({ page }) => {
+      await page.getByRole('button', { name: /^continue$/i }).click();
+      await expect(page).toHaveURL(/\/onboarding\?step=tables/);
     });
 
     test('responsive: heading visible at 375 × 812', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
-      await expect(page.getByRole('heading', { name: /go live with mesaro/i })).toBeVisible();
+      await expect(page.getByRole('heading', { level: 1, name: /go live with mesaro/i })).toBeVisible();
+      await expect(page.getByRole('button', { name: /^continue$/i })).toBeVisible();
     });
   });
 });

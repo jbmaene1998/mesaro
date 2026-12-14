@@ -19,7 +19,7 @@ test.describe('Vacations & Closures Page', () => {
 
     test('renders Vacations & Closures heading', async ({ page }) => {
       await expect(
-        page.getByRole('heading', { name: /vacations|closures/i }).first()
+        page.getByRole('heading', { level: 1, name: /vacations & closures/i })
       ).toBeVisible();
     });
 
@@ -38,22 +38,19 @@ test.describe('Vacations & Closures Page', () => {
       await expect(page.getByRole('button', { name: /add closure/i })).toBeVisible();
     });
 
-    test('shows error state when API returns 500', async ({ page }) => {
-      await page.route('**/restaurants/**/vacations**', async (route) => {
-        if (route.request().method() === 'GET') {
-          await route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' });
-          return;
-        }
-        await route.continue();
-      });
-      await page.reload();
-      await expect(page.getByText(/unable to load vacations/i)).toBeVisible();
-    });
-
     test('responsive: tabs visible at 375 × 812', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
       await expect(page.getByRole('tab', { name: /closures/i })).toBeVisible();
     });
+  });
+
+  test('shows error state when API returns 500', async ({ page }) => {
+    await loginAs(page, 'manager');
+    await page.route('**/restaurants/**/vacations**', (route) =>
+      route.fulfill({ status: 500, contentType: 'application/json', body: '{}' })
+    );
+    await page.goto('/vacations');
+    await expect(page.getByText(/unable to load vacations/i).first()).toBeVisible();
   });
 
   test.describe('when authenticated as staff', () => {

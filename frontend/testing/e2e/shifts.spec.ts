@@ -37,11 +37,8 @@ test.describe('Shift Management Page', () => {
     });
 
     test('shows error state when API returns 500', async ({ page }) => {
-      await page.unroute('**/restaurants/**/shifts**');
-      await page.route('**/restaurants/**/shifts**', route =>
-        route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' })
-      );
-      await page.reload();
+      await page.route('**/restaurants/**/shifts**', route => route.fulfill({ status: 500 }));
+      await page.goto('/shifts');
       await expect(page.getByText(/unable to load shifts/i)).toBeVisible();
     });
 

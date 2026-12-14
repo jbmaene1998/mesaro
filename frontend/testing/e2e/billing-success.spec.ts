@@ -13,7 +13,7 @@ test.describe('Billing Success Page', () => {
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
     await page.goto('/billing/success?session_id=mock-session-123');
-    await expect(page.getByText(/you're all set|subscription is now active/i).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /you're all set/i })).toBeVisible();
   });
 
   test('Go to dashboard button navigates to /dashboard', async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe('Billing Success Page', () => {
     await loginAs(page, 'owner');
     await page.route('**/api/billing/checkout/confirm**', route => route.fulfill({ status: 500 }));
     await page.goto('/billing/success?session_id=mock-session-123');
-    await expect(page.getByText(/something went wrong|error|failed/i).first()).toBeVisible();
+    await expect(page.getByRole('heading', { name: /something went wrong/i })).toBeVisible();
     await expect(page.getByRole('button', { name: /retry/i })).toBeVisible();
   });
 
