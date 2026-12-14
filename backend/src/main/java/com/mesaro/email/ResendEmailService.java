@@ -3,6 +3,7 @@ package com.mesaro.email;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.mesaro.config.AppProperties;
+import com.mesaro.email.layout.BillingPaymentEmailComposer;
 import com.mesaro.email.layout.EmailBlocks;
 import com.mesaro.email.layout.EmailBrandAssets;
 import com.mesaro.email.layout.EmailDocument;
@@ -98,6 +99,14 @@ public class ResendEmailService implements EmailService {
                         EmailTone.DEFAULT
                 )
         );
+    }
+
+    @Override
+    public void sendBillingPaymentProblem(String email, String fullName, String kind, int graceDays) {
+        String billingUrl = emailLayout.url("/settings/billing");
+        BillingPaymentEmailComposer.Composed composed =
+                BillingPaymentEmailComposer.compose(fullName, kind, graceDays, billingUrl);
+        sendHtmlEmail(email, composed.subject(), composed.plainBody(), composed.document());
     }
 
     @Override

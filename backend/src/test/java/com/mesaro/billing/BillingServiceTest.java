@@ -2,7 +2,11 @@ package com.mesaro.billing;
 
 import com.mesaro.audit.AuditService;
 import com.mesaro.common.exception.BillingAccessBlockedException;
+import com.mesaro.common.exception.ValidationException;
+import com.mesaro.email.layout.BillingPaymentEmailComposer;
 import com.mesaro.infra.EmailService;
+import com.mesaro.outbox.OutboxService;
+import com.stripe.exception.ApiConnectionException;
 import com.mesaro.restaurant.Restaurant;
 import com.mesaro.restaurant.RestaurantStatus;
 import com.mesaro.security.RestaurantRole;
@@ -14,6 +18,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -26,6 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
@@ -36,6 +42,7 @@ class BillingServiceTest {
     @Mock private UserRestaurantRepository userRestaurantRepository;
     @Mock private UserAccountRepository userAccountRepository;
     @Mock private EmailService emailService;
+    @Mock private OutboxService outboxService;
     @Mock private JdbcTemplate jdbcTemplate;
     @Mock private AuditService auditService;
 
@@ -45,7 +52,7 @@ class BillingServiceTest {
     void setUp() {
         billingService = new BillingService(
                 stripeService, userRestaurantRepository, userAccountRepository,
-                emailService, jdbcTemplate, auditService);
+                emailService, outboxService, jdbcTemplate, auditService);
     }
 
     @Test
@@ -199,6 +206,7 @@ class BillingServiceTest {
         com.stripe.model.checkout.Session session = mock(com.stripe.model.checkout.Session.class);
         when(session.getCustomer()).thenReturn("cus_owner");
         when(session.getSubscription()).thenReturn("sub_owner");
+        when(session.getPaymentStatus()).thenReturn("paid");
 
         billingService.handleCheckoutSessionCompleted(session);
 
@@ -325,6 +333,7 @@ class BillingServiceTest {
         com.stripe.model.Invoice invoice = mock(com.stripe.model.Invoice.class);
         when(invoice.getCustomer()).thenReturn("cus_owner");
         when(invoice.getBillingReason()).thenReturn("subscription_cycle");
+        when(invoice.getPaid()).thenReturn(true);
 
         billingService.handleInvoicePaymentSucceeded(invoice);
 
@@ -367,6 +376,369 @@ class BillingServiceTest {
         verify(jdbcTemplate).update(anyString(), eq("evt_123"));
     }
 
+    @Test
+    void handleCheckoutSessionCompleted_unpaidDoesNotActivate() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+
+        com.stripe.model.Subscription snapshot = mock(com.stripe.model.Subscription.class);
+        when(snapshot.getStatus()).thenReturn("incomplete");
+        when(stripeService.retrieveSubscription("sub_owner")).thenReturn(snapshot);
+
+        com.stripe.model.checkout.Session session = mock(com.stripe.model.checkout.Session.class);
+        when(session.getCustomer()).thenReturn("cus_owner");
+        when(session.getSubscription()).thenReturn("sub_owner");
+        when(session.getPaymentStatus()).thenReturn("unpaid");
+
+        billingService.handleCheckoutSessionCompleted(session);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.TRIALING);
+        assertThat(owner.getStripeSubscriptionId()).isEqualTo("sub_owner");
+        verify(outboxService, never()).enqueue(any(), any(), any(), any(), any());
+    }
+
+    @Test
+    void handleCheckoutSessionCompleted_unpaidActiveSubscriptionStillActivates() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+        com.stripe.model.Subscription paid = activeSubscription("sub_owner", 2L);
+        when(stripeService.retrieveSubscription("sub_owner")).thenReturn(paid);
+
+        com.stripe.model.checkout.Session session = mock(com.stripe.model.checkout.Session.class);
+        when(session.getCustomer()).thenReturn("cus_owner");
+        when(session.getSubscription()).thenReturn("sub_owner");
+        when(session.getPaymentStatus()).thenReturn("unpaid");
+
+        billingService.handleCheckoutSessionCompleted(session);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.ACTIVE);
+        assertThat(owner.getMaxRestaurants()).isEqualTo(2);
+    }
+
+    @Test
+    void handleCheckoutAsyncPaymentSucceeded_activatesEvenIfPaymentStatusUnpaid() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+        com.stripe.model.Subscription paid = activeSubscription("sub_owner", 1L);
+        when(stripeService.retrieveSubscription("sub_owner")).thenReturn(paid);
+
+        com.stripe.model.checkout.Session session = mock(com.stripe.model.checkout.Session.class);
+        when(session.getCustomer()).thenReturn("cus_owner");
+        when(session.getSubscription()).thenReturn("sub_owner");
+
+        billingService.handleCheckoutAsyncPaymentSucceeded(session);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.ACTIVE);
+        assertThat(owner.getPastDueSince()).isNull();
+    }
+
+    @Test
+    void handleCheckoutAsyncPaymentFailed_doesNotActivateAndEmailsOwner() {
+        UserAccount owner = ownerWithId(SubscriptionStatus.TRIALING, 9L);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+
+        com.stripe.model.checkout.Session session = mock(com.stripe.model.checkout.Session.class);
+        when(session.getCustomer()).thenReturn("cus_owner");
+        when(session.getSubscription()).thenReturn("sub_pending");
+        when(session.getId()).thenReturn("cs_async_fail");
+
+        billingService.handleCheckoutAsyncPaymentFailed(session);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.TRIALING);
+        assertThat(owner.getStripeSubscriptionId()).isEqualTo("sub_pending");
+        BillingPaymentProblemEmail email = capturedPaymentEmail();
+        assertThat(email.kind()).isEqualTo(BillingPaymentEmailComposer.KIND_CHECKOUT_FAILED);
+        assertThat(email.toEmail()).isEqualTo("owner@example.com");
+    }
+
+    @Test
+    void handleInvoicePaymentSucceeded_subscriptionCreateActivatesTrialingOwner() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+        com.stripe.model.Subscription paid = activeSubscription("sub_owner", 3L);
+        when(stripeService.retrieveSubscription("sub_owner")).thenReturn(paid);
+
+        com.stripe.model.Invoice invoice = mock(com.stripe.model.Invoice.class);
+        when(invoice.getPaid()).thenReturn(true);
+        when(invoice.getCustomer()).thenReturn("cus_owner");
+        when(invoice.getBillingReason()).thenReturn("subscription_create");
+        when(invoice.getSubscription()).thenReturn("sub_owner");
+
+        billingService.handleInvoicePaymentSucceeded(invoice);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.ACTIVE);
+        assertThat(owner.getStripeSubscriptionId()).isEqualTo("sub_owner");
+        assertThat(owner.getPastDueSince()).isNull();
+        assertThat(owner.getMaxRestaurants()).isEqualTo(3);
+        assertThat(owner.getTrialEndsAt()).isBeforeOrEqualTo(Instant.now().plusSeconds(2));
+    }
+
+    @Test
+    void handleInvoicePaymentSucceeded_ignoresUnpaidInvoice() {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setStripeCustomerId("cus_owner");
+
+        com.stripe.model.Invoice invoice = mock(com.stripe.model.Invoice.class);
+        when(invoice.getPaid()).thenReturn(false);
+        when(invoice.getStatus()).thenReturn("open");
+        when(invoice.getId()).thenReturn("in_open");
+
+        billingService.handleInvoicePaymentSucceeded(invoice);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.TRIALING);
+        verify(userAccountRepository, never()).findByStripeCustomerId(any());
+    }
+
+    @Test
+    void handleInvoicePaymentFailed_firstInvoiceDoesNotGrantPastDueAccess() {
+        UserAccount owner = ownerWithId(SubscriptionStatus.TRIALING, 9L);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+
+        com.stripe.model.Invoice invoice = mock(com.stripe.model.Invoice.class);
+        when(invoice.getCustomer()).thenReturn("cus_owner");
+        when(invoice.getBillingReason()).thenReturn("subscription_create");
+        when(invoice.getId()).thenReturn("in_first");
+
+        billingService.handleInvoicePaymentFailed(invoice);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.TRIALING);
+        assertThat(owner.getPastDueSince()).isNull();
+        assertThat(capturedPaymentEmail().kind()).isEqualTo(BillingPaymentEmailComposer.KIND_CHECKOUT_FAILED);
+    }
+
+    @Test
+    void handleInvoicePaymentFailed_enqueuesPastDueEmailOnce() {
+        UserAccount owner = ownerWithId(SubscriptionStatus.ACTIVE, 9L);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+
+        com.stripe.model.Invoice invoice = mock(com.stripe.model.Invoice.class);
+        when(invoice.getCustomer()).thenReturn("cus_owner");
+
+        billingService.handleInvoicePaymentFailed(invoice);
+        billingService.handleInvoicePaymentFailed(invoice);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.PAST_DUE);
+        assertThat(owner.getPastDueSince()).isNotNull();
+        ArgumentCaptor<BillingPaymentProblemEmail> captor = ArgumentCaptor.forClass(BillingPaymentProblemEmail.class);
+        verify(outboxService, times(1)).enqueue(
+                eq("BILLING"),
+                eq(9L),
+                eq(BillingPaymentProblemEmail.EVENT_TYPE),
+                captor.capture(),
+                anyString());
+        assertThat(captor.getValue().kind()).isEqualTo(BillingPaymentEmailComposer.KIND_PAST_DUE);
+        assertThat(captor.getValue().graceDays()).isEqualTo(7);
+    }
+
+    @Test
+    void handleSubscriptionUpdated_incompleteDoesNotEndTrial() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+
+        com.stripe.model.Subscription subscription = mock(com.stripe.model.Subscription.class);
+        when(subscription.getCustomer()).thenReturn("cus_owner");
+        when(subscription.getStatus()).thenReturn("incomplete");
+        when(subscription.getId()).thenReturn("sub_incomplete");
+
+        billingService.handleSubscriptionUpdated(subscription);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.TRIALING);
+        assertThat(owner.getStripeSubscriptionId()).isEqualTo("sub_incomplete");
+        verify(stripeService, never()).retrieveSubscription(any());
+    }
+
+    @Test
+    void handleSubscriptionDeleted_keepsAccessUntilPeriodEnd() {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.ACTIVE);
+        owner.setStripeCustomerId("cus_owner");
+        owner.setStripeSubscriptionId("sub_owner");
+        owner.setMaxRestaurants(5);
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+
+        Instant periodEnd = Instant.now().plus(12, ChronoUnit.DAYS).truncatedTo(ChronoUnit.SECONDS);
+        com.stripe.model.Subscription subscription = mock(com.stripe.model.Subscription.class);
+        when(subscription.getCustomer()).thenReturn("cus_owner");
+        when(subscription.getId()).thenReturn("sub_owner");
+        when(subscription.getCurrentPeriodEnd()).thenReturn(periodEnd.getEpochSecond());
+
+        billingService.handleSubscriptionDeleted(subscription);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.CANCELED);
+        assertThat(owner.getStripeSubscriptionId()).isEqualTo("sub_owner");
+        assertThat(owner.getMaxRestaurants()).isEqualTo(5);
+        assertThat(owner.getBillingAccessUntil()).isEqualTo(periodEnd);
+        assertThat(billingService.ownerAllowsBillingAccess(owner, Instant.now())).isTrue();
+    }
+
+    @Test
+    void handleSubscriptionDeleted_blocksWhenPaidPeriodAlreadyEnded() {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.ACTIVE);
+        owner.setStripeCustomerId("cus_owner");
+        owner.setStripeSubscriptionId("sub_owner");
+        owner.setMaxRestaurants(5);
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+
+        com.stripe.model.Subscription subscription = mock(com.stripe.model.Subscription.class);
+        when(subscription.getCustomer()).thenReturn("cus_owner");
+        when(subscription.getCurrentPeriodEnd()).thenReturn(Instant.now().minus(1, ChronoUnit.DAYS).getEpochSecond());
+
+        billingService.handleSubscriptionDeleted(subscription);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.CANCELED);
+        assertThat(owner.getStripeSubscriptionId()).isNull();
+        assertThat(owner.getMaxRestaurants()).isEqualTo(1);
+        assertThat(owner.getBillingAccessUntil()).isNull();
+        assertThat(billingService.ownerAllowsBillingAccess(owner, Instant.now())).isFalse();
+    }
+
+    @Test
+    void getBillingStatus_canceledOwnerKeepsAccessUntilPaidPeriodEnds() {
+        Restaurant restaurant = restaurantForOwner(42L);
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.CANCELED);
+        Instant until = Instant.now().plus(4, ChronoUnit.DAYS);
+        owner.setBillingAccessUntil(until);
+        mockOwnerLookup(restaurant.getId(), owner);
+
+        BillingStatusResponse response = billingService.getBillingStatus(restaurant);
+
+        assertThat(response.accessAllowed()).isTrue();
+        assertThat(response.billingAccessUntil()).isEqualTo(until);
+        assertThat(response.status()).isEqualTo(SubscriptionStatus.CANCELED);
+    }
+
+    @Test
+    void enforceTrialExpiry_keepsOwnerActiveWhenStripeSubscriptionIsPaid() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setTrialEndsAt(Instant.now().minus(1, ChronoUnit.HOURS));
+        owner.setStripeCustomerId("cus_owner");
+        owner.setStripeSubscriptionId("sub_owner");
+        stubTrialExpiryQueries(owner);
+        com.stripe.model.Subscription paid = activeSubscription("sub_owner", 2L);
+        when(stripeService.retrieveSubscription("sub_owner")).thenReturn(paid);
+
+        billingService.enforceTrialExpiry();
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.ACTIVE);
+        assertThat(owner.getMaxRestaurants()).isEqualTo(2);
+    }
+
+    @Test
+    void enforceTrialExpiry_doesNotCancelWhenStripeCannotBeReached() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setTrialEndsAt(Instant.now().minus(1, ChronoUnit.HOURS));
+        owner.setStripeCustomerId("cus_owner");
+        owner.setStripeSubscriptionId("sub_owner");
+        stubTrialExpiryQueries(owner);
+        when(stripeService.retrieveSubscription("sub_owner"))
+                .thenThrow(new ApiConnectionException("stripe down"));
+
+        billingService.enforceTrialExpiry();
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.TRIALING);
+        verify(userAccountRepository, never()).save(owner);
+    }
+
+    @Test
+    void enforceTrialExpiry_cancelsWhenStripeHasNoSubscription() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setTrialEndsAt(Instant.now().minus(1, ChronoUnit.HOURS));
+        owner.setStripeCustomerId("cus_owner");
+        stubTrialExpiryQueries(owner);
+        when(stripeService.listSubscriptionsForCustomer("cus_owner")).thenReturn(List.of());
+
+        billingService.enforceTrialExpiry();
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.CANCELED);
+        assertThat(owner.getBillingAccessUntil()).isNull();
+    }
+
+    @Test
+    void checkBillingAccess_expiredTrialWithLiveStripeSubscriptionStaysOpen() throws Exception {
+        Restaurant restaurant = restaurantForOwner(42L);
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setTrialEndsAt(Instant.now().minus(2, ChronoUnit.HOURS));
+        owner.setStripeCustomerId("cus_owner");
+        owner.setStripeSubscriptionId("sub_owner");
+        mockOwnerLookup(restaurant.getId(), owner);
+        com.stripe.model.Subscription paid = activeSubscription("sub_owner", 1L);
+        when(stripeService.retrieveSubscription("sub_owner")).thenReturn(paid);
+
+        billingService.checkBillingAccess(restaurant);
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.ACTIVE);
+    }
+
+    @Test
+    void confirmCheckoutSession_rejectsUnconfirmedPayment() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findById(11L)).thenReturn(Optional.of(owner));
+
+        com.stripe.model.checkout.Session session = mock(com.stripe.model.checkout.Session.class);
+        when(session.getCustomer()).thenReturn("cus_owner");
+        when(session.getSubscription()).thenReturn("sub_owner");
+        when(session.getPaymentStatus()).thenReturn("unpaid");
+        when(stripeService.retrieveCheckoutSession("cs_1")).thenReturn(session);
+
+        com.stripe.model.Subscription snapshot = mock(com.stripe.model.Subscription.class);
+        when(snapshot.getStatus()).thenReturn("incomplete");
+        when(stripeService.retrieveSubscription("sub_owner")).thenReturn(snapshot);
+
+        assertThatThrownBy(() -> billingService.confirmCheckoutSession(11L, "cs_1"))
+                .isInstanceOf(ValidationException.class);
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.TRIALING);
+        assertThat(owner.getStripeSubscriptionId()).isEqualTo("sub_owner");
+    }
+
+    @Test
+    void confirmCheckoutSession_activatesWhenPaymentStatusPaid() throws Exception {
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.TRIALING);
+        owner.setStripeCustomerId("cus_owner");
+        when(userAccountRepository.findById(11L)).thenReturn(Optional.of(owner));
+        when(userAccountRepository.findByStripeCustomerId("cus_owner")).thenReturn(Optional.of(owner));
+        com.stripe.model.Subscription paid = activeSubscription("sub_owner", 1L);
+        when(stripeService.retrieveSubscription("sub_owner")).thenReturn(paid);
+
+        com.stripe.model.checkout.Session session = mock(com.stripe.model.checkout.Session.class);
+        when(session.getCustomer()).thenReturn("cus_owner");
+        when(session.getSubscription()).thenReturn("sub_owner");
+        when(session.getPaymentStatus()).thenReturn("paid");
+        when(stripeService.retrieveCheckoutSession("cs_paid")).thenReturn(session);
+
+        billingService.confirmCheckoutSession(11L, "cs_paid");
+
+        assertThat(owner.getBillingStatus()).isEqualTo(SubscriptionStatus.ACTIVE);
+    }
+
+    @Test
+    void createCheckoutSession_rejectsSecondCheckoutDuringPaidCancellationWindow() throws Exception {
+        Restaurant restaurant = restaurantForOwner(42L);
+        UserAccount owner = ownerWithStatus(SubscriptionStatus.CANCELED);
+        owner.setStripeCustomerId("cus_owner");
+        owner.setStripeSubscriptionId("sub_owner");
+        owner.setBillingAccessUntil(Instant.now().plus(5, ChronoUnit.DAYS));
+        mockOwnerLookup(restaurant.getId(), owner);
+
+        Instant periodEnd = Instant.now().plus(5, ChronoUnit.DAYS);
+        com.stripe.model.Subscription subscription = mock(com.stripe.model.Subscription.class);
+        when(subscription.getId()).thenReturn("sub_owner");
+        when(subscription.getStatus()).thenReturn("canceled");
+        when(subscription.getCurrentPeriodEnd()).thenReturn(periodEnd.getEpochSecond());
+        when(stripeService.retrieveSubscription("sub_owner")).thenReturn(subscription);
+
+        assertThatThrownBy(() -> billingService.createCheckoutSession(restaurant))
+                .isInstanceOf(com.mesaro.common.exception.ConflictException.class);
+        verify(stripeService, never()).createCheckoutSession(any(), anyLong(), any());
+    }
+
     private void mockOwnerLookup(Long restaurantId, UserAccount owner) {
         UserRestaurant ownerAssignment = mock(UserRestaurant.class);
         when(ownerAssignment.getUser()).thenReturn(owner);
@@ -386,5 +758,45 @@ class BillingServiceTest {
         owner.setTrialEndsAt(Instant.now().plus(14, ChronoUnit.DAYS));
         owner.setMaxRestaurants(1);
         return owner;
+    }
+
+    private UserAccount ownerWithId(SubscriptionStatus status, long id) {
+        UserAccount owner = spy(ownerWithStatus(status));
+        doReturn(id).when(owner).getId();
+        return owner;
+    }
+
+    private void stubTrialExpiryQueries(UserAccount expired) {
+        when(userAccountRepository.findByBillingStatusAndTrialEndsAtBefore(eq(SubscriptionStatus.TRIALING), any()))
+                .thenReturn(List.of(expired));
+        when(userAccountRepository.findByBillingStatusAndTrialEndsAtBetween(
+                eq(SubscriptionStatus.TRIALING), any(), any()))
+                .thenReturn(List.of());
+        when(userAccountRepository.findByBillingStatusAndBillingAccessUntilBefore(
+                eq(SubscriptionStatus.CANCELED), any()))
+                .thenReturn(List.of());
+    }
+
+    private com.stripe.model.Subscription activeSubscription(String id, long quantity) {
+        com.stripe.model.Subscription subscription = mock(com.stripe.model.Subscription.class);
+        com.stripe.model.SubscriptionItemCollection items = mock(com.stripe.model.SubscriptionItemCollection.class);
+        com.stripe.model.SubscriptionItem item = mock(com.stripe.model.SubscriptionItem.class);
+        lenient().when(subscription.getId()).thenReturn(id);
+        when(subscription.getStatus()).thenReturn("active");
+        when(subscription.getItems()).thenReturn(items);
+        when(items.getData()).thenReturn(List.of(item));
+        when(item.getQuantity()).thenReturn(quantity);
+        return subscription;
+    }
+
+    private BillingPaymentProblemEmail capturedPaymentEmail() {
+        ArgumentCaptor<BillingPaymentProblemEmail> captor = ArgumentCaptor.forClass(BillingPaymentProblemEmail.class);
+        verify(outboxService).enqueue(
+                eq("BILLING"),
+                any(),
+                eq(BillingPaymentProblemEmail.EVENT_TYPE),
+                captor.capture(),
+                anyString());
+        return captor.getValue();
     }
 }

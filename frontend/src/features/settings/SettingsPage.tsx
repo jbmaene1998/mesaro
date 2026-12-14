@@ -211,7 +211,8 @@ export function SettingsPage() {
         (status.status === "ACTIVE" ||
           status.status === "PAST_DUE" ||
           status.status === "UNPAID" ||
-          status.status === "PAUSED");
+          status.status === "PAUSED" ||
+          (status.status === "CANCELED" && status.accessAllowed));
       if (!hasLiveSubscription) {
         const { url } = await billingApi.createCheckoutSession(selectedRestaurantId);
         window.location.href = url;

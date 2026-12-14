@@ -15,7 +15,7 @@ public enum SubscriptionStatus {
     /** Payment failed; {@link BillingService} enforces a 7-day grace before blocking access. */
     PAST_DUE,
 
-    /** Subscription explicitly cancelled; access blocked at period end. */
+    /** Subscription cancelled. Access continues until {@code billing_access_until} when that instant is still in the future. */
     CANCELED,
 
     /** Multiple successive payment failures; access blocked immediately. */
