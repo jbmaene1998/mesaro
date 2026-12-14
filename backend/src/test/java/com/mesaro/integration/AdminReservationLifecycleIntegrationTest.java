@@ -36,6 +36,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
+import java.time.ZonedDateTime;
 import java.util.List;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
@@ -87,10 +88,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
-        Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
-                LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
-        shift.setStatus(ShiftStatus.ACTIVE);
-        shiftRepository.save(shift);
+        shiftRepository.save(serviceShiftCovering(restaurant, soon));
 
         IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         UserAccount staff = userAccountRepository.save(new UserAccount("staff@example.com", "hash"));
@@ -178,10 +176,7 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         LocalDate date = soon.toLocalDate();
         LocalTime time = soon.toLocalTime();
 
-        Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
-                LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
-        shift.setStatus(ShiftStatus.ACTIVE);
-        shiftRepository.save(shift);
+        shiftRepository.save(serviceShiftCovering(restaurant, soon));
 
         IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         UserAccount staff = userAccountRepository.save(new UserAccount("staff-seat@example.com", "hash"));
@@ -214,11 +209,25 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
     }
 
     /**
-     * Default reservation length is 90 minutes and the fixture shift ends at 23:59.
-     * "Now plus 20 minutes" falls outside that window late in the UTC day.
+     * Seat is only allowed on the service day, and the default length is 90 minutes.
+     * A booking tomorrow cannot be seated today. A booking in the last 90 minutes of
+     * a shift that ends at 23:59 does not fit. An overnight shift that starts at the
+     * booking minute covers the next 24 hours, so both constraints hold at any clock time.
      */
     private static LocalDateTime bookingThatFitsDefaultDuration(ZoneId zone) {
-        return LocalDate.now(zone).plusDays(1).atTime(12, 0);
+        ZonedDateTime now = ZonedDateTime.now(zone).withSecond(0).withNano(0);
+        ZonedDateTime soon = now.plusMinutes(1);
+        if (!soon.toLocalDate().equals(now.toLocalDate())) {
+            return now.toLocalDateTime();
+        }
+        return soon.toLocalDateTime();
+    }
+
+    private static Shift serviceShiftCovering(Restaurant restaurant, LocalDateTime booking) {
+        LocalTime at = booking.toLocalTime();
+        Shift shift = new Shift(restaurant, "Service", booking.getDayOfWeek(), at, at, 50);
+        shift.setStatus(ShiftStatus.ACTIVE);
+        return shift;
     }
 
     private Authentication authFor(Long userId, String email, Long restaurantId, RestaurantRole role) {

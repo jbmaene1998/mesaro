@@ -14,7 +14,14 @@ import { RestaurantContext } from "@/stores/restaurant-context";
 function buildReservation(status: Reservation["status"], when: "today" | "tomorrow" = "today"): Reservation {
   const timezone = "UTC";
   const now = Date.now();
-  const start = new Date(when === "tomorrow" ? now + 26 * 60 * 60 * 1000 : now + 30 * 60 * 1000);
+  const soon = new Date(now + 30 * 60 * 1000);
+  const todayKey = formatInTimeZone(now, timezone, "yyyy-MM-dd");
+  const soonKey = formatInTimeZone(soon, timezone, "yyyy-MM-dd");
+  // Thirty minutes ahead is tomorrow when the suite runs just before midnight UTC,
+  // and Seat is hidden until the service date.
+  const start = new Date(
+    when === "tomorrow" ? now + 26 * 60 * 60 * 1000 : soonKey === todayKey ? soon : now
+  );
   const end = new Date(start.getTime() + 90 * 60 * 1000);
   const date = formatInTimeZone(start, timezone, "yyyy-MM-dd");
   return {
