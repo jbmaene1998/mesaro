@@ -5,6 +5,8 @@ import com.mesaro.email.EmailSendLogService;
 import com.mesaro.email.ReservationConfirmationEmailSender;
 import com.mesaro.email.layout.BillingPaymentEmailComposer;
 import com.mesaro.infra.EmailService;
+import com.mesaro.support.SupportRequestHandler;
+import com.mesaro.support.SupportRequestPayload;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -24,6 +26,7 @@ class OutboxWorkerTest {
     @Mock private ReservationConfirmationEmailSender reservationConfirmationEmailSender;
     @Mock private EmailSendLogService emailSendLogService;
     @Mock private EmailService emailService;
+    @Mock private SupportRequestHandler supportRequestHandler;
     @Mock private MeterRegistry meterRegistry;
 
     private OutboxWorker worker;
@@ -36,6 +39,7 @@ class OutboxWorkerTest {
                 reservationConfirmationEmailSender,
                 emailSendLogService,
                 emailService,
+                supportRequestHandler,
                 meterRegistry);
     }
 
@@ -65,5 +69,23 @@ class OutboxWorkerTest {
                 "Your Mesaro payment failed",
                 "USER",
                 9L);
+    }
+
+    @Test
+    void dispatchSupportRequested_delegatesWithoutGuestEmailSender() throws Exception {
+        String payload = """
+                {"subject":"Widget","category":"BOOKING","message":"The embed is blank.","restaurantId":4,"appVersion":"0.0.1-SNAPSHOT","accountUserId":8,"accountEmail":"owner@example.com"}
+                """;
+
+        worker.dispatch(new OutboxWorker.OutboxRow(
+                UUID.randomUUID(),
+                "SUPPORT",
+                4L,
+                SupportRequestPayload.EVENT_TYPE,
+                payload,
+                0));
+
+        verify(supportRequestHandler).handle(payload);
+        org.mockito.Mockito.verifyNoInteractions(reservationConfirmationEmailSender);
     }
 }

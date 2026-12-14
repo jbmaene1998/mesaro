@@ -427,6 +427,24 @@ public class ResendEmailService implements EmailService {
         );
     }
 
+    @Override
+    public void sendSupportRequest(String toEmail,
+                                   String replyToEmail,
+                                   String category,
+                                   String subject,
+                                   String message,
+                                   long restaurantId,
+                                   String appVersion) {
+        String subjectLine = SupportRequestMail.subject(category, subject);
+        sendHtmlEmail(
+                toEmail,
+                subjectLine,
+                SupportRequestMail.plainBody(replyToEmail, category, subject, message, restaurantId, appVersion),
+                SupportRequestMail.document(replyToEmail, category, subject, message, restaurantId, appVersion),
+                trimToNull(replyToEmail)
+        );
+    }
+
     private void sendHtmlEmail(String to, String subject, String plainBody, EmailDocument document) {
         sendHtmlEmail(to, subject, plainBody, document, supportAddress);
     }

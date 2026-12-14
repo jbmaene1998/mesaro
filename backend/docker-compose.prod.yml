@@ -144,6 +144,7 @@ services:
       EMAIL_FROM: ${EMAIL_FROM?EMAIL_FROM is required}
       EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-Mesaro}
       EMAIL_SUPPORT_ADDRESS: ${EMAIL_SUPPORT_ADDRESS?EMAIL_SUPPORT_ADDRESS is required}
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL:-support@tsjap.com}
       RESEND_API_KEY: ${RESEND_API_KEY:-}
       RESEND_API_BASE_URL: ${RESEND_API_BASE_URL:-https://api.resend.com}
       SMTP_HOST: ${SMTP_HOST:-}

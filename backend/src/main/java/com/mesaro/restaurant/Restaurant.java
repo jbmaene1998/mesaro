@@ -68,6 +68,13 @@ public class Restaurant {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
+    /**
+     * First time the public booking page or embed widget loaded this restaurant.
+     * Copying a link in the dashboard does not set this.
+     */
+    @Column(name = "booking_surface_seen_at")
+    private Instant bookingSurfaceSeenAt;
+
     @Version
     @Column(name = "version", nullable = false)
     private Long version = 0L;
@@ -211,5 +218,13 @@ public class Restaurant {
 
     public Long getVersion() {
         return version;
+    }
+
+    public Instant getBookingSurfaceSeenAt() {
+        return bookingSurfaceSeenAt;
+    }
+
+    public void setBookingSurfaceSeenAt(Instant bookingSurfaceSeenAt) {
+        this.bookingSurfaceSeenAt = bookingSurfaceSeenAt;
     }
 }

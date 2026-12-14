@@ -1,5 +1,6 @@
 package com.mesaro.config;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -67,6 +68,13 @@ public class AppProperties {
 
     @NotNull
     private Logging logging = new Logging();
+
+    @NotBlank
+    private String version = "0.0.1-SNAPSHOT";
+
+    @NotNull
+    @Valid
+    private Support support = new Support();
 
     // Getters and setters
 
@@ -156,6 +164,22 @@ public class AppProperties {
 
     public void setLogging(Logging logging) {
         this.logging = logging;
+    }
+
+    public String getVersion() {
+        return version;
+    }
+
+    public void setVersion(String version) {
+        this.version = version;
+    }
+
+    public Support getSupport() {
+        return support;
+    }
+
+    public void setSupport(Support support) {
+        this.support = support;
     }
 
     // Nested classes
@@ -555,6 +579,19 @@ public class AppProperties {
 
         public void setIssuer(String issuer) {
             this.issuer = issuer;
+        }
+    }
+
+    public static class Support {
+        @NotBlank
+        private String email = "support@mesaro.com";
+
+        public String getEmail() {
+            return email;
+        }
+
+        public void setEmail(String email) {
+            this.email = email;
         }
     }
 }

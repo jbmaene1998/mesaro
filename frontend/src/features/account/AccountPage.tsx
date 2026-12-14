@@ -256,13 +256,15 @@ export function AccountPage() {
 
           {!profileQuery.isLoading && !profileQuery.isError ? (
             <>
-              <div className="space-y-1">
-                <label className="text-sm font-medium">{copy.email}</label>
+              <div id="account-email" className="space-y-1">
+                <label htmlFor="account-email-input" className="text-sm font-medium">{copy.email}</label>
                 <input
+                  id="account-email-input"
                   value={emailDraft}
                   onChange={(event) => setEmailDraft(event.target.value)}
-                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                   type="email"
+                  autoComplete="email"
                 />
               </div>
               <div className="space-y-1">
@@ -275,12 +277,14 @@ export function AccountPage() {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-sm font-medium">{copy.phone}</label>
+                <label htmlFor="account-phone" className="text-sm font-medium">{copy.phone}</label>
                 <input
+                  id="account-phone"
                   value={phoneDraft}
                   onChange={(event) => setPhoneDraft(event.target.value)}
-                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
+                  className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                   placeholder={copy.optional}
+                  autoComplete="tel"
                 />
               </div>
               <div className="flex justify-end">

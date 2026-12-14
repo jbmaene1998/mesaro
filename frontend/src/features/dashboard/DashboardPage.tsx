@@ -22,6 +22,7 @@ import {
 import { StatCard } from "@/features/dashboard/components/StatCard";
 import { StatsSection } from "@/features/dashboard/StatsSection";
 import { useOnboardingStatus } from "@/features/onboarding/hooks/useOnboardingStatus";
+import { OwnerSetupGuide } from "@/features/onboarding/SetupGuide";
 import { StaffFirstRunTour } from "@/features/onboarding/StaffFirstRunTour";
 import { shouldShowStaffFirstRun } from "@/features/onboarding/staffFirstRun";
 import { getWizardCopy } from "@/features/onboarding/wizardCopy";
@@ -192,7 +193,6 @@ export function DashboardPage() {
     [currentShiftQuery.data, dashboardQuery.data, t]
   );
 
-  const showOnboardingResume = role === "OWNER" && !onboarding.isComplete && !onboarding.isLoading;
   const billingStatusQuery = useQuery({
     queryKey: ["billing", "status", selectedRestaurantId],
     queryFn: () => billingApi.getStatus(selectedRestaurantId!),
@@ -336,22 +336,7 @@ export function DashboardPage() {
         />
       ) : null}
 
-      {showOnboardingResume ? (
-        <Card className="border-primary/30 bg-primary/5">
-          <CardHeader className="space-y-2">
-            <CardTitle>{wizardCopy.resumeBanner}</CardTitle>
-            <CardDescription>
-              {onboarding.completedCount}/{onboarding.totalCount} required steps complete
-              {onboarding.nextStep ? ` — next: ${onboarding.nextStep.title}` : ""}.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button asChild size="sm">
-              <Link to="/onboarding">{wizardCopy.resumeCta}</Link>
-            </Button>
-          </CardContent>
-        </Card>
-      ) : null}
+      {role === "OWNER" ? <OwnerSetupGuide /> : null}
 
       {role === "OWNER" && auth.restaurants.length > 1 ? (
         <Card>

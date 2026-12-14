@@ -43,7 +43,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
             Pattern.compile("^/api/reservations.*"), "reservations",
             Pattern.compile("^/api/auth.*"), "auth",
             Pattern.compile("^/api/admin.*"), "admin",
-            Pattern.compile("^/api/contact.*"), "contact"
+            Pattern.compile("^/api/contact.*"), "contact",
+            Pattern.compile("^/api/support.*"), "support"
     );
 
     private static final String DEFAULT_GROUP = "default";

@@ -20,5 +20,11 @@ public record RegisterRequest(
         String ownerName,
 
         @Size(max = 30, message = "Owner phone must not exceed 30 characters")
-        String ownerPhone
+        String ownerPhone,
+
+        @Size(min = 2, max = 2, message = "Country must be a two-letter code")
+        String billingCountry,
+
+        @Size(max = 32, message = "VAT number must not exceed 32 characters")
+        String vatNumber
 ) {}

@@ -1,6 +1,7 @@
 package com.mesaro.billing;
 
 import com.stripe.exception.SignatureVerificationException;
+import com.stripe.model.Charge;
 import com.stripe.model.Event;
 import com.stripe.model.EventDataObjectDeserializer;
 import com.stripe.model.Invoice;
@@ -124,6 +125,26 @@ public class StripeWebhookController {
             case "invoice.payment_failed" ->
                     billingService.handleInvoicePaymentFailed(
                             requireDeserialized(event, Invoice.class));
+
+            case "invoice.created" ->
+                    billingService.handleInvoiceCreated(
+                            requireDeserialized(event, Invoice.class));
+
+            case "invoice.finalized" ->
+                    billingService.handleInvoiceFinalized(
+                            requireDeserialized(event, Invoice.class));
+
+            case "invoice.voided" ->
+                    billingService.handleInvoiceVoided(
+                            requireDeserialized(event, Invoice.class));
+
+            case "invoice.deleted" ->
+                    billingService.handleInvoiceDeleted(
+                            requireDeserialized(event, Invoice.class));
+
+            case "charge.refunded" ->
+                    billingService.handleChargeRefunded(
+                            requireDeserialized(event, Charge.class));
 
             case "customer.subscription.trial_will_end" ->
                     log.debug("customer.subscription.trial_will_end received (Stripe-managed trial, not standard flow)");
