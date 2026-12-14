@@ -93,7 +93,7 @@ The backend is a **strong multi-tenant booking API**: holds, DST-aware availabil
 | **billing / Stripe** | Partial / Risky | `BillingService`, `StripeWebhookController` | Critical retry bug; guest path ungated |
 | **gdpr** | Partial | retention + purge | **No DSAR export API** |
 | **audit** | Done | `AuditService`, event types | Redaction + GDPR delete |
-| **outbox** | Partial | `OutboxWorker` | `ReservationConfirmed` real; others log-only |
+| **outbox** | Partial | `OutboxWorker` | `ReservationConfirmed` and `BillingPaymentFailed` send email; unknown types warn |
 | **email** | Partial | default `LoggingEmailService` | Must set `EMAIL_PROVIDER` |
 | **ratelimit** | Done | Redis token bucket | `/api/admin.*` group rarely matches real paths |
 | **logging / health** | Partial | ES publisher, Actuator `:9090` | Soft-fail ES |
@@ -129,7 +129,7 @@ STAFF cancel/switch + STAFF self-vacation create aligned with doctrine.
 
 ### P2 — Outbox incomplete
 
-`OutboxWorker`: `ReservationConfirmed` sends email; some other types still log-only; dead-letter after 3 with **no replay API**.
+`OutboxWorker`: `ReservationConfirmed` and `BillingPaymentFailed` send email. Unknown types log `OUTBOX_UNKNOWN_EVENT` and are marked processed. Failures retry with exponential backoff (about 1 minute, doubling to a 4-hour cap, ±20% jitter, 10 attempts, ~8 hours) and then log `OUTBOX_DEAD_LETTER`. A worker holds `FOR UPDATE SKIP LOCKED` for the send. No replay API.
 
 ### P2 — Token denylist fail-open
 

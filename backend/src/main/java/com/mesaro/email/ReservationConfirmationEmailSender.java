@@ -3,7 +3,6 @@ package com.mesaro.email;
 import com.mesaro.email.layout.GuestEmailMessages;
 import com.mesaro.email.layout.ReservationEmailComposer;
 import com.mesaro.infra.EmailService;
-import com.mesaro.infra.LogSanitizer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -74,11 +73,10 @@ public class ReservationConfirmationEmailSender {
     private void sendConfirmationEmailSafe(ReservationEmailData data) {
         try {
             sendConfirmationEmailOrThrow(data);
-        } catch (Exception e) {
-            // Log error but don't rethrow - email failure should not affect the user
-            log.error("Failed to send confirmation email for reservation {} to {}: {}",
-                    data.confirmationCode(), LogSanitizer.maskEmail(data.guestEmail()),
-                    LogSanitizer.exceptionType(e), e);
+        } catch (Exception ignored) {
+            // Email failure should not affect the guest. The message is not logged:
+            // provider errors can echo the address.
+            log.warn("email failed template=reservation-confirmation messageId=none");
         }
     }
 
@@ -93,8 +91,7 @@ public class ReservationConfirmationEmailSender {
                 composed.document(),
                 icsBytes
         );
-        log.info("Sent confirmation email for reservation {} to {}",
-                data.confirmationCode(), LogSanitizer.maskEmail(data.guestEmail()));
+        log.info("email sent template=reservation-confirmation messageId=none");
     }
 
     private byte[] buildIcsAttachment(ReservationEmailData data) {

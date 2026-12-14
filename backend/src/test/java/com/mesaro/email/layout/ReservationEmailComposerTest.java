@@ -63,6 +63,73 @@ class ReservationEmailComposerTest {
     }
 
     @Test
+    void confirmation_usesRestaurantWallClockAcrossWinterSummerAndDst() {
+        assertConfirmationClock("2026-12-14T10:30:00Z", "Monday, December 14, 2026", "11:30");
+        assertConfirmationClock("2026-07-14T09:30:00Z", "Tuesday, July 14, 2026", "11:30");
+        assertConfirmationClock("2026-03-29T00:30:00Z", "Sunday, March 29, 2026", "01:30");
+        assertConfirmationClock("2026-03-29T01:30:00Z", "Sunday, March 29, 2026", "03:30");
+        assertConfirmationClock("2026-10-25T00:30:00Z", "Sunday, October 25, 2026", "02:30");
+        assertConfirmationClock("2026-10-25T01:30:00Z", "Sunday, October 25, 2026", "02:30");
+        // 00:30 in Brussels is still the previous UTC date.
+        assertConfirmationClock("2026-12-13T23:30:00Z", "Monday, December 14, 2026", "00:30");
+        assertConfirmationClock("2026-07-13T22:30:00Z", "Tuesday, July 14, 2026", "00:30");
+        assertConfirmationClock("2026-10-24T22:30:00Z", "Sunday, October 25, 2026", "00:30");
+    }
+
+    @Test
+    void reminder_usesRestaurantWallClockAcrossWinterSummerAndDst() {
+        assertReminderClock("2026-12-14T10:30:00Z", "Monday, December 14, 2026 at 11:30");
+        assertReminderClock("2026-07-14T09:30:00Z", "Tuesday, July 14, 2026 at 11:30");
+        assertReminderClock("2026-03-29T00:30:00Z", "Sunday, March 29, 2026 at 01:30");
+        assertReminderClock("2026-03-29T01:30:00Z", "Sunday, March 29, 2026 at 03:30");
+        assertReminderClock("2026-10-25T00:30:00Z", "Sunday, October 25, 2026 at 02:30");
+        assertReminderClock("2026-12-13T23:30:00Z", "Monday, December 14, 2026 at 00:30");
+        assertReminderClock("2026-07-13T22:30:00Z", "Tuesday, July 14, 2026 at 00:30");
+    }
+
+    private static void assertConfirmationClock(String startUtc, String date, String time) {
+        ReservationEmailData data = brusselsEmail(Instant.parse(startUtc));
+        var composed = ReservationEmailComposer.confirmation(data, "http://localhost:3000");
+        assertThat(composed.plainBody()).contains("Date: " + date);
+        assertThat(composed.plainBody()).contains("Time: " + time);
+        assertThat(composed.document().bodyHtml()).contains(date);
+        assertThat(composed.document().bodyHtml()).contains(time);
+        assertThat(composed.document().ctaUrl())
+                .contains("/r/demo-restaurant/reservation/RES-TZ");
+    }
+
+    private static void assertReminderClock(String startUtc, String expected) {
+        var composed = ReservationEmailComposer.reminder(
+                "Ada",
+                "Demo Bistro",
+                "RES-TZ",
+                2,
+                Instant.parse(startUtc),
+                ZoneId.of("Europe/Brussels"),
+                "en"
+        );
+        assertThat(composed.plainBody()).contains(expected);
+        assertThat(composed.plainBody()).doesNotContain("AM").doesNotContain("PM");
+    }
+
+    private static ReservationEmailData brusselsEmail(Instant startAtUtc) {
+        return new ReservationEmailData(
+                "RES-TZ",
+                "Ada",
+                "ada@example.com",
+                2,
+                startAtUtc,
+                startAtUtc.plusSeconds(90 * 60),
+                "Europe/Brussels",
+                "Bonita Calle Larios",
+                "demo-restaurant",
+                List.of("T1"),
+                "cancel-token",
+                null
+        );
+    }
+
+    @Test
     void reminder_buildsDetailRowsWithoutCta() {
         var composed = ReservationEmailComposer.reminder(
                 "Ada",
