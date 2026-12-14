@@ -25,6 +25,9 @@ app:
     enabled: false
   ops:
     alerts-enabled: false
+  # Keep the scheduled worker from claiming rows the tests drive themselves.
+  outbox:
+    interval-ms: 86400000
   logging:
     elasticsearch:
       enabled: false
