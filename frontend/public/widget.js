@@ -11,9 +11,10 @@
     var height = script.getAttribute("data-height") || "760";
     var borderRadius = script.getAttribute("data-border-radius") || "12";
 
+    var productName = script.getAttribute("data-product-name") || "__PRODUCT_NAME__";
     var iframe = document.createElement("iframe");
     iframe.src = baseUrl.replace(/\/$/, "") + "/embed/" + encodeURIComponent(slug);
-    iframe.title = "Mesaro Booking Widget";
+    iframe.title = productName + " Booking Widget";
     iframe.width = "100%";
     iframe.height = height;
     iframe.style.border = "0";

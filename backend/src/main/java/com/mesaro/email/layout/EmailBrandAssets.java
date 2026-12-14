@@ -14,10 +14,11 @@ import java.io.InputStream;
 @Component
 public class EmailBrandAssets {
 
-    public static final String LOGO_CONTENT_ID = "mesaro-logo";
-    public static final String LOGO_FILENAME = "mesaro-wordmark.png";
+    public static final String LOGO_CONTENT_ID = "brand-logo";
+    public static final String LOGO_FILENAME = "wordmark.png";
     public static final String LOGO_CONTENT_TYPE = "image/png";
-    private static final String LOGO_CLASSPATH = "email/mesaro-wordmark.png";
+    /** Replace this file in place when the final logo arrives. */
+    private static final String LOGO_CLASSPATH = "email/wordmark.png";
 
     private final byte[] logoPngBytes;
 

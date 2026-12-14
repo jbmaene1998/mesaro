@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="11" fill="#F6EFE6"/>
-  <path
-    fill="#C8553D"
-    d="M7 13h34a2.5 2.5 0 0 1 0 5H31.2L24 30.2 16.8 18H7a2.5 2.5 0 0 1 0-5zm4.5 7.5h5.2v17a2.4 2.4 0 0 1-4.8 0v-17zm19.8 0h5.2v17a2.4 2.4 0 0 1-4.8 0v-17z"
-  />
-</svg>
+<svg aria-label="Agasari" role="img" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="14" fill="#c8553d"/><g transform="translate(32 32) scale(.8) translate(-32 -34)"><path d="M14 56V30a18 18 0 0 1 36 0v26" fill="none" stroke="#f6efe6" stroke-linecap="round" stroke-width="12"/><circle cx="32" cy="42" r="8" fill="#f6efe6"/></g></svg>

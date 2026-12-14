@@ -34,7 +34,7 @@ describe("reservations api table status", () => {
       startTime: "18:00",
       endTime: "19:30",
       partySize: 4
-    };
+    } as { date: string; startTime: string; endTime: string };
     await getTableStatus(params);
 
     expect(getMock).toHaveBeenCalledWith("/restaurants/7/tables/status", {

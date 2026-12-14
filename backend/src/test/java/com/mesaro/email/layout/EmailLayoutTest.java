@@ -13,13 +13,13 @@ class EmailLayoutTest {
 
     @BeforeEach
     void setUp() {
-        layout = new EmailLayout("http://localhost:3000/", "support@mesaro.com");
+        layout = new EmailLayout("http://localhost:3000/", "support@example.test");
     }
 
     @Test
     void render_usesInlineCidLogoAndPresentationalTables() {
         EmailDocument doc = EmailDocument.of(
-                "Welcome to Mesaro",
+                "Welcome to Agasari",
                 "Your account is ready",
                 EmailBlocks.plainParagraph("Hello"),
                 "Start Setup",
@@ -37,11 +37,11 @@ class EmailLayoutTest {
         assertThat(html).doesNotContain(".svg");
         assertThat(html).contains("display:none");
         assertThat(html).contains("Your account is ready");
-        assertThat(html).contains("Welcome to Mesaro");
+        assertThat(html).contains("Welcome to Agasari");
         assertThat(html).contains("Start Setup");
         assertThat(html).contains("http://localhost:3000/onboarding");
-        assertThat(html).contains("mailto:support@mesaro.com");
-        assertThat(html).contains("Sent by Mesaro");
+        assertThat(html).contains("mailto:support@example.test");
+        assertThat(html).contains("Sent by Agasari");
     }
 
     @Test
@@ -74,6 +74,22 @@ class EmailLayoutTest {
         ));
 
         assertThat(html).contains("background:#3E4A32;height:4px");
+    }
+
+    @Test
+    void render_usesConfiguredProductName() {
+        EmailLayout branded = new EmailLayout("http://localhost:3000", "support@example.test", "Northstar");
+        String html = branded.render(EmailDocument.of(
+                "Hello",
+                "Hi",
+                EmailBlocks.plainParagraph("Body"),
+                null,
+                null,
+                EmailTone.DEFAULT
+        ));
+        assertThat(html).contains("Sent by Northstar");
+        assertThat(html).contains("Open Northstar");
+        assertThat(html).contains("alt=\"Northstar\"");
     }
 
     @Test

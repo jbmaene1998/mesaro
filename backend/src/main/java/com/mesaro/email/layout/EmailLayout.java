@@ -1,5 +1,6 @@
 package com.mesaro.email.layout;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -19,14 +20,22 @@ public class EmailLayout {
 
     private final String frontendUrl;
     private final String supportAddress;
+    private final String productName;
 
+    @Autowired
     public EmailLayout(
             @Value("${app.frontend-url:http://localhost:3000}") String frontendUrl,
-            @Value("${app.email.support-address:support@mesaro.com}") String supportAddress) {
+            @Value("${app.email.support-address:support@example.test}") String supportAddress,
+            @Value("${app.product-name:Agasari}") String productName) {
         this.frontendUrl = trimTrailingSlash(frontendUrl);
         this.supportAddress = supportAddress == null || supportAddress.isBlank()
                 ? null
                 : supportAddress.trim();
+        this.productName = productName == null || productName.isBlank() ? "Agasari" : productName.trim();
+    }
+
+    public EmailLayout(String frontendUrl, String supportAddress) {
+        this(frontendUrl, supportAddress, "Agasari");
     }
 
     public String frontendUrl() {
@@ -54,7 +63,8 @@ public class EmailLayout {
     }
 
     public String render(EmailDocument doc) {
-        String title = EmailBlocks.escape(doc.title() == null ? "Mesaro" : doc.title());
+        String safeName = EmailBlocks.escape(productName);
+        String title = EmailBlocks.escape(doc.title() == null ? productName : doc.title());
         String preheader = EmailBlocks.escape(doc.preheader() == null ? "" : doc.preheader());
         String accent = accentColor(doc.tone());
         String logo = EmailBlocks.escape(logoUrl());
@@ -95,8 +105,8 @@ public class EmailLayout {
                 + "style=\"width:100%;max-width:600px;background:" + WHITE + ";border:1px solid " + BORDER + ";\">"
                 // Logo header
                 + "<tr><td style=\"padding:24px 32px;background:" + SAND + ";border-bottom:1px solid " + BORDER + ";\">"
-                + "<img src=\"" + logo + "\" alt=\"Mesaro\" width=\"160\" height=\"37\" "
-                + "style=\"display:block;border:0;height:37px;width:160px;\"/>"
+                + "<img src=\"" + logo + "\" alt=\"" + safeName + "\" width=\"242\" height=\"72\" "
+                + "style=\"display:block;border:0;height:auto;width:242px;max-width:100%;\"/>"
                 + "</td></tr>"
                 // Accent bar
                 + "<tr><td style=\"background:" + accent + ";height:4px;font-size:0;line-height:0;\">&nbsp;</td></tr>"
@@ -115,9 +125,9 @@ public class EmailLayout {
                 + "<tr><td style=\"padding:20px 32px 28px 32px;border-top:1px solid " + BORDER + ";"
                 + "font-family:Segoe UI,Arial,sans-serif;font-size:12px;line-height:1.55;color:" + OLIVE + ";\">"
                 + footerSupport
-                + "Sent by Mesaro &middot; " + year + "<br/>"
+                + "Sent by " + safeName + " &middot; " + year + "<br/>"
                 + "<a href=\"" + EmailBlocks.escape(frontendUrl) + "\" style=\"color:" + OLIVE
-                + ";text-decoration:underline;\">Open Mesaro</a>"
+                + ";text-decoration:underline;\">Open " + safeName + "</a>"
                 + "</td></tr>"
                 + "</table>"
                 + "</td></tr></table>"

@@ -1,5 +1,6 @@
 import { usePageMeta } from "@/features/marketing/hooks/usePageMeta";
 import { useI18n, type SupportedLocale } from "@/i18n";
+import { fillSupportEmail } from "@/lib/publicSite";
 
 const COPY: Record<SupportedLocale, {
   metaTitle: string;
@@ -9,15 +10,15 @@ const COPY: Record<SupportedLocale, {
   sections: Array<{ heading: string; body: string[] }>;
 }> = {
   en: {
-    metaTitle: "Terms of Service — Mesaro",
-    description: "Terms for using the Mesaro restaurant reservation platform.",
+    metaTitle: "Terms of Service — Agasari",
+    description: "Terms for using the Agasari restaurant reservation platform.",
     title: "Terms of Service",
-    lead: "Mesaro is an early-stage product. These terms describe how you may use the service today. For questions, contact support@mesaro.com.",
+    lead: "Agasari is an early-stage product. These terms describe how you may use the service today. For questions, contact {supportEmail}.",
     sections: [
       {
         heading: "The service",
         body: [
-          "Mesaro provides software for restaurant reservations, staff floor tools, and related operations. We do not operate a guest marketplace and do not take a commission on covers."
+          "Agasari provides software for restaurant reservations, staff floor tools, and related operations. We do not operate a guest marketplace and do not take a commission on covers."
         ]
       },
       {
@@ -36,13 +37,13 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Acceptable use",
         body: [
-          "Do not abuse the API, attempt unauthorized access, or use Mesaro for unlawful activity. We may suspend accounts that threaten service integrity or other customers."
+          "Do not abuse the API, attempt unauthorized access, or use Agasari for unlawful activity. We may suspend accounts that threaten service integrity or other customers."
         ]
       },
       {
         heading: "Data & availability",
         body: [
-          "We monitor the service and take regular backups, but Mesaro is early-stage: we do not guarantee uninterrupted availability and have not published a formal uptime SLA. Production hosting runs on Hostinger in the EU; payment and email providers may process limited data under their own terms. Contact support@mesaro.com for current subprocessors.",
+          "We monitor the service and take regular backups, but Agasari is early-stage: we do not guarantee uninterrupted availability and have not published a formal uptime SLA. Production hosting runs on Hostinger in the EU; payment and email providers may process limited data under their own terms. Contact {supportEmail} for current subprocessors.",
           "You remain responsible for your own guest communications and legal obligations toward diners.",
           "After cancellation, data export may be available for a limited window as described in the Privacy Policy."
         ]
@@ -50,27 +51,27 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Liability",
         body: [
-          "To the extent permitted by law, Mesaro is not liable for lost profits, no-shows, or damages arising from booking conflicts outside our reasonable control. Mandatory consumer protections remain unaffected where they apply."
+          "To the extent permitted by law, Agasari is not liable for lost profits, no-shows, or damages arising from booking conflicts outside our reasonable control. Mandatory consumer protections remain unaffected where they apply."
         ]
       },
       {
         heading: "Contact",
         body: [
-          "Questions: support@mesaro.com."
+          "Questions: {supportEmail}."
         ]
       }
     ]
   },
   nl: {
-    metaTitle: "Gebruiksvoorwaarden — Mesaro",
-    description: "Voorwaarden voor het gebruik van het Mesaro-reserveringsplatform.",
+    metaTitle: "Gebruiksvoorwaarden — Agasari",
+    description: "Voorwaarden voor het gebruik van het Agasari-reserveringsplatform.",
     title: "Gebruiksvoorwaarden",
-    lead: "Mesaro is een product in een vroege fase. Deze voorwaarden beschrijven hoe je de dienst vandaag mag gebruiken. Vragen: support@mesaro.com.",
+    lead: "Agasari is een product in een vroege fase. Deze voorwaarden beschrijven hoe je de dienst vandaag mag gebruiken. Vragen: {supportEmail}.",
     sections: [
       {
         heading: "De dienst",
         body: [
-          "Mesaro levert software voor restaurantreserveringen en zaaloperaties. Geen marketplace, geen commissie per couvert."
+          "Agasari levert software voor restaurantreserveringen en zaaloperaties. Geen marketplace, geen commissie per couvert."
         ]
       },
       {
@@ -94,7 +95,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Gegevens & beschikbaarheid",
         body: [
-          "We monitoren de dienst en maken regelmatig back-ups, maar Mesaro is in een vroege fase: we garanderen geen ononderbroken beschikbaarheid en hebben geen formele uptime-SLA gepubliceerd. Productiehosting draait bij Hostinger in de EU; betaling en e-mailproviders kunnen beperkte gegevens verwerken onder hun eigen voorwaarden. Neem contact op via support@mesaro.com voor actuele subverwerkers.",
+          "We monitoren de dienst en maken regelmatig back-ups, maar Agasari is in een vroege fase: we garanderen geen ononderbroken beschikbaarheid en hebben geen formele uptime-SLA gepubliceerd. Productiehosting draait bij Hostinger in de EU; betaling en e-mailproviders kunnen beperkte gegevens verwerken onder hun eigen voorwaarden. Neem contact op via {supportEmail} voor actuele subverwerkers.",
           "Jij blijft verantwoordelijk voor gastcommunicatie en wettelijke plichten.",
           "Na opzegging kan export beschikbaar zijn gedurende een beperkte periode zoals in het privacybeleid."
         ]
@@ -107,20 +108,20 @@ const COPY: Record<SupportedLocale, {
       },
       {
         heading: "Contact",
-        body: ["support@mesaro.com"]
+        body: ["{supportEmail}"]
       }
     ]
   },
   fr: {
-    metaTitle: "Conditions d'utilisation — Mesaro",
-    description: "Conditions d'utilisation de la plateforme de reservations Mesaro.",
+    metaTitle: "Conditions d'utilisation — Agasari",
+    description: "Conditions d'utilisation de la plateforme de reservations Agasari.",
     title: "Conditions d'utilisation",
-    lead: "Mesaro est un produit en phase initiale. Ces conditions decrivent comment vous pouvez utiliser le service aujourd'hui. Questions : support@mesaro.com.",
+    lead: "Agasari est un produit en phase initiale. Ces conditions decrivent comment vous pouvez utiliser le service aujourd'hui. Questions : {supportEmail}.",
     sections: [
       {
         heading: "Le service",
         body: [
-          "Mesaro fournit un logiciel de reservations et d'operations en salle. Pas de marketplace, pas de commission par couvert."
+          "Agasari fournit un logiciel de reservations et d'operations en salle. Pas de marketplace, pas de commission par couvert."
         ]
       },
       {
@@ -144,7 +145,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Donnees et disponibilite",
         body: [
-          "Nous surveillons le service et effectuons des sauvegardes regulieres, mais Mesaro est en phase initiale : nous ne garantissons pas une disponibilite ininterrompue et n'avons pas publie de SLA formel. L'hebergement de production tourne chez Hostinger dans l'UE; paiement et e-mail peuvent traiter des donnees limitees selon leurs conditions. Contactez support@mesaro.com pour les sous-traitants actuels.",
+          "Nous surveillons le service et effectuons des sauvegardes regulieres, mais Agasari est en phase initiale : nous ne garantissons pas une disponibilite ininterrompue et n'avons pas publie de SLA formel. L'hebergement de production tourne chez Hostinger dans l'UE; paiement et e-mail peuvent traiter des donnees limitees selon leurs conditions. Contactez {supportEmail} pour les sous-traitants actuels.",
           "Vous restez responsable des obligations envers vos clients.",
           "Apres resiliation, l'export peut etre disponible pendant une duree limitee comme decrit dans la politique de confidentialite."
         ]
@@ -157,20 +158,20 @@ const COPY: Record<SupportedLocale, {
       },
       {
         heading: "Contact",
-        body: ["support@mesaro.com"]
+        body: ["{supportEmail}"]
       }
     ]
   },
   es: {
-    metaTitle: "Terminos del servicio — Mesaro",
-    description: "Terminos de uso de la plataforma de reservas Mesaro.",
+    metaTitle: "Terminos del servicio — Agasari",
+    description: "Terminos de uso de la plataforma de reservas Agasari.",
     title: "Terminos del servicio",
-    lead: "Mesaro es un producto en fase inicial. Estos terminos describen como puedes usar el servicio hoy. Preguntas: support@mesaro.com.",
+    lead: "Agasari es un producto en fase inicial. Estos terminos describen como puedes usar el servicio hoy. Preguntas: {supportEmail}.",
     sections: [
       {
         heading: "El servicio",
         body: [
-          "Mesaro ofrece software de reservas y operaciones de sala. Sin marketplace ni comision por comensal."
+          "Agasari ofrece software de reservas y operaciones de sala. Sin marketplace ni comision por comensal."
         ]
       },
       {
@@ -194,7 +195,7 @@ const COPY: Record<SupportedLocale, {
       {
         heading: "Datos y disponibilidad",
         body: [
-          "Monitorizamos el servicio y hacemos copias de seguridad regulares, pero Mesaro esta en fase inicial: no garantizamos disponibilidad ininterrumpida y no hemos publicado un SLA formal. El alojamiento de produccion corre en Hostinger en la UE; pago y email pueden tratar datos limitados bajo sus condiciones. Contacta support@mesaro.com para subencargados actuales.",
+          "Monitorizamos el servicio y hacemos copias de seguridad regulares, pero Agasari esta en fase inicial: no garantizamos disponibilidad ininterrumpida y no hemos publicado un SLA formal. El alojamiento de produccion corre en Hostinger en la UE; pago y email pueden tratar datos limitados bajo sus condiciones. Contacta {supportEmail} para subencargados actuales.",
           "Tu sigues siendo responsable frente a tus comensales.",
           "Tras cancelar, la exportacion puede estar disponible durante un plazo limitado segun la politica de privacidad."
         ]
@@ -207,7 +208,7 @@ const COPY: Record<SupportedLocale, {
       },
       {
         heading: "Contacto",
-        body: ["support@mesaro.com"]
+        body: ["{supportEmail}"]
       }
     ]
   }
@@ -215,7 +216,7 @@ const COPY: Record<SupportedLocale, {
 
 export function TermsPage() {
   const { locale } = useI18n();
-  const copy = COPY[locale] ?? COPY.en;
+  const copy = fillSupportEmail(COPY[locale] ?? COPY.en);
   usePageMeta({ title: copy.metaTitle, description: copy.description });
 
   return (

@@ -41,6 +41,7 @@ public class SmtpEmailService implements EmailService {
     private final String fromAddress;
     private final String supportAddress;
     private final String fromName;
+    private final String productName;
 
     public SmtpEmailService(JavaMailSender mailSender,
                             AppProperties appProperties,
@@ -55,18 +56,19 @@ public class SmtpEmailService implements EmailService {
         this.supportAddress = configuredSupport == null || configuredSupport.isBlank()
                 ? null
                 : configuredSupport.trim();
+        this.productName = appProperties.getProductName();
     }
 
     @Override
     public void sendTrialEndingReminder(String email, String fullName, Instant trialEndsAt) {
         String displayName = fullName == null || fullName.isBlank() ? "there" : fullName.trim();
         String expiryDate = trialEndsAt != null ? TRIAL_DATE_FMT.format(trialEndsAt) : "soon";
-        String subject = "Your Mesaro free trial ends on " + expiryDate;
+        String subject = "Your Agasari free trial ends on " + expiryDate;
         String subscribeUrl = emailLayout.url("/settings/billing");
         String plainBody = String.format("""
                 Hi %s,
 
-                Your Mesaro free trial expires on %s.
+                Your Agasari free trial expires on %s.
 
                 Subscribe now to keep your booking pages live and avoid any service interruption.
 
@@ -99,7 +101,7 @@ public class SmtpEmailService implements EmailService {
 
     @Override
     public void sendStaffInvite(String email, String restaurantName, RestaurantRole role, String inviteToken) {
-        String subject = "You've been invited to join " + restaurantName + " on Mesaro";
+        String subject = "You've been invited to join " + restaurantName + " on Agasari";
         String inviteUrl = emailLayout.url("/accept-invite?token=" + inviteToken);
         String plainBody = String.format("""
                 You have been invited to join %s as a %s.
@@ -115,7 +117,7 @@ public class SmtpEmailService implements EmailService {
                 email, subject, plainBody,
                 EmailDocument.of(
                         "You are invited",
-                        "Join your team on Mesaro",
+                        "Join your team on Agasari",
                         EmailBlocks.paragraph(
                                 "You have been invited to join <strong>" + EmailBlocks.escape(restaurantName)
                                         + "</strong> as a <strong>"
@@ -132,10 +134,10 @@ public class SmtpEmailService implements EmailService {
 
     @Override
     public void sendPasswordReset(String email, String resetToken) {
-        String subject = "Reset your Mesaro password";
+        String subject = "Reset your Agasari password";
         String resetUrl = emailLayout.url("/reset-password?token=" + resetToken);
         String plainBody = String.format("""
-                We received a request to reset your Mesaro password.
+                We received a request to reset your Agasari password.
 
                 Click the link below to reset your password:
                 %s
@@ -149,7 +151,7 @@ public class SmtpEmailService implements EmailService {
                 EmailDocument.of(
                         "Reset your password",
                         "This link expires in 2 hours",
-                        EmailBlocks.paragraph("We received a request to reset your Mesaro password.")
+                        EmailBlocks.paragraph("We received a request to reset your Agasari password.")
                                 + EmailBlocks.paragraph("For security, this link expires in 2 hours."),
                         "Reset Password",
                         resetUrl,
@@ -160,9 +162,9 @@ public class SmtpEmailService implements EmailService {
 
     @Override
     public void sendPasswordChangedNotice(String email) {
-        String subject = "Your Mesaro password was changed";
+        String subject = "Your Agasari password was changed";
         String plainBody = """
-                Your Mesaro password was changed successfully.
+                Your Agasari password was changed successfully.
 
                 If this was not you, reset your password immediately and contact support.
                 """;
@@ -170,8 +172,8 @@ public class SmtpEmailService implements EmailService {
                 email, subject, plainBody,
                 EmailDocument.of(
                         "Password updated",
-                        "Security notice for your Mesaro account",
-                        EmailBlocks.paragraph("Your Mesaro password has been changed.")
+                        "Security notice for your Agasari account",
+                        EmailBlocks.paragraph("Your Agasari password has been changed.")
                                 + EmailBlocks.paragraph(
                                 "If you did not perform this action, secure your account immediately."),
                         "Review Account",
@@ -189,7 +191,7 @@ public class SmtpEmailService implements EmailService {
         String plainBody = String.format("""
                 Hi %s,
 
-                Confirm your email to finish creating your Mesaro account.
+                Confirm your email to finish creating your Agasari account.
 
                 %s
 
@@ -199,10 +201,10 @@ public class SmtpEmailService implements EmailService {
                 email, subject, plainBody,
                 EmailDocument.of(
                         "Verify your account",
-                        "Confirm your email to use Mesaro",
+                        "Confirm your email to use Agasari",
                         EmailBlocks.paragraph("Hi <strong>" + EmailBlocks.escape(displayName) + "</strong>,")
                                 + EmailBlocks.paragraph(
-                                "Confirm your email before you sign in, finish onboarding, or use Mesaro.")
+                                "Confirm your email before you sign in, finish onboarding, or use Agasari.")
                                 + EmailBlocks.mutedNote("This link expires in 48 hours."),
                         "Verify your account",
                         verifyUrl,
@@ -213,17 +215,17 @@ public class SmtpEmailService implements EmailService {
 
     @Override
     public void sendWelcomeEmail(String email, String fullName) {
-        String subject = "Welcome to Mesaro";
+        String subject = "Welcome to Agasari";
         String displayName = fullName == null || fullName.isBlank() ? "there" : fullName.trim();
         String plainBody = String.format("""
-                Welcome to Mesaro, %s.
+                Welcome to Agasari, %s.
 
                 Your account is ready. You can now set up your restaurant and start taking reservations.
                 """, displayName);
         sendHtmlEmail(
                 email, subject, plainBody,
                 EmailDocument.of(
-                        "Welcome to Mesaro",
+                        "Welcome to Agasari",
                         "Your account is ready",
                         EmailBlocks.paragraph("Hi <strong>" + EmailBlocks.escape(displayName) + "</strong>,")
                                 + EmailBlocks.paragraph(
@@ -237,14 +239,14 @@ public class SmtpEmailService implements EmailService {
 
     @Override
     public void sendAccountDeletionNoticeToOwner(String ownerEmail, String removedUserEmail, String restaurantName) {
-        String subject = "Team member account deleted on Mesaro";
+        String subject = "Team member account deleted on Agasari";
         String plainBody = String.format("""
                 A team member account has been deleted.
 
                 Restaurant: %s
                 Removed account: %s
 
-                If this was unexpected, review your team access in Mesaro.
+                If this was unexpected, review your team access in Agasari.
                 """, restaurantName, removedUserEmail);
         LinkedHashMap<String, String> rows = new LinkedHashMap<>();
         rows.put("Restaurant", restaurantName);
@@ -265,7 +267,7 @@ public class SmtpEmailService implements EmailService {
 
     @Override
     public void sendStaffRemovalNotice(String removedUserEmail, String restaurantName) {
-        String subject = "You were removed from a Mesaro team";
+        String subject = "You were removed from an Agasari team";
         String plainBody = String.format("""
                 Your access to %s has been removed.
 
@@ -280,7 +282,7 @@ public class SmtpEmailService implements EmailService {
                                 "Your access to <strong>" + EmailBlocks.escape(restaurantName)
                                         + "</strong> has been removed.")
                                 + EmailBlocks.paragraph("If this is unexpected, contact the restaurant owner."),
-                        "Go to Mesaro",
+                        "Go to Agasari",
                         emailLayout.url("/login"),
                         EmailTone.DEFAULT
                 )
@@ -445,8 +447,10 @@ public class SmtpEmailService implements EmailService {
             // Always multipart so the logo can be embedded as an inline CID part.
             var helper = new MimeMessageHelper(message, true, StandardCharsets.UTF_8.name());
             helper.setTo(to);
-            helper.setSubject(subject);
-            helper.setText(textBody, htmlBody);
+            helper.setSubject(AppProperties.applyProductName(subject, productName));
+            helper.setText(
+                    AppProperties.applyProductName(textBody, productName),
+                    AppProperties.applyProductName(htmlBody, productName));
             helper.setFrom(resolveFromAddress());
             if (replyTo != null && !replyTo.isBlank()) {
                 helper.setReplyTo(replyTo);

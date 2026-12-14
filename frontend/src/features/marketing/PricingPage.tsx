@@ -8,6 +8,8 @@ import { MarketingCta } from "@/features/marketing/components/MarketingCta";
 import { usePageMeta } from "@/features/marketing/hooks/usePageMeta";
 import { Reveal } from "@/features/marketing/motion/Reveal";
 import { useI18n, type SupportedLocale } from "@/i18n";
+import { GUEST_RETENTION_SUMMARY } from "@/lib/guestRetentionCopy";
+import { fillSupportEmail, PRODUCT_NAME } from "@/lib/publicSite";
 
 const COPY: Record<SupportedLocale, {
   metaTitle: string;
@@ -42,7 +44,7 @@ const COPY: Record<SupportedLocale, {
     heroLead: "One flat fee. No per-cover commission. No extra charge for more staff, more reservations, or support.",
     comparisonEyebrow: "Why flat pricing wins",
     comparisonTitle: "What you get vs. what you'd pay elsewhere",
-    comparisonHeaders: ["", "Mesaro", "Commission-based alternative"],
+    comparisonHeaders: ["", "Agasari", "Commission-based alternative"],
     comparisonRows: [
       ["Monthly base cost", "€49.99", "€0–€30"],
       ["Per-cover fee", "None", "€1.00–€2.00 per cover"],
@@ -88,7 +90,7 @@ const COPY: Record<SupportedLocale, {
       { question: "I have three restaurants. Do I pay three times?", answer: "Yes — €49.99 per restaurant per month on one subscription (quantity = locations). Three locations is €149.97/month under the same login." },
       { question: "Can I cancel mid-month?", answer: "Yes. No contracts, no cancellation fees. When you cancel, your subscription runs until the end of the current billing period and then stops." },
       { question: "Are there hidden fees for support or additional users?", answer: "No. Every staff account, all support channels, all features — same price. We will never charge per seat." },
-      { question: "What happens to my data if I cancel?", answer: "Your reservation history remains accessible for 30 days after cancellation. You can export it at any time during that window. After 30 days, the data is permanently deleted." }
+      { question: "What happens to my data if I cancel?", answer: GUEST_RETENTION_SUMMARY.en }
     ],
     ctaTitle: "Try it free for 14 days.",
     ctaLead: "No card required. If it doesn't work for your restaurant, you haven't spent a cent."
@@ -101,7 +103,7 @@ const COPY: Record<SupportedLocale, {
     heroLead: "Één vast tarief. Geen commissie per couvert. Geen extra kosten voor meer personeel, meer reserveringen of support.",
     comparisonEyebrow: "Waarom een vast tarief wint",
     comparisonTitle: "Wat je krijgt vs. wat je elders betaalt",
-    comparisonHeaders: ["", "Mesaro", "Commissie-gebaseerd alternatief"],
+    comparisonHeaders: ["", "Agasari", "Commissie-gebaseerd alternatief"],
     comparisonRows: [
       ["Maandelijks basistarief", "€49,99", "€0–€30"],
       ["Commissie per couvert", "Geen", "€1,00–€2,00 per couvert"],
@@ -147,7 +149,7 @@ const COPY: Record<SupportedLocale, {
       { question: "Ik heb drie restaurants. Betaal ik driemaal?", answer: "Ja — €49,99 per restaurant per maand op één abonnement (quantity = locaties). Drie locaties is €149,97/maand onder hetzelfde account." },
       { question: "Kan ik midden in de maand opzeggen?", answer: "Ja. Geen contract, geen opzegkosten. Je abonnement loopt tot het einde van de huidige factuurperiode en stopt dan." },
       { question: "Zijn er verborgen kosten voor support of extra gebruikers?", answer: "Nee. Elk personeelsaccount, alle supportkanalen, alle functies — zelfde prijs. We rekenen nooit per zetel." },
-      { question: "Wat gebeurt er met mijn gegevens als ik opzeg?", answer: "Je reserveringsgeschiedenis blijft 30 dagen na annulering toegankelijk. Je kunt die exporteren. Na 30 dagen worden de gegevens permanent verwijderd." }
+      { question: "Wat gebeurt er met mijn gegevens als ik opzeg?", answer: GUEST_RETENTION_SUMMARY.nl }
     ],
     ctaTitle: "Probeer het 14 dagen gratis.",
     ctaLead: "Geen kaart nodig. Als het niet werkt voor jouw restaurant, heb je niets betaald."
@@ -160,7 +162,7 @@ const COPY: Record<SupportedLocale, {
     heroLead: "Un forfait unique. Aucune commission par couvert. Aucun supplement pour plus de personnel, plus de reservations ou le support.",
     comparisonEyebrow: "Pourquoi le tarif fixe gagne",
     comparisonTitle: "Ce que vous obtenez vs. ce que vous paieriez ailleurs",
-    comparisonHeaders: ["", "Mesaro", "Alternative avec commission"],
+    comparisonHeaders: ["", "Agasari", "Alternative avec commission"],
     comparisonRows: [
       ["Cout mensuel de base", "49,99 €", "0–30 €"],
       ["Commission par couvert", "Aucune", "1,00–2,00 € par couvert"],
@@ -206,7 +208,7 @@ const COPY: Record<SupportedLocale, {
       { question: "J'ai trois restaurants. Je paie trois fois ?", answer: "Oui — chaque restaurant est facture separement a 49,99 €/mois. Les trois sont geres sous le meme compte. Total : 149,97 €/mois pour trois etablissements." },
       { question: "Puis-je resilier en cours de mois ?", answer: "Oui. Pas de contrat, pas de frais de resiliation. Votre abonnement se poursuit jusqu'a la fin de la periode de facturation en cours, puis s'arrete." },
       { question: "Y a-t-il des frais caches pour le support ou les utilisateurs ?", answer: "Non. Chaque compte du personnel, tous les canaux de support, toutes les fonctionnalites — meme prix. Nous ne facturerons jamais par siege." },
-      { question: "Que deviennent mes donnees si je resilie ?", answer: "Votre historique de reservations reste accessible pendant 30 jours apres la resiliation. Vous pouvez l'exporter pendant cette periode. Apres 30 jours, les donnees sont definitivement supprimees." }
+      { question: "Que deviennent mes donnees si je resilie ?", answer: GUEST_RETENTION_SUMMARY.fr }
     ],
     ctaTitle: "Essayez gratuitement pendant 14 jours.",
     ctaLead: "Pas de carte requise. Si ca ne convient pas a votre restaurant, vous n'avez rien depense."
@@ -219,7 +221,7 @@ const COPY: Record<SupportedLocale, {
     heroLead: "Una tarifa fija. Sin comision por comensal. Sin cargo adicional por mas personal, mas reservas o soporte.",
     comparisonEyebrow: "Por que la tarifa plana gana",
     comparisonTitle: "Lo que obtienes vs. lo que pagarias en otro lugar",
-    comparisonHeaders: ["", "Mesaro", "Alternativa con comision"],
+    comparisonHeaders: ["", "Agasari", "Alternativa con comision"],
     comparisonRows: [
       ["Coste mensual base", "49,99 €", "0–30 €"],
       ["Comision por comensal", "Ninguna", "1,00–2,00 € por comensal"],
@@ -265,7 +267,7 @@ const COPY: Record<SupportedLocale, {
       { question: "Tengo tres restaurantes. ¿Pago tres veces?", answer: "Si — cada restaurante se factura por separado a 49,99 €/mes. Los tres se gestionan bajo el mismo acceso. Total: 149,97 €/mes para tres locales." },
       { question: "¿Puedo cancelar a mitad de mes?", answer: "Si. Sin contratos, sin gastos de cancelacion. Tu suscripcion se mantiene hasta el final del periodo de facturacion actual y luego se detiene." },
       { question: "¿Hay costes ocultos por soporte o usuarios adicionales?", answer: "No. Cada cuenta de personal, todos los canales de soporte, todas las funciones — mismo precio. Nunca cobraremos por asiento." },
-      { question: "¿Que pasa con mis datos si cancelo?", answer: "Tu historial de reservas permanece accesible durante 30 dias tras la cancelacion. Puedes exportarlo durante ese periodo. Despues de 30 dias, los datos se eliminan permanentemente." }
+      { question: "¿Que pasa con mis datos si cancelo?", answer: GUEST_RETENTION_SUMMARY.es }
     ],
     ctaTitle: "Pruebalo gratis durante 14 dias.",
     ctaLead: "Sin tarjeta. Si no funciona para tu restaurante, no has gastado nada."
@@ -274,7 +276,7 @@ const COPY: Record<SupportedLocale, {
 
 export function PricingPage() {
   const { locale, t } = useI18n();
-  const copy = COPY[locale];
+  const copy = fillSupportEmail(COPY[locale]);
   const stepLabel =
     locale === "nl" ? "Stap" : locale === "fr" ? "Étape" : locale === "es" ? "Paso" : "Step";
 
@@ -289,7 +291,7 @@ export function PricingPage() {
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-3xl"
         >
-          <p className="mk-display text-[clamp(3rem,10vw,6rem)] leading-[1.05] text-[var(--mk-mist)]">Mesaro</p>
+          <p className="mk-display text-[clamp(3rem,10vw,6rem)] leading-[1.05] text-[var(--mk-mist)]">{PRODUCT_NAME}</p>
           <p className="mk-eyebrow mt-6">{copy.heroBadge}</p>
           <h1 className="mt-3 text-2xl font-medium text-[var(--mk-stone)] sm:text-4xl">{copy.heroTitle}</h1>
           <p className="mt-4 max-w-xl text-[var(--mk-pewter)]">{copy.heroLead}</p>

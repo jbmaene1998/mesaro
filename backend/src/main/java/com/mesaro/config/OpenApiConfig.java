@@ -22,15 +22,18 @@ public class OpenApiConfig {
     @Value("${app.base-url:http://localhost:8080}")
     private String baseUrl;
 
+    @Value("${app.product-name:Agasari}")
+    private String productName;
+
     @Bean
     public OpenAPI openAPI() {
         return new OpenAPI()
                 .info(new Info()
-                        .title("Mesaro API")
+                        .title(productName + " API")
                         .description("Multi-Restaurant Reservation System API")
                         .version("2.0")
                         .contact(new Contact()
-                                .name("Mesaro Team")))
+                                .name(productName)))
                 .servers(List.of(new Server().url(baseUrl).description("API Server")))
                 .components(new Components()
                         .addSecuritySchemes("bearer-jwt", new SecurityScheme()

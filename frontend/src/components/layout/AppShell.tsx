@@ -16,6 +16,7 @@ import { useContext, useEffect, useState, type ComponentType, type PropsWithChil
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { PRODUCT_NAME } from "@/lib/publicSite";
 import { RestaurantSelector } from "@/components/layout/RestaurantSelector";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { Badge } from "@/components/ui/badge";
@@ -194,7 +195,7 @@ export function AppShell({ children }: PropsWithChildren) {
               <BrandLogo imageClassName="h-10 w-auto" />
               <h1 className="text-lg font-semibold">{copy.adminConsole}</h1>
             </div>
-            {collapsed ? <p className="text-xs font-semibold uppercase text-muted-foreground">Mesaro</p> : null}
+            {collapsed ? <p className="text-xs font-semibold uppercase text-muted-foreground">{PRODUCT_NAME}</p> : null}
             {showDrawer ? (
               <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileOpen(false)} aria-label={copy.closeMenu}>
                 <X className="h-4 w-4" />

@@ -7,7 +7,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
 /**
- * Type-safe configuration properties for the Mesaro application.
+ * Type-safe configuration properties for the application.
  *
  * Binds to the 'app' prefix in application.yml.
  * All properties are validated at startup.
@@ -39,10 +39,22 @@ public class AppProperties {
     private String apiBaseUrl = "http://localhost:8080";
 
     /**
-     * Frontend application URL (used for CORS and redirect links)
+     * Frontend application URL (used for CORS, email links, and the booking widget).
      */
     @NotBlank
     private String frontendUrl = "http://localhost:3000";
+
+    /**
+     * Public marketing site origin (canonical URLs, sitemap). Not a product domain.
+     */
+    @NotBlank
+    private String marketingUrl = "https://www.example.test";
+
+    /**
+     * User-facing product name. Packages, classes, and stored data keep the code name.
+     */
+    @NotBlank
+    private String productName = "Agasari";
 
     @NotNull
     private Cors cors = new Cors();
@@ -92,6 +104,52 @@ public class AppProperties {
 
     public void setFrontendUrl(String frontendUrl) {
         this.frontendUrl = frontendUrl;
+    }
+
+    public String getMarketingUrl() {
+        return marketingUrl;
+    }
+
+    public void setMarketingUrl(String marketingUrl) {
+        this.marketingUrl = marketingUrl;
+    }
+
+    public String getProductName() {
+        return productName;
+    }
+
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    /**
+     * Replaces product-name tokens in user-facing copy. One left-to-right pass, so
+     * the inserted name is not scanned again. {@code {productName}} and {@code Agasari}
+     * are the tokens. {@code Mesaro} remains so leftover copy still follows the setting.
+     */
+    public static String applyProductName(String text, String productName) {
+        if (text == null || productName == null || productName.isBlank()) {
+            return text;
+        }
+        String name = productName.trim();
+        StringBuilder out = new StringBuilder(text.length());
+        int index = 0;
+        while (index < text.length()) {
+            if (text.startsWith("{productName}", index)) {
+                out.append(name);
+                index += "{productName}".length();
+            } else if (text.startsWith("Agasari", index)) {
+                out.append(name);
+                index += "Agasari".length();
+            } else if (text.startsWith("Mesaro", index)) {
+                out.append(name);
+                index += "Mesaro".length();
+            } else {
+                out.append(text.charAt(index));
+                index++;
+            }
+        }
+        return out.toString();
     }
 
     public Cors getCors() {
@@ -195,10 +253,10 @@ public class AppProperties {
         private String provider = "log";
 
         @NotBlank
-        private String fromAddress = "noreply@mesaro.com";
+        private String fromAddress = "noreply@example.test";
 
-        private String fromName = "Mesaro";
-        private String supportAddress = "support@mesaro.com";
+        private String fromName = "Agasari";
+        private String supportAddress = "support@example.test";
 
         @NotNull
         private Resend resend = new Resend();
@@ -240,6 +298,25 @@ public class AppProperties {
                 return fromName + " <" + fromAddress + ">";
             }
             return fromAddress;
+        }
+
+        /**
+         * Host part of {@link #fromAddress}, used for calendar UIDs. Falls back to the
+         * placeholder domain when the address has no host.
+         */
+        public String fromDomain() {
+            return domainOf(fromAddress);
+        }
+
+        public static String domainOf(String email) {
+            if (email == null) {
+                return "example.test";
+            }
+            int at = email.lastIndexOf('@');
+            if (at < 0 || at >= email.length() - 1) {
+                return "example.test";
+            }
+            return email.substring(at + 1).trim().toLowerCase();
         }
 
         public Resend getResend() {

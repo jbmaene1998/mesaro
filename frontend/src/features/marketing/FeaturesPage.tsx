@@ -8,6 +8,7 @@ import { GsapSplitReveal } from "@/features/marketing/motion/GsapText";
 import { ParallaxImage } from "@/features/marketing/motion/ParallaxImage";
 import { Reveal } from "@/features/marketing/motion/Reveal";
 import { useI18n, type SupportedLocale } from "@/i18n";
+import { fillSupportEmail, PRODUCT_NAME } from "@/lib/publicSite";
 
 const COPY: Record<SupportedLocale, {
   metaTitle: string;
@@ -46,11 +47,11 @@ const COPY: Record<SupportedLocale, {
     description: "Real-time table holds, embeddable booking widget, shift management, and role-based staff access. Built for restaurant operations, not marketplaces.",
     heroBadge: "Features",
     heroTitle: "Every tool your front-of-house actually uses.",
-    heroLead: "Mesaro covers the full reservation and shift lifecycle — from the moment a guest books to the moment they're seated. No bloat. No features you'll never touch.",
+    heroLead: "Agasari covers the full reservation and shift lifecycle — from the moment a guest books to the moment they're seated. No bloat. No features you'll never touch.",
     heroTrust: "New platform — 14-day free trial, no credit card.",
     reservationsEyebrow: "Reservations",
     reservationsTitle: "Double bookings don't happen here.",
-    reservationsBody: "When a guest starts booking online, Mesaro holds the table in Redis for a configurable window. No other booking can claim that slot. If the guest doesn't finish the process, the slot returns to availability on its own — no staff action needed.",
+    reservationsBody: "When a guest starts booking online, Agasari holds the table in Redis for a configurable window. No other booking can claim that slot. If the guest doesn't finish the process, the slot returns to availability on its own — no staff action needed.",
     reservationFeatures: [
       "Live availability across all your shifts",
       "Timed table holds before confirmation",
@@ -61,16 +62,16 @@ const COPY: Record<SupportedLocale, {
     ],
     widgetEyebrow: "Website widget",
     widgetTitle: "Your website. Your widget. Your guest.",
-    widgetBody: "The Mesaro booking widget is a single iframe. Paste it into your website. Guests book without leaving your page, without seeing a marketplace, without being shown your competitors. Access your embed code inside the admin.",
+    widgetBody: "The Agasari booking widget is a single iframe. Paste it into your website. Guests book without leaving your page, without seeing a marketplace, without being shown your competitors. Access your embed code inside the admin.",
     widgetFeatures: [
       "Works on WordPress, Squarespace, Wix, or custom HTML",
       "Mobile-responsive out of the box",
-      "No Mesaro branding unless you want it",
+      "No Agasari branding unless you want it",
       "Live availability — not cached"
     ],
     shiftEyebrow: "Scheduling",
     shiftTitle: "Availability that matches how you actually run.",
-    shiftBody: "Define lunch and dinner shifts separately. Set different capacities per shift. Block out holidays and closures without touching your shift structure. Mesaro only shows guests times that exist within your confirmed operating hours.",
+    shiftBody: "Define lunch and dinner shifts separately. Set different capacities per shift. Block out holidays and closures without touching your shift structure. Agasari only shows guests times that exist within your confirmed operating hours.",
     rolesEyebrow: "Access control",
     rolesTitle: "Everyone sees exactly what they need.",
     rolesBody: "Three roles, cleanly separated. No configuration complexity.",
@@ -94,11 +95,11 @@ const COPY: Record<SupportedLocale, {
     description: "Realtime tafelblokkeringen, insluitbare boekingswidget, shiftbeheer en rolgebaseerde personeelstoegang. Gebouwd voor restaurantoperaties.",
     heroBadge: "Functies",
     heroTitle: "Elk hulpmiddel dat je front-of-house echt gebruikt.",
-    heroLead: "Mesaro dekt de volledige levenscyclus van reserveringen en shifts — van het moment dat een gast boekt tot het moment dat hij zit. Geen overbodige functies.",
+    heroLead: "Agasari dekt de volledige levenscyclus van reserveringen en shifts — van het moment dat een gast boekt tot het moment dat hij zit. Geen overbodige functies.",
     heroTrust: "Nieuw platform — 14 dagen gratis proefperiode, geen creditcard.",
     reservationsEyebrow: "Reserveringen",
     reservationsTitle: "Dubbele boekingen gebeuren hier niet.",
-    reservationsBody: "Wanneer een gast online begint te boeken, blokkeert Mesaro de tafel via Redis voor een configureerbaar venster. Geen andere boeking kan dat slot opeisen. Bevestigt de gast niet, dan komt het slot automatisch vrij.",
+    reservationsBody: "Wanneer een gast online begint te boeken, blokkeert Agasari de tafel via Redis voor een configureerbaar venster. Geen andere boeking kan dat slot opeisen. Bevestigt de gast niet, dan komt het slot automatisch vrij.",
     reservationFeatures: [
       "Realtime beschikbaarheid over alle shifts",
       "Tijdgebonden tafelblokkeringen voor bevestiging",
@@ -109,16 +110,16 @@ const COPY: Record<SupportedLocale, {
     ],
     widgetEyebrow: "Websitewidget",
     widgetTitle: "Jouw website. Jouw widget. Jouw gast.",
-    widgetBody: "De Mesaro-boekingswidget is een enkele iframe. Plak die in je website. Gasten boeken zonder jouw pagina te verlaten, zonder een marketplace te zien. Toegang tot je insluitcode via het admin-panel.",
+    widgetBody: "De Agasari-boekingswidget is een enkele iframe. Plak die in je website. Gasten boeken zonder jouw pagina te verlaten, zonder een marketplace te zien. Toegang tot je insluitcode via het admin-panel.",
     widgetFeatures: [
       "Werkt op WordPress, Squarespace, Wix of custom HTML",
       "Mobiel-responsief uit de doos",
-      "Geen Mesaro-branding, tenzij gewenst",
+      "Geen Agasari-branding, tenzij gewenst",
       "Live beschikbaarheid — niet gecached"
     ],
     shiftEyebrow: "Planning",
     shiftTitle: "Beschikbaarheid die overeenkomt met hoe jij echt werkt.",
-    shiftBody: "Definieer lunch- en dinershifts afzonderlijk. Stel verschillende capaciteiten per shift in. Blokkeer feestdagen en sluitingen zonder je shiftstructuur te wijzigen. Mesaro toont gasten alleen tijden binnen je bevestigde openingstijden.",
+    shiftBody: "Definieer lunch- en dinershifts afzonderlijk. Stel verschillende capaciteiten per shift in. Blokkeer feestdagen en sluitingen zonder je shiftstructuur te wijzigen. Agasari toont gasten alleen tijden binnen je bevestigde openingstijden.",
     rolesEyebrow: "Toegangsbeheer",
     rolesTitle: "Iedereen ziet precies wat hij nodig heeft.",
     rolesBody: "Drie rollen, duidelijk gescheiden. Geen configuratiecomplexiteit.",
@@ -142,11 +143,11 @@ const COPY: Record<SupportedLocale, {
     description: "Blocages de tables en temps reel, widget de reservation integrable, gestion des services et acces du personnel par role. Concu pour les operations de restauration.",
     heroBadge: "Fonctionnalites",
     heroTitle: "Chaque outil que votre salle utilise vraiment.",
-    heroLead: "Mesaro couvre l'ensemble du cycle de vie des reservations et des services — du moment ou un client reserve au moment ou il est assis. Pas de superflu.",
+    heroLead: "Agasari couvre l'ensemble du cycle de vie des reservations et des services — du moment ou un client reserve au moment ou il est assis. Pas de superflu.",
     heroTrust: "Nouvelle plateforme — essai gratuit de 14 jours, sans carte bancaire.",
     reservationsEyebrow: "Reservations",
     reservationsTitle: "Les doubles reservations n'arrivent pas ici.",
-    reservationsBody: "Quand un client commence a reserver en ligne, Mesaro bloque la table via Redis pour une fenetre configurable. Aucune autre reservation ne peut prendre ce creneau. Si le client ne confirme pas, le creneau se libere seul.",
+    reservationsBody: "Quand un client commence a reserver en ligne, Agasari bloque la table via Redis pour une fenetre configurable. Aucune autre reservation ne peut prendre ce creneau. Si le client ne confirme pas, le creneau se libere seul.",
     reservationFeatures: [
       "Disponibilite en temps reel sur tous vos services",
       "Blocages temporaires avant confirmation",
@@ -157,16 +158,16 @@ const COPY: Record<SupportedLocale, {
     ],
     widgetEyebrow: "Widget site web",
     widgetTitle: "Votre site. Votre widget. Votre client.",
-    widgetBody: "Le widget de reservation Mesaro est un seul iframe. Collez-le sur votre site. Les clients reservent sans quitter votre page, sans voir une marketplace. Acces au code d'integration depuis l'admin.",
+    widgetBody: "Le widget de reservation Agasari est un seul iframe. Collez-le sur votre site. Les clients reservent sans quitter votre page, sans voir une marketplace. Acces au code d'integration depuis l'admin.",
     widgetFeatures: [
       "Compatible WordPress, Squarespace, Wix ou HTML personnalise",
       "Responsive mobile d'origine",
-      "Pas de marque Mesaro visible sauf si desire",
+      "Pas de marque Agasari visible sauf si desire",
       "Disponibilite en direct — pas en cache"
     ],
     shiftEyebrow: "Planification",
     shiftTitle: "Une disponibilite qui correspond a votre fonctionnement reel.",
-    shiftBody: "Definissez separement les services du dejeuner et du diner. Fixez des capacites differentes par service. Bloquez feries et fermetures sans toucher a votre structure de services. Mesaro n'affiche aux clients que les creneaux dans vos vrais horaires.",
+    shiftBody: "Definissez separement les services du dejeuner et du diner. Fixez des capacites differentes par service. Bloquez feries et fermetures sans toucher a votre structure de services. Agasari n'affiche aux clients que les creneaux dans vos vrais horaires.",
     rolesEyebrow: "Controle des acces",
     rolesTitle: "Chacun voit exactement ce dont il a besoin.",
     rolesBody: "Trois roles, clairement separes. Pas de complexite de configuration.",
@@ -190,11 +191,11 @@ const COPY: Record<SupportedLocale, {
     description: "Bloqueos de mesa en tiempo real, widget de reserva integrable, gestion de turnos y acceso del personal por roles. Construido para operaciones de restauracion.",
     heroBadge: "Funciones",
     heroTitle: "Cada herramienta que tu sala realmente usa.",
-    heroLead: "Mesaro cubre todo el ciclo de vida de las reservas y turnos — desde el momento en que un cliente reserva hasta que se sienta. Sin funciones superfluas.",
+    heroLead: "Agasari cubre todo el ciclo de vida de las reservas y turnos — desde el momento en que un cliente reserva hasta que se sienta. Sin funciones superfluas.",
     heroTrust: "Nueva plataforma — 14 dias de prueba gratuita, sin tarjeta de credito.",
     reservationsEyebrow: "Reservas",
     reservationsTitle: "Las dobles reservas no ocurren aqui.",
-    reservationsBody: "Cuando un cliente empieza a reservar en linea, Mesaro bloquea la mesa via Redis durante una ventana configurable. Ninguna otra reserva puede tomar ese hueco. Si el cliente no confirma, el hueco se libera solo.",
+    reservationsBody: "Cuando un cliente empieza a reservar en linea, Agasari bloquea la mesa via Redis durante una ventana configurable. Ninguna otra reserva puede tomar ese hueco. Si el cliente no confirma, el hueco se libera solo.",
     reservationFeatures: [
       "Disponibilidad en tiempo real en todos tus turnos",
       "Bloqueos de mesa temporales antes de confirmar",
@@ -205,16 +206,16 @@ const COPY: Record<SupportedLocale, {
     ],
     widgetEyebrow: "Widget web",
     widgetTitle: "Tu web. Tu widget. Tu cliente.",
-    widgetBody: "El widget de reservas Mesaro es un unico iframe. Pegalo en tu web. Los clientes reservan sin salir de tu pagina, sin ver un marketplace. Accede al codigo de integracion desde el panel de administracion.",
+    widgetBody: "El widget de reservas Agasari es un unico iframe. Pegalo en tu web. Los clientes reservan sin salir de tu pagina, sin ver un marketplace. Accede al codigo de integracion desde el panel de administracion.",
     widgetFeatures: [
       "Compatible con WordPress, Squarespace, Wix o HTML personalizado",
       "Responsive en movil de serie",
-      "Sin marca Mesaro visible, salvo que lo desees",
+      "Sin marca Agasari visible, salvo que lo desees",
       "Disponibilidad en directo — no en cache"
     ],
     shiftEyebrow: "Planificacion",
     shiftTitle: "Disponibilidad que coincide con como realmente operas.",
-    shiftBody: "Define los turnos de almuerzo y cena por separado. Establece capacidades distintas por turno. Bloquea festivos y cierres sin tocar tu estructura de turnos. Mesaro solo muestra a los clientes horas dentro de tus horarios reales.",
+    shiftBody: "Define los turnos de almuerzo y cena por separado. Establece capacidades distintas por turno. Bloquea festivos y cierres sin tocar tu estructura de turnos. Agasari solo muestra a los clientes horas dentro de tus horarios reales.",
     rolesEyebrow: "Control de acceso",
     rolesTitle: "Cada uno ve exactamente lo que necesita.",
     rolesBody: "Tres roles, claramente separados. Sin complejidad de configuracion.",
@@ -237,7 +238,7 @@ const COPY: Record<SupportedLocale, {
 
 export function FeaturesPage() {
   const { locale, t } = useI18n();
-  const copy = COPY[locale];
+  const copy = fillSupportEmail(COPY[locale]);
 
   usePageMeta({ title: copy.metaTitle, description: copy.description });
 
@@ -261,7 +262,7 @@ export function FeaturesPage() {
             transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
           >
-            <p className="mk-display text-[clamp(3rem,10vw,6rem)] leading-[1.05] text-[var(--mk-mist)]">Mesaro</p>
+            <p className="mk-display text-[clamp(3rem,10vw,6rem)] leading-[1.05] text-[var(--mk-mist)]">{PRODUCT_NAME}</p>
             <p className="mk-eyebrow mt-6">{copy.heroBadge}</p>
             <h1 className="mt-3 text-2xl font-medium text-[var(--mk-stone)] sm:text-3xl">{copy.heroTitle}</h1>
             <p className="mt-4 max-w-xl text-[var(--mk-pewter)]">{copy.heroLead}</p>
@@ -295,7 +296,7 @@ export function FeaturesPage() {
         <Reveal delay={0.1}>
           <ParallaxImage
             src="/marketing/ui-timeline.jpg"
-            alt="Mesaro service timeline"
+            alt="Agasari service timeline"
             className="aspect-[4/3] overflow-hidden rounded-[2rem] border border-[var(--mk-line)]"
             intensity={24}
           />
@@ -319,7 +320,7 @@ export function FeaturesPage() {
         <Reveal delay={0.1} className="lg:order-1">
           <ParallaxImage
             src="/marketing/ui-guest-booking.jpg"
-            alt="Mesaro guest booking widget"
+            alt="Agasari guest booking widget"
             className="aspect-[4/3] overflow-hidden rounded-[2rem] border border-[var(--mk-line)]"
             intensity={24}
           />
@@ -337,7 +338,7 @@ export function FeaturesPage() {
               </div>
               <ParallaxImage
                 src="/marketing/ui-tables.jpg"
-                alt="Mesaro live table status"
+                alt="Agasari live table status"
                 className="min-h-[220px] border-t border-[var(--mk-line)] lg:min-h-full lg:border-l lg:border-t-0"
                 intensity={18}
               />
@@ -346,7 +347,7 @@ export function FeaturesPage() {
           <Reveal delay={0.06} className="mk-panel overflow-hidden rounded-[1.75rem]">
             <ParallaxImage
               src="/marketing/ui-dashboard.jpg"
-              alt="Mesaro dashboard"
+              alt="Agasari dashboard"
               className="aspect-[16/10] border-b border-[var(--mk-line)]"
               intensity={16}
             />
@@ -359,7 +360,7 @@ export function FeaturesPage() {
           <Reveal delay={0.12} className="mk-panel overflow-hidden rounded-[1.75rem]">
             <ParallaxImage
               src="/marketing/ui-reservations.jpg"
-              alt="Mesaro reservations list"
+              alt="Agasari reservations list"
               className="aspect-[16/10] border-b border-[var(--mk-line)]"
               intensity={16}
             />

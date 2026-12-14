@@ -10,7 +10,7 @@ test.describe('About Page', () => {
   });
 
   test('CTA link navigates away from /about', async ({ page }) => {
-    await page.getByRole('link', { name: /try mesaro|start now|get started/i }).first().click();
+    await page.getByRole('link', { name: /try agasari|start now|get started/i }).first().click();
     await expect(page).not.toHaveURL(/\/about/);
   });
 

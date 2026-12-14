@@ -150,11 +150,11 @@ Hook: `frontend/src/features/marketing/hooks/usePageMeta.ts`
 | Description | Meta description per page |
 | Open Graph | `og:title`, `og:description`, `og:type=website`, optional `og:image` |
 | Twitter | `summary` or `summary_large_image` |
-| Canonical | Default `https://mesaro.com` + pathname |
+| Canonical | `VITE_MARKETING_URL` + pathname (placeholder `https://www.example.test`) |
 | hreflang | Optional alternate locale links |
 | JSON-LD | Optional structured data script |
 
-Site constant: `SITE_URL = "https://mesaro.com"`.
+Marketing origin: `MARKETING_URL` from `frontend/src/lib/publicSite.ts` (`VITE_MARKETING_URL`). Support copy uses `VITE_SUPPORT_EMAIL`.
 
 ### 4.3 Contact API (only marketing backend call)
 
@@ -225,7 +225,7 @@ E2E coverage: `marketing-home`, `marketing-features`, `marketing-pricing`, `mark
 | Plan name | Restaurant Plan |
 | Highlights | Unlimited reservations & staff; widget; Redis holds; shifts/closures; timeline stats; audit log; ICS emails; 14-day trial; cancel anytime |
 | Onboarding | 1 Account → 2 Restaurant setup → 3 Embed → 4 Go live (same day) |
-| FAQ | Trial honesty; multi-restaurant = N × €49.99; mid-month cancel; no seat fees; **30-day data window after cancel** |
+| FAQ | Trial honesty; multi-restaurant = N × €49.99; mid-month cancel; no seat fees; **guest data anonymised after 365 days** |
 | CTA | Free trial |
 
 **Multi-location billing (marketing claim):** three restaurants → **€149.97/month** under one login.
@@ -257,7 +257,7 @@ Categories (EN ids):
 | Multi-location | One login; cross-location staff with per-restaurant roles; no hard restaurant limit |
 | Staff & Roles | Owner / Manager / Staff; invite by email; immediate revoke; billing Owner-only |
 | Technical & Reliability | 99.95% uptime claim; Postgres + Redis; downtime fallback (printed runsheet); not white-label; browsers; daily backups |
-| GDPR & Data | EU hosting; restaurant owns guest data; 30-day post-cancel access then delete; DPA via contact |
+| GDPR & Data | EU hosting; restaurant owns guest data; guest data anonymised after 365 days; DPA via the configured support address |
 | Support | Contact form; no phone support yet; help center “being built” |
 
 **Honesty / drift flags (product vs FAQ):**
@@ -636,10 +636,11 @@ Workflows under `.github/workflows/` run on push and pull request to `dev` and `
 |-------|-----------|
 | DB / Redis | `DB_URL`, `DB_USER`, `DB_PASS`, `REDIS_*`, `SESSION_STORE_TYPE` |
 | Secrets | `JWT_SECRET`, `HOLD_TOKEN_SECRET`, `RESERVATION_TOKEN_SECRET`, `STAFF_TOKEN_SECRET` |
-| URLs / CORS | `APP_BASE_URL`, `API_BASE_URL`, `FRONTEND_URL`, `API_CORS_ORIGINS` |
-| Email | `EMAIL_PROVIDER`, `RESEND_*`, `SMTP_*`, `EMAIL_FROM*` |
+| URLs / CORS | `APP_BASE_URL`, `API_BASE_URL`, `FRONTEND_URL`, `MARKETING_URL`, `API_CORS_ORIGINS` |
+| Email | `EMAIL_PROVIDER`, `RESEND_*`, `SMTP_*`, `EMAIL_FROM`, `EMAIL_SUPPORT_ADDRESS` |
 | Stripe | `STRIPE_*` |
-| Frontend | `VITE_API_URL`, `VITE_STRIPE_PUBLISHABLE_KEY` |
+| Frontend | `VITE_API_URL`, `VITE_APP_URL`, `VITE_MARKETING_URL`, `VITE_SUPPORT_EMAIL`, `VITE_SENDER_EMAIL`, `VITE_PRODUCT_NAME`, `VITE_STRIPE_PUBLISHABLE_KEY` |
+| Product name | `PRODUCT_NAME` (backend) and `VITE_PRODUCT_NAME` (frontend). Default `Agasari`. |
 
 Profiles: `dev` (seed Flyway location + demo data) · `prod`.  
 Management port **9090** (health/prometheus) — keep off public internet.

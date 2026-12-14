@@ -1,4 +1,4 @@
-# Mesaro
+# Agasari
 
 Reservation software for independent restaurants and small groups: guest booking and an embeddable widget, floor operations, tables and hours, staff, planning, vacations, and reports.
 

@@ -209,13 +209,13 @@ export function AcceptInvitePage() {
 
   const title = useMemo(() => {
     if (isSuccess || needsVerification) {
-      return copy.welcomeToMesaro;
+      return copy.welcomeToAgasari;
     }
     if (errorKind && !inviteToken) {
       return copy.inviteError;
     }
     return copy.acceptingInvite;
-  }, [copy.acceptingInvite, copy.inviteError, copy.welcomeToMesaro, errorKind, inviteToken, isSuccess, needsVerification]);
+  }, [copy.acceptingInvite, copy.inviteError, copy.welcomeToAgasari, errorKind, inviteToken, isSuccess, needsVerification]);
 
   if (!inviteToken) {
     return (
@@ -328,82 +328,82 @@ export function AcceptInvitePage() {
 const COPY = {
   en: {
     acceptingInvite: "Join your team",
-    welcomeToMesaro: "Welcome to Mesaro",
+    welcomeToAgasari: "Welcome to Agasari",
     inviteError: "Invite Error",
     validatingInvite: "Checking your invitation...",
     loadingPreview: "Loading invitation...",
     joinAs: "You've been invited to {restaurant} as {role}.",
-    welcomeAddedTo: "Welcome to Mesaro! You've been added to",
+    welcomeAddedTo: "Welcome to Agasari! You've been added to",
     redirectingDashboard: "Taking you to a short floor tour...",
     invalidInviteLink: "Invalid invite link",
     goToLogin: "Go to Login",
     passwordRequiredHint: "Choose a password (at least 8 characters) to create your account.",
-    passwordOptionalHint: "You already have a Mesaro account — leave the password blank, or set a new one only if you intend to change it later via account settings (leave blank to keep yours).",
+    passwordOptionalHint: "You already have an Agasari account — leave the password blank, or set a new one only if you intend to change it later via account settings (leave blank to keep yours).",
     passwordLabel: "Password",
     confirmPasswordLabel: "Confirm password",
     optional: "optional",
     acceptInvite: "Accept invite",
     yourRestaurant: "your restaurant",
-    verifyEmailBody: "We sent a verify-your-account email. Open that link before you sign in. Until then, onboarding and the rest of Mesaro stay locked."
+    verifyEmailBody: "We sent a verify-your-account email. Open that link before you sign in. Until then, onboarding and the rest of Agasari stay locked."
   },
   nl: {
     acceptingInvite: "Word lid van je team",
-    welcomeToMesaro: "Welkom bij Mesaro",
+    welcomeToAgasari: "Welkom bij Agasari",
     inviteError: "Uitnodigingsfout",
     validatingInvite: "Uitnodiging controleren...",
     loadingPreview: "Uitnodiging laden...",
     joinAs: "Je bent uitgenodigd voor {restaurant} als {role}.",
-    welcomeAddedTo: "Welkom bij Mesaro! Je bent toegevoegd aan",
+    welcomeAddedTo: "Welkom bij Agasari! Je bent toegevoegd aan",
     redirectingDashboard: "Doorsturen naar een korte floor-tour...",
     invalidInviteLink: "Ongeldige uitnodigingslink",
     goToLogin: "Ga naar login",
     passwordRequiredHint: "Kies een wachtwoord (minimaal 8 tekens) om je account aan te maken.",
-    passwordOptionalHint: "Je hebt al een Mesaro-account — laat het wachtwoord leeg.",
+    passwordOptionalHint: "Je hebt al een Agasari-account — laat het wachtwoord leeg.",
     passwordLabel: "Wachtwoord",
     confirmPasswordLabel: "Bevestig wachtwoord",
     optional: "optioneel",
     acceptInvite: "Uitnodiging accepteren",
     yourRestaurant: "je restaurant",
-    verifyEmailBody: "We hebben een e-mail gestuurd om je account te bevestigen. Open die link voordat je inlogt. Tot dan blijven onboarding en de rest van Mesaro gesloten."
+    verifyEmailBody: "We hebben een e-mail gestuurd om je account te bevestigen. Open die link voordat je inlogt. Tot dan blijven onboarding en de rest van Agasari gesloten."
   },
   fr: {
     acceptingInvite: "Rejoindre votre equipe",
-    welcomeToMesaro: "Bienvenue sur Mesaro",
+    welcomeToAgasari: "Bienvenue sur Agasari",
     inviteError: "Erreur d'invitation",
     validatingInvite: "Verification de l'invitation...",
     loadingPreview: "Chargement de l'invitation...",
     joinAs: "Vous etes invite a {restaurant} en tant que {role}.",
-    welcomeAddedTo: "Bienvenue sur Mesaro ! Vous avez ete ajoute a",
+    welcomeAddedTo: "Bienvenue sur Agasari ! Vous avez ete ajoute a",
     redirectingDashboard: "Redirection vers une courte visite du floor...",
     invalidInviteLink: "Lien d'invitation invalide",
     goToLogin: "Aller a la connexion",
     passwordRequiredHint: "Choisissez un mot de passe (8 caracteres minimum) pour creer votre compte.",
-    passwordOptionalHint: "Vous avez deja un compte Mesaro — laissez le mot de passe vide.",
+    passwordOptionalHint: "Vous avez deja un compte Agasari — laissez le mot de passe vide.",
     passwordLabel: "Mot de passe",
     confirmPasswordLabel: "Confirmer le mot de passe",
     optional: "optionnel",
     acceptInvite: "Accepter l'invitation",
     yourRestaurant: "votre restaurant",
-    verifyEmailBody: "Nous avons envoye un e-mail pour verifier votre compte. Ouvrez ce lien avant de vous connecter. Jusque-la, l'onboarding et le reste de Mesaro restent bloques."
+    verifyEmailBody: "Nous avons envoye un e-mail pour verifier votre compte. Ouvrez ce lien avant de vous connecter. Jusque-la, l'onboarding et le reste de Agasari restent bloques."
   },
   es: {
     acceptingInvite: "Unete a tu equipo",
-    welcomeToMesaro: "Bienvenido a Mesaro",
+    welcomeToAgasari: "Bienvenido a Agasari",
     inviteError: "Error de invitacion",
     validatingInvite: "Comprobando tu invitacion...",
     loadingPreview: "Cargando invitacion...",
     joinAs: "Te han invitado a {restaurant} como {role}.",
-    welcomeAddedTo: "Bienvenido a Mesaro! Has sido agregado a",
+    welcomeAddedTo: "Bienvenido a Agasari! Has sido agregado a",
     redirectingDashboard: "Te llevamos a un recorrido corto del floor...",
     invalidInviteLink: "Enlace de invitacion invalido",
     goToLogin: "Ir al login",
     passwordRequiredHint: "Elige una contrasena (minimo 8 caracteres) para crear tu cuenta.",
-    passwordOptionalHint: "Ya tienes una cuenta Mesaro — deja la contrasena en blanco.",
+    passwordOptionalHint: "Ya tienes una cuenta Agasari — deja la contrasena en blanco.",
     passwordLabel: "Contrasena",
     confirmPasswordLabel: "Confirmar contrasena",
     optional: "opcional",
     acceptInvite: "Aceptar invitacion",
     yourRestaurant: "tu restaurante",
-    verifyEmailBody: "Te enviamos un correo para verificar tu cuenta. Abre ese enlace antes de iniciar sesion. Hasta entonces, el onboarding y el resto de Mesaro permanecen bloqueados."
+    verifyEmailBody: "Te enviamos un correo para verificar tu cuenta. Abre ese enlace antes de iniciar sesion. Hasta entonces, el onboarding y el resto de Agasari permanecen bloqueados."
   }
 } as const;

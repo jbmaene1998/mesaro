@@ -66,6 +66,7 @@ jobs:
           APP_BASE_URL: ${{ vars.APP_BASE_URL }}
           API_BASE_URL: ${{ vars.API_BASE_URL }}
           FRONTEND_URL: ${{ vars.FRONTEND_URL }}
+          MARKETING_URL: ${{ vars.MARKETING_URL }}
           API_CORS_ORIGINS: ${{ vars.API_CORS_ORIGINS }}
           EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER }}
           SMTP_HOST: ${{ vars.SMTP_HOST }}
@@ -76,6 +77,7 @@ jobs:
           SMTP_STARTTLS: ${{ vars.SMTP_STARTTLS }}
           EMAIL_FROM: ${{ vars.EMAIL_FROM }}
           EMAIL_FROM_NAME: ${{ vars.EMAIL_FROM_NAME }}
+          PRODUCT_NAME: ${{ vars.PRODUCT_NAME }}
           EMAIL_SUPPORT_ADDRESS: ${{ vars.EMAIL_SUPPORT_ADDRESS }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           RESEND_API_BASE_URL: ${{ vars.RESEND_API_BASE_URL }}
@@ -160,6 +162,7 @@ jobs:
             kv APP_BASE_URL "${APP_BASE_URL}"
             kv API_BASE_URL "${API_BASE_URL}"
             kv FRONTEND_URL "${FRONTEND_URL}"
+            kv MARKETING_URL "${MARKETING_URL:-https://www.example.test}"
             kv API_CORS_ORIGINS "${API_CORS_ORIGINS}"
             kv EMAIL_PROVIDER "${EMAIL_PROVIDER}"
             kv SMTP_HOST "${SMTP_HOST:-}"
@@ -169,7 +172,8 @@ jobs:
             kv SMTP_AUTH "${SMTP_AUTH:-false}"
             kv SMTP_STARTTLS "${SMTP_STARTTLS:-false}"
             kv EMAIL_FROM "${EMAIL_FROM}"
-            kv EMAIL_FROM_NAME "${EMAIL_FROM_NAME:-Mesaro Staging}"
+            kv EMAIL_FROM_NAME "${EMAIL_FROM_NAME:-Agasari Staging}"
+            kv PRODUCT_NAME "${PRODUCT_NAME:-Agasari}"
             kv EMAIL_SUPPORT_ADDRESS "${EMAIL_SUPPORT_ADDRESS}"
             kv RESEND_API_KEY "${RESEND_API_KEY:-}"
             kv RESEND_API_BASE_URL "${RESEND_API_BASE_URL:-https://api.resend.com}"
@@ -190,9 +194,21 @@ jobs:
           # Must be in process.env: vite.config asserts VITE_API_URL at config-load time
           # (file-only .env.production.local is not always visible then).
           VITE_API_URL: https://app.mesaro.staging/api
+          VITE_APP_URL: ${{ vars.FRONTEND_URL }}
+          VITE_MARKETING_URL: ${{ vars.MARKETING_URL }}
+          VITE_SUPPORT_EMAIL: ${{ vars.EMAIL_SUPPORT_ADDRESS }}
+          VITE_SENDER_EMAIL: ${{ vars.EMAIL_FROM }}
+          VITE_PRODUCT_NAME: ${{ vars.PRODUCT_NAME }}
         run: |
           set -euo pipefail
-          printf '%s\n' "VITE_API_URL=${VITE_API_URL}" > .env.production.local
+          printf '%s\n' \
+            "VITE_API_URL=${VITE_API_URL}" \
+            "VITE_APP_URL=${VITE_APP_URL}" \
+            "VITE_MARKETING_URL=${VITE_MARKETING_URL}" \
+            "VITE_SUPPORT_EMAIL=${VITE_SUPPORT_EMAIL}" \
+            "VITE_SENDER_EMAIL=${VITE_SENDER_EMAIL}" \
+            "VITE_PRODUCT_NAME=${VITE_PRODUCT_NAME}" \
+            > .env.production.local
           npm ci
           npx vite build
           mkdir -p ../backend/frontend-dist

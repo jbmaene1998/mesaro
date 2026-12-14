@@ -108,13 +108,36 @@ public class ProductionSecurityValidator implements ApplicationRunner {
         return value == null || value.isBlank();
     }
 
+    /**
+     * mesaro.com and mesaro.app are not domains this product controls.
+     * example.test is the committed placeholder and is allowed so an unset env
+     * does not point at a third party; real environments must override it.
+     */
+    static boolean isForbiddenPublicAddress(String value) {
+        if (value == null) {
+            return false;
+        }
+        String normalized = value.toLowerCase();
+        return normalized.contains("mesaro.com") || normalized.contains("mesaro.app");
+    }
+
     private void validateEmailConfiguration(List<String> errors) {
         AppProperties.Email email = appProperties.getEmail();
         if (isBlank(email.getFromAddress())) {
             errors.add("app.email.from-address is required outside dev (EMAIL_FROM)");
+        } else if (isForbiddenPublicAddress(email.getFromAddress())) {
+            errors.add("app.email.from-address must not use mesaro.com, mesaro.app, or another unowned domain (EMAIL_FROM)");
         }
         if (isBlank(email.getSupportAddress())) {
             errors.add("app.email.support-address is required outside dev (EMAIL_SUPPORT_ADDRESS)");
+        } else if (isForbiddenPublicAddress(email.getSupportAddress())) {
+            errors.add("app.email.support-address must not use mesaro.com, mesaro.app, or another unowned domain (EMAIL_SUPPORT_ADDRESS)");
+        }
+        if (isForbiddenPublicAddress(appProperties.getFrontendUrl())) {
+            errors.add("app.frontend-url must not use mesaro.com or mesaro.app (FRONTEND_URL)");
+        }
+        if (isForbiddenPublicAddress(appProperties.getMarketingUrl())) {
+            errors.add("app.marketing-url must not use mesaro.com or mesaro.app (MARKETING_URL)");
         }
 
         String emailProvider = email.getProvider();
