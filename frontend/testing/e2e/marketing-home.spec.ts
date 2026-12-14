@@ -25,9 +25,10 @@ test.describe('Home Page', () => {
   });
 
   test('FAQ accordion expands an item', async ({ page }) => {
-    const trigger = page.locator('button[aria-expanded="false"]').first();
-    await trigger.click();
+    const trigger = page.getByRole('button', { name: /fully booked saturday/i });
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('responsive: heading visible at 375 × 812', async ({ page }) => {

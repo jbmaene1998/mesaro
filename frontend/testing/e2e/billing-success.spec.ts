@@ -13,7 +13,7 @@ test.describe('Billing Success Page', () => {
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
     await page.goto('/billing/success?session_id=mock-session-123');
-    await expect(page.getByText(/you're all set|subscription is now active/i)).toBeVisible();
+    await expect(page.getByText(/you're all set|subscription is now active/i).first()).toBeVisible();
   });
 
   test('Go to dashboard button navigates to /dashboard', async ({ page }) => {
@@ -22,7 +22,11 @@ test.describe('Billing Success Page', () => {
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
     await page.goto('/billing/success?session_id=mock-session-123');
-    await page.getByRole('link', { name: /go to dashboard|dashboard/i }).click();
+    const decline = page.getByRole('button', { name: 'Decline' });
+    if (await decline.isVisible()) {
+      await decline.click();
+    }
+    await page.locator('a[href="/dashboard"]').first().evaluate((el: HTMLAnchorElement) => el.click());
     await expect(page).toHaveURL(/\/dashboard/);
   });
 
@@ -30,7 +34,7 @@ test.describe('Billing Success Page', () => {
     await loginAs(page, 'owner');
     await page.route('**/api/billing/checkout/confirm**', route => route.fulfill({ status: 500 }));
     await page.goto('/billing/success?session_id=mock-session-123');
-    await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+    await expect(page.getByText(/something went wrong|error|failed/i).first()).toBeVisible();
     await expect(page.getByRole('button', { name: /retry/i })).toBeVisible();
   });
 

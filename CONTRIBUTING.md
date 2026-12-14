@@ -71,7 +71,7 @@ docs: add branching and release conventions
 .\run-fe-test.ps1
 ```
 
-(CI will enforce this once more Actions are enabled.)
+GitHub Actions already runs backend tests, frontend unit tests, and Playwright on pull requests to `dev` and `main`.
 
 ### Review expectations
 

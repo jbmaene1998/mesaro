@@ -170,7 +170,7 @@ app:
   # CORS
   # ---------------------------------------------------------------------------
   cors:
-    allowed-origins: ${API_CORS_ORIGINS:http://localhost:3000,http://localhost:5173}
+    allowed-origins: ${API_CORS_ORIGINS:http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173}
     allow-credentials: ${API_CORS_ALLOW_CREDENTIALS:false}
 
   # ---------------------------------------------------------------------------
@@ -289,8 +289,10 @@ app:
   # ---------------------------------------------------------------------------
   gdpr:
     retention-enabled: ${GDPR_RETENTION_ENABLED:true}
-    # Also used to purge processed outbox_event rows that may contain guest PII.
     reservation-pii-retention-days: ${GDPR_RESERVATION_PII_RETENTION_DAYS:365}
+    # Processed outbox_event rows are email logs. GdprRetentionService deletes them
+    # after 30 days. That cutoff is fixed: it does not follow this 365-day value
+    # or email-log-retention-days. Unprocessed rows stay on guest anonymisation.
     email-log-retention-days: ${GDPR_EMAIL_LOG_RETENTION_DAYS:365}
     audit-log-retention-days: ${GDPR_AUDIT_LOG_RETENTION_DAYS:365}
     retention-cron: ${GDPR_RETENTION_CRON:0 15 2 * * *}

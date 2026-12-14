@@ -32,7 +32,7 @@ test.describe('Timeline Page', () => {
     });
 
     test('date picker is visible', async ({ page }) => {
-      await expect(page.getByLabel(/date/i).first()).toBeVisible();
+      await expect(page.locator('input[type="date"]')).toBeVisible();
     });
 
     test('slot duration controls are visible', async ({ page }) => {
@@ -42,7 +42,7 @@ test.describe('Timeline Page', () => {
     test('shows error state when timeline API returns 500', async ({ page }) => {
       await page.route('**/api/timeline**', route => route.fulfill({ status: 500 }));
       await page.reload();
-      await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+      await expect(page.getByText(/unable to load timeline/i)).toBeVisible();
     });
 
     test('responsive: heading and date controls visible at 375 × 812', async ({ page }) => {

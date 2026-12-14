@@ -41,9 +41,9 @@ test.describe('Billing Settings Page', () => {
     });
 
     test('OWNER: shows error when billing API returns 500', async ({ page }) => {
-      await page.route('**/api/billing/status**', route => route.fulfill({ status: 500 }));
+      await page.route('**/billing/status**', route => route.fulfill({ status: 500 }));
       await page.goto('/settings/billing');
-      await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+      await expect(page.getByText(/failed to load billing/i)).toBeVisible();
     });
   });
 });

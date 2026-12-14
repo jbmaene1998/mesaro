@@ -21,7 +21,7 @@ test.describe('Go-live onboarding wizard', () => {
     });
 
     test('shows the current setup step', async ({ page }) => {
-      await expect(page.getByText(/step \d+ of \d+/i)).toBeVisible();
+      await expect(page.getByText(/step \d+ of \d+/i).first()).toBeVisible();
     });
 
     test('responsive: heading visible at 375 × 812', async ({ page }) => {
