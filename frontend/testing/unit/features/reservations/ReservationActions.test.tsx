@@ -11,21 +11,10 @@ import { I18nProvider } from "@/i18n";
 import { AuthContext } from "@/stores/auth-context";
 import { RestaurantContext } from "@/stores/restaurant-context";
 
-function sameUtcDayStart(now: Date): number {
-  const endOfUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
-  const preferred = now.getTime() + 30 * 60 * 1000;
-  if (preferred < endOfUtcDay) {
-    return preferred;
-  }
-  return Math.min(now.getTime() + 60 * 1000, endOfUtcDay - 1000);
-}
-
 function buildReservation(status: Reservation["status"], when: "today" | "tomorrow" = "today"): Reservation {
   const timezone = "UTC";
-  const now = new Date();
-  const start = new Date(
-    when === "tomorrow" ? now.getTime() + 26 * 60 * 60 * 1000 : sameUtcDayStart(now)
-  );
+  const now = Date.now();
+  const start = new Date(when === "tomorrow" ? now + 26 * 60 * 60 * 1000 : now + 30 * 60 * 1000);
   const end = new Date(start.getTime() + 90 * 60 * 1000);
   const date = formatInTimeZone(start, timezone, "yyyy-MM-dd");
   return {
