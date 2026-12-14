@@ -17,6 +17,8 @@ export function RegisterPage() {
   const [ownerEmail, setOwnerEmail] = useState("");
   const [ownerPassword, setOwnerPassword] = useState("");
   const [ownerPhone, setOwnerPhone] = useState("");
+  const [billingCountry, setBillingCountry] = useState("");
+  const [vatNumber, setVatNumber] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
@@ -79,19 +81,35 @@ export function RegisterPage() {
       setError(t("register.passwordValidation"));
       return;
     }
+    if (billingCountry.trim().length !== 2 || !vatNumber.trim()) {
+      setError(t("register.vatRequired"));
+      return;
+    }
 
     setIsSubmitting(true);
     setError(null);
     try {
+      const country = billingCountry.trim().toUpperCase();
       await register({
         email: ownerEmail.trim(),
         password: ownerPassword,
         ownerName: ownerName.trim(),
-        ownerPhone: ownerPhone.trim() || undefined
+        ownerPhone: ownerPhone.trim() || undefined,
+        billingCountry: country || undefined,
+        vatNumber: vatNumber.trim() || undefined
       });
       setPendingEmail(ownerEmail.trim());
     } catch (submitError) {
-      setError(getSignupErrorMessage(submitError));
+      const code = typeof submitError === "object" && submitError !== null && "code" in submitError
+        ? String((submitError as { code?: string }).code)
+        : "";
+      if (code === "VIES_UNAVAILABLE") {
+        setError(t("register.viesUnavailable"));
+      } else if (code === "VAT_INVALID") {
+        setError(t("register.vatInvalid"));
+      } else {
+        setError(getSignupErrorMessage(submitError));
+      }
       showApiError(submitError);
     } finally {
       setIsSubmitting(false);
@@ -103,6 +121,7 @@ export function RegisterPage() {
       <CardHeader>
         <CardTitle>{t("register.title")}</CardTitle>
         <CardDescription>{t("register.subtitle")}</CardDescription>
+        <p className="text-sm text-muted-foreground">{t("register.priceLine")}</p>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-1">
@@ -144,6 +163,26 @@ export function RegisterPage() {
             onChange={(event) => setOwnerPhone(event.target.value)}
             placeholder={t("register.phonePlaceholder")}
           />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="billing-country" className="text-sm font-medium">{t("register.billingCountry")}</label>
+          <Input
+            id="billing-country"
+            value={billingCountry}
+            maxLength={2}
+            onChange={(event) => setBillingCountry(event.target.value.toUpperCase())}
+            placeholder="ES"
+          />
+        </div>
+        <div className="space-y-1">
+          <label htmlFor="vat-number" className="text-sm font-medium">{t("register.vatNumber")}</label>
+          <Input
+            id="vat-number"
+            value={vatNumber}
+            onChange={(event) => setVatNumber(event.target.value)}
+            placeholder="BE0123456749"
+          />
+          <p className="text-xs text-muted-foreground">{t("register.vatHint")}</p>
         </div>
 
         {error ? (

@@ -18,6 +18,20 @@ management:
       enabled: false
 
 app:
+  billing:
+    price-includes-vat: false
+    # Production defaults this to true. Tests that register fixture owners leave it off
+    # and turn it on when they exercise the signup gate.
+    require-eu-vat-number: false
+    # Unit and integration tests must not call VIES or Stripe.
+    vies-enabled: false
+    seller:
+      legal-name: Agasari Test
+      nif: ES-SYNTHETIC-NIF
+      address-line: Calle Ejemplo 1
+      city: Malaga
+      postal-code: "29001"
+      country: ES
   # The suite shares one client (and, for authenticated calls, one user) and
   # issues far more requests per minute than production windows allow.
   # Rate-limit behavior is covered by RateLimiterTest / RateLimitFilterTest.
