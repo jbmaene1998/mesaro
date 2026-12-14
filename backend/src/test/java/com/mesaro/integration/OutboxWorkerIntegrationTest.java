@@ -264,7 +264,8 @@ class OutboxWorkerIntegrationTest extends IntegrationTestBase {
                 "Demo Bistro",
                 "demo",
                 List.of("T1"),
-                "cancel-token"
+                "cancel-token",
+                null
         ));
     }
 

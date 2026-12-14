@@ -17,6 +17,7 @@ How we cut releases: [docs/engineering/branching-and-releases.md](docs/engineeri
 
 ### Changed
 
+- Guest reservation emails (confirmation, reminder, cancellation, and update) follow the restaurant locale: French, Dutch, Spanish, or English, with English as the fallback. Dates use the local style and times are 24-hour.
 - README and docs index describe the public repo, the Spring Boot and React stack, local run steps, and active CI. The 2026-10-12 readiness score is no longer presented as current
 - 2026-10-12 doc rescore after PRs #5–#11 recorded backend CI, webhook/outbox/PAST_DUE grace, i18n, and hours UX. That percentage is not the current description
 - `.env.prod.example` aligned with compose (Stripe, `MESARO_DOMAIN`, `ACME_EMAIL`)

@@ -59,6 +59,10 @@ public class EmailLayout {
         String accent = accentColor(doc.tone());
         String logo = EmailBlocks.escape(logoUrl());
         String year = String.valueOf(Year.now().getValue());
+        String lang = EmailBlocks.escape(doc.language());
+        String questions = EmailBlocks.escape(GuestEmailMessages.text(doc.language(), "chrome.questions"));
+        String sentBy = EmailBlocks.escape(GuestEmailMessages.text(doc.language(), "chrome.sentBy"));
+        String openMesaro = EmailBlocks.escape(GuestEmailMessages.text(doc.language(), "chrome.open"));
 
         String lead = "";
         if (doc.leadHtml() != null && !doc.leadHtml().isBlank()) {
@@ -69,12 +73,12 @@ public class EmailLayout {
         String cta = buildCta(doc.ctaLabel(), doc.ctaUrl());
         String footerSupport = supportAddress == null
                 ? ""
-                : "Questions? <a href=\"mailto:" + EmailBlocks.escape(supportAddress)
+                : questions + " <a href=\"mailto:" + EmailBlocks.escape(supportAddress)
                 + "\" style=\"color:" + OLIVE + ";text-decoration:underline;\">"
                 + EmailBlocks.escape(supportAddress) + "</a><br/>";
 
         return "<!doctype html>"
-                + "<html lang=\"en\" dir=\"ltr\">"
+                + "<html lang=\"" + lang + "\" dir=\"ltr\">"
                 + "<head>"
                 + "<meta charset=\"utf-8\"/>"
                 + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/>"
@@ -84,7 +88,7 @@ public class EmailLayout {
                 + "<o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]-->"
                 + "</head>"
                 + "<body style=\"margin:0;padding:0;background:" + SAND + ";\">"
-                + "<div lang=\"en\" dir=\"ltr\" style=\"display:none;max-height:0;overflow:hidden;mso-hide:all;\">"
+                + "<div lang=\"" + lang + "\" dir=\"ltr\" style=\"display:none;max-height:0;overflow:hidden;mso-hide:all;\">"
                 + preheader
                 + "&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;"
                 + "</div>"
@@ -115,9 +119,9 @@ public class EmailLayout {
                 + "<tr><td style=\"padding:20px 32px 28px 32px;border-top:1px solid " + BORDER + ";"
                 + "font-family:Segoe UI,Arial,sans-serif;font-size:12px;line-height:1.55;color:" + OLIVE + ";\">"
                 + footerSupport
-                + "Sent by Mesaro &middot; " + year + "<br/>"
+                + sentBy + " &middot; " + year + "<br/>"
                 + "<a href=\"" + EmailBlocks.escape(frontendUrl) + "\" style=\"color:" + OLIVE
-                + ";text-decoration:underline;\">Open Mesaro</a>"
+                + ";text-decoration:underline;\">" + openMesaro + "</a>"
                 + "</td></tr>"
                 + "</table>"
                 + "</td></tr></table>"

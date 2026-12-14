@@ -96,7 +96,8 @@ public class LoggingEmailService implements EmailService {
                                          String restaurantName,
                                          String restaurantSlug,
                                          String confirmationCode,
-                                         String cancelledBy) {
+                                         String cancelledBy,
+                                         String restaurantLocale) {
         record("reservation-cancelled");
     }
 
@@ -105,7 +106,8 @@ public class LoggingEmailService implements EmailService {
                                        String guestName,
                                        String restaurantName,
                                        String restaurantSlug,
-                                       String confirmationCode) {
+                                       String confirmationCode,
+                                       String restaurantLocale) {
         record("reservation-updated");
     }
 

@@ -111,7 +111,8 @@ class OutboxWorkerTest {
                 "Demo Bistro",
                 "demo",
                 List.of("T1"),
-                "cancel-token"
+                "cancel-token",
+                null
         );
         when(jdbcTemplate.query(anyString(), ArgumentMatchers.<RowMapper<OutboxWorker.OutboxRow>>any(), any()))
                 .thenAnswer(invocation -> {
@@ -218,7 +219,8 @@ class OutboxWorkerTest {
                 emailData.restaurantName(),
                 emailData.restaurantSlug(),
                 emailData.tableLabels(),
-                emailData.cancelToken()
+                emailData.cancelToken(),
+                emailData.restaurantLocale()
         );
         nextRows.set(List.of(row(id, "ReservationConfirmed", payload(blankEmail), 0)));
 

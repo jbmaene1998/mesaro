@@ -717,7 +717,8 @@ public class ReservationAdminService {
                     reservation.getRestaurant().getName(),
                     reservation.getRestaurant().getSlug(),
                     reservation.getConfirmationCode(),
-                    cancelledBy
+                    cancelledBy,
+                    reservation.getRestaurant().getLocale()
             );
         } catch (Exception ex) {
             log.warn("Failed to send admin cancellation email for reservation {}",
@@ -736,7 +737,8 @@ public class ReservationAdminService {
                     reservation.getGuestName(),
                     reservation.getRestaurant().getName(),
                     reservation.getRestaurant().getSlug(),
-                    reservation.getConfirmationCode()
+                    reservation.getConfirmationCode(),
+                    reservation.getRestaurant().getLocale()
             );
         } catch (Exception ex) {
             log.warn("Failed to send reservation updated email for reservation {}",

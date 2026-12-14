@@ -100,7 +100,8 @@ class ReservationConfirmationEmailSenderTest {
                 "Demo Bistro",
                 "demo-restaurant",
                 List.of("T1"),
-                "cancel-token"
+                "cancel-token",
+                null
         );
     }
 }

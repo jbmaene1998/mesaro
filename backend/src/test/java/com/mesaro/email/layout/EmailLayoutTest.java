@@ -77,6 +77,25 @@ class EmailLayoutTest {
     }
 
     @Test
+    void render_usesDocumentLanguageForGuestMail() {
+        String html = layout.render(EmailDocument.guest(
+                "Réservation confirmée",
+                "Votre table est réservée",
+                EmailBlocks.plainParagraph("Bonjour"),
+                "Annuler la réservation",
+                layout.url("/r/demo"),
+                "fr"
+        ));
+
+        assertThat(html).contains("lang=\"fr\"");
+        assertThat(html).doesNotContain("lang=\"en\"");
+        assertThat(html).contains("Une question ?");
+        assertThat(html).contains("Envoyé par Mesaro");
+        assertThat(html).contains("Ouvrir Mesaro");
+        assertThat(html).contains("Annuler la réservation");
+    }
+
+    @Test
     void detailRows_escapeValuesAndUsePresentationalTable() {
         LinkedHashMap<String, String> rows = new LinkedHashMap<>();
         rows.put("Name", "<b>Guest</b>");
