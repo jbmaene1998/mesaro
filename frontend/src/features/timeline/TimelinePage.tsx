@@ -17,6 +17,7 @@ import { CardSkeleton } from "@/components/ui/loading";
 import { useIsMobile } from "@/hooks/use-media-query";
 import { useSelectedRestaurantId } from "@/hooks/use-auth";
 import { useI18n } from "@/i18n";
+import { reservationStatusLabel } from "@/i18n/reservationStatus";
 
 function TimelineSkeleton() {
   return <CardSkeleton />;
@@ -37,7 +38,7 @@ function MobileTimelineList({
   tables: TimelineTable[];
   reservations: TimelineReservation[];
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const tableLabels = useMemo(() => new Set(tables.map((table) => table.label)), [tables]);
   const grouped = useMemo(
     () =>
@@ -86,7 +87,7 @@ function MobileTimelineList({
                     </div>
                     <Badge className={statusBadgeClasses(reservation.status)}>
                       <span className="sr-only">{t("common.status")}: </span>
-                      {reservation.status}
+                      {reservationStatusLabel(reservation.status, locale)}
                     </Badge>
                   </div>
                 </Link>
@@ -116,7 +117,7 @@ function MobileTimelineList({
                   </div>
                   <Badge className={statusBadgeClasses(reservation.status)}>
                     <span className="sr-only">{t("common.status")}: </span>
-                    {reservation.status}
+                    {reservationStatusLabel(reservation.status, locale)}
                   </Badge>
                 </div>
               </Link>
@@ -129,7 +130,7 @@ function MobileTimelineList({
 }
 
 export function TimelinePage() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const selectedRestaurantId = useSelectedRestaurantId();
   const [selectedDate, setSelectedDate] = useState(format(new Date(), "yyyy-MM-dd"));
   const [slotMinutesOverride, setSlotMinutesOverride] = useState<15 | 30 | 60 | null>(null);

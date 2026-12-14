@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import type { TimelineReservation } from "@/features/timeline/api";
 import { useI18n } from "@/i18n";
+import { reservationStatusLabel } from "@/i18n/reservationStatus";
 
 interface TimelineReservationBlockProps {
   reservation: TimelineReservation;
@@ -52,7 +53,7 @@ export function TimelineReservationBlock({ reservation, style, onClick }: Timeli
         <p>
           {reservation.startTime} - {reservation.endTime}
         </p>
-        <p>{copy.status} {reservation.status}</p>
+        <p>{copy.status} {reservationStatusLabel(reservation.status, locale)}</p>
         <p className="text-muted-foreground">{copy.clickToViewDetails}</p>
       </TooltipContent>
     </Tooltip>

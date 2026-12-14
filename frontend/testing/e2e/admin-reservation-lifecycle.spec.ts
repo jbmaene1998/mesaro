@@ -7,7 +7,8 @@ test("Manager can manage reservation lifecycle", async ({ page }) => {
   await page.goto("/reservations");
 
   // The demo seed's "now" reservation starts seated. A previous run may already have completed it.
-  const seatedRow = page.getByRole("row", { name: /SEATED/ });
+  // Status chips use the English product label, not the raw SEATED code.
+  const seatedRow = page.getByRole("row", { name: /Seated/ });
   if ((await seatedRow.count()) > 0) {
     await seatedRow.first().getByRole("button", { name: "Reservation actions" }).click();
     await page.getByRole("menuitem", { name: "Mark Completed" }).click();

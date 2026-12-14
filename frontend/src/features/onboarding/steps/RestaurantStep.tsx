@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { sanitizeSlug, guessTimezone } from "@/features/auth/register-utils";
 import type { WizardCopy } from "@/features/onboarding/wizardCopy";
+import { useI18n } from "@/i18n";
 import { showApiError } from "@/lib/toast";
 
 interface RestaurantStepProps {
@@ -30,6 +31,7 @@ export function RestaurantStep({
   const [locale, setLocale] = useState("en");
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { t } = useI18n();
 
   if (hasRestaurant) {
     return (
@@ -131,10 +133,10 @@ export function RestaurantStep({
             value={locale}
             onChange={(event) => setLocale(event.target.value)}
           >
-            <option value="en">English</option>
-            <option value="nl">Nederlands</option>
-            <option value="fr">Francais</option>
-            <option value="es">Espanol</option>
+            <option value="en">{t("language.english")}</option>
+            <option value="nl">{t("language.dutch")}</option>
+            <option value="fr">{t("language.french")}</option>
+            <option value="es">{t("language.spanish")}</option>
           </select>
         </div>
       </div>

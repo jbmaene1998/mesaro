@@ -21,6 +21,7 @@ import { ManualReservationDialog } from "@/features/reservations/components/Manu
 import { WalkInDialog } from "@/features/reservations/components/WalkInDialog";
 import { ReservationTable } from "@/features/reservations/components/ReservationTable";
 import { useI18n } from "@/i18n";
+import { reservationStatusLabel } from "@/i18n/reservationStatus";
 
 const STATUS_OPTIONS: ReservationStatus[] = [
   "CONFIRMED",
@@ -30,13 +31,8 @@ const STATUS_OPTIONS: ReservationStatus[] = [
   "CANCELLED"
 ];
 
-function statusLabel(status: ReservationStatus) {
-  if (status === "NO_SHOW") return "No-show";
-  return status.charAt(0) + status.slice(1).toLowerCase();
-}
-
 export function ReservationListPage() {
-  const { locale } = useI18n();
+  const { locale, t } = useI18n();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const canCreateWalkIn = useHasPermission("createWalkIn");
@@ -49,7 +45,6 @@ export function ReservationListPage() {
       allStatuses: "All statuses",
       selectedSuffix: "selected",
       newReservation: "New Reservation",
-      newWalkIn: "New Walk-in",
       filters: "Filters",
       filtersDesc: "Choose a single date or a range to narrow reservation results.",
       date: "Date",
@@ -72,7 +67,6 @@ export function ReservationListPage() {
       allStatuses: "Alle statussen",
       selectedSuffix: "geselecteerd",
       newReservation: "Nieuwe reservering",
-      newWalkIn: "Nieuwe walk-in",
       filters: "Filters",
       filtersDesc: "Kies een datum of bereik om resultaten te verfijnen.",
       date: "Datum",
@@ -95,7 +89,6 @@ export function ReservationListPage() {
       allStatuses: "Tous les statuts",
       selectedSuffix: "selectionnes",
       newReservation: "Nouvelle reservation",
-      newWalkIn: "Nouveau walk-in",
       filters: "Filtres",
       filtersDesc: "Choisissez une date ou une periode pour affiner les resultats.",
       date: "Date",
@@ -118,7 +111,6 @@ export function ReservationListPage() {
       allStatuses: "Todos los estados",
       selectedSuffix: "seleccionados",
       newReservation: "Nueva reserva",
-      newWalkIn: "Nuevo walk-in",
       filters: "Filtros",
       filtersDesc: "Elige una fecha o rango para acotar resultados.",
       date: "Fecha",
@@ -217,7 +209,7 @@ export function ReservationListPage() {
                   disabled={!selectedRestaurantId}
                 >
                   <PlusCircle className="h-4 w-4" />
-                  {copy.newWalkIn}
+                  {t("dashboard.newWalkIn")}
                 </Button>
               </div>
             ) : null}
@@ -325,7 +317,7 @@ export function ReservationListPage() {
                       onClick={() => toggleStatus(status)}
                       aria-pressed={selected}
                     >
-                      {statusLabel(status)}
+                      {reservationStatusLabel(status, locale)}
                     </Button>
                   );
                 })}
@@ -396,7 +388,7 @@ export function ReservationListPage() {
             disabled={!selectedRestaurantId}
           >
             <PlusCircle className="h-4 w-4" />
-            {copy.newWalkIn}
+            {t("dashboard.newWalkIn")}
           </Button>
         </div>
       ) : null}
