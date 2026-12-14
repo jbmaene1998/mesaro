@@ -35,6 +35,14 @@ function mockPreview(
 test.describe('Accept Invite Page', () => {
   test('shows invite preview and accepts with password', async ({ page }) => {
     await mockPreview(page);
+    const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
+    const accessToken = `${encode({ alg: "none" })}.${encode({
+      userId: 99,
+      email: "invitee@example.com",
+      restaurants: [],
+      maxRestaurants: 1,
+      exp: Math.floor(Date.now() / 1000) + 3600
+    })}.sig`;
     await page.route('**/api/staff/accept-invite**', (route) =>
       route.fulfill({
         status: 200,

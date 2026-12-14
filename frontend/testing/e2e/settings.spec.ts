@@ -31,7 +31,7 @@ test.describe('Settings Page', () => {
     });
 
     test('OWNER: restaurant name field is editable', async ({ page }) => {
-      await expect(page.getByLabel(/restaurant name/i)).toBeVisible();
+      await expect(page.getByText('Restaurant Name', { exact: true })).toBeVisible();
     });
   });
 

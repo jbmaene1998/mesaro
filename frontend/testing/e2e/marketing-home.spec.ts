@@ -30,6 +30,8 @@ test.describe('Home Page', () => {
     const trigger = page.locator(".mk-panel button[aria-expanded]").nth(1);
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('responsive: heading visible at 375 × 812', async ({ page }) => {

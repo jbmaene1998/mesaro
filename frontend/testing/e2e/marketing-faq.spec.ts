@@ -13,6 +13,8 @@ test.describe('FAQ Page', () => {
     const trigger = page.locator(".mk-panel button[aria-expanded]").nth(1);
     await trigger.click();
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('try it free CTA link navigates to /register', async ({ page }) => {

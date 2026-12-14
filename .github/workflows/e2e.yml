@@ -54,6 +54,14 @@ jobs:
           chmod +x mvnw
           # Playwright's --with-deps install restarts network services. Download
           # the wrapper distribution first; wget has no retry of its own.
+          # GitHub-hosted runners are often rate-limited (HTTP 429) by Maven Central.
+          if ./mvnw -B -v; then
+            exit 0
+          fi
+          echo "Maven Central refused the wrapper download; retrying via the Google mirror" >&2
+          mirror="https://maven-central.storage-download.googleapis.com/maven2"
+          echo "MVNW_REPOURL=${mirror}" >> "$GITHUB_ENV"
+          export MVNW_REPOURL="${mirror}"
           for attempt in 1 2 3 4 5; do
             if ./mvnw -B -v; then
               exit 0
@@ -76,6 +84,9 @@ jobs:
         env:
           SPRING_PROFILES_ACTIVE: dev
           SESSION_STORE_TYPE: none
+          # Playwright binds the dev server to 127.0.0.1, so the browser origin
+          # is not the localhost origin the default CORS list used to allow.
+          API_CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173
           # The suite signs in from one address far more often than the
           # production auth window (10/minute) allows.
           RATE_LIMIT_ENABLED: "false"
@@ -111,13 +122,9 @@ jobs:
           CI: "true"
           VITE_API_URL: http://127.0.0.1:8080/api
           E2E_RESTAURANT_SLUG: demo-restaurant
-          # Optional overrides; auth helper falls back to demo seed users.
-          E2E_OWNER_EMAIL: ${{ secrets.E2E_OWNER_EMAIL }}
-          E2E_OWNER_PASSWORD: ${{ secrets.E2E_OWNER_PASSWORD }}
-          E2E_MANAGER_EMAIL: ${{ secrets.E2E_MANAGER_EMAIL }}
-          E2E_MANAGER_PASSWORD: ${{ secrets.E2E_MANAGER_PASSWORD }}
-          E2E_STAFF_EMAIL: ${{ secrets.E2E_STAFF_EMAIL }}
-          E2E_STAFF_PASSWORD: ${{ secrets.E2E_STAFF_PASSWORD }}
+          # This job boots the dev seed. Repo E2E_* secrets are staging
+          # accounts and must not override admin@demo.com / demo123 here.
+          # Staging smoke sets PLAYWRIGHT_BASE_URL and passes those secrets.
         run: npx playwright test --project=chromium
 
       - name: Upload Playwright HTML report

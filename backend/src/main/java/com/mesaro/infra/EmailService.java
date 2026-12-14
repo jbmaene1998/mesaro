@@ -16,6 +16,14 @@ public interface EmailService {
      */
     void sendTrialEndingReminder(String email, String fullName, Instant trialEndsAt);
 
+    /**
+     * Owner notice that a Stripe payment failed or was not confirmed.
+     *
+     * @param kind      {@code PAST_DUE} (renewal failed, grace applies) or {@code CHECKOUT_FAILED}
+     * @param graceDays length of the past-due access window; ignored for checkout failures
+     */
+    void sendBillingPaymentProblem(String email, String fullName, String kind, int graceDays);
+
     void sendStaffInvite(String email, String restaurantName, RestaurantRole role, String inviteToken);
 
     void sendPasswordReset(String email, String resetToken);

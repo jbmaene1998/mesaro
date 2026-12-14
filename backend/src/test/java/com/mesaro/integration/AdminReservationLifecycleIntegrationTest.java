@@ -23,6 +23,9 @@ import com.mesaro.user.UserRestaurant;
 import com.mesaro.user.UserRestaurantRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -32,11 +35,11 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
@@ -48,7 +51,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@Import(AdminReservationLifecycleIntegrationTest.MiddayClockConfig.class)
 class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
+
+    /** Monday 15 June 2026, 12:00 UTC. Seating and the slot stay on this service day. */
+    private static final Instant MIDDAY = Instant.parse("2026-06-15T12:00:00Z");
+    private static final LocalDate SERVICE_DAY = LocalDate.of(2026, 6, 15);
+    private static final LocalTime SLOT = LocalTime.of(12, 20);
+
+    @TestConfiguration
+    static class MiddayClockConfig {
+        @Bean
+        Clock clock() {
+            return Clock.fixed(MIDDAY, ZoneOffset.UTC);
+        }
+    }
 
     @Autowired
     private MockMvc mockMvc;
@@ -83,12 +100,10 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = bookingThatFitsDefaultDuration(utc);
-        LocalDate date = soon.toLocalDate();
-        LocalTime time = soon.toLocalTime();
-
-        shiftRepository.save(serviceShiftCovering(restaurant, soon));
+        Shift shift = new Shift(restaurant, "Service", SERVICE_DAY.getDayOfWeek(),
+                LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
+        shift.setStatus(ShiftStatus.ACTIVE);
+        shiftRepository.save(shift);
 
         IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         UserAccount staff = userAccountRepository.save(new UserAccount("staff@example.com", "hash"));
@@ -97,8 +112,8 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         Authentication auth = authFor(staff.getId(), staff.getEmail(), restaurant.getId(), RestaurantRole.MANAGER);
 
         AdminReservationCreateRequest createRequest = new AdminReservationCreateRequest(
-                date,
-                time,
+                SERVICE_DAY,
+                SLOT,
                 2,
                 "Walk-in Guest",
                 "guest@example.com",
@@ -171,12 +186,10 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = bookingThatFitsDefaultDuration(utc);
-        LocalDate date = soon.toLocalDate();
-        LocalTime time = soon.toLocalTime();
-
-        shiftRepository.save(serviceShiftCovering(restaurant, soon));
+        Shift shift = new Shift(restaurant, "Service", SERVICE_DAY.getDayOfWeek(),
+                LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
+        shift.setStatus(ShiftStatus.ACTIVE);
+        shiftRepository.save(shift);
 
         IntegrationOwners.attachOwner(userAccountRepository, userRestaurantRepository, restaurant);
         UserAccount staff = userAccountRepository.save(new UserAccount("staff-seat@example.com", "hash"));
@@ -185,8 +198,8 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
         Authentication auth = authFor(staff.getId(), staff.getEmail(), restaurant.getId(), RestaurantRole.MANAGER);
 
         AdminReservationCreateRequest createRequest = new AdminReservationCreateRequest(
-                date,
-                time,
+                SERVICE_DAY,
+                SLOT,
                 2,
                 "Walk-in Guest",
                 null,
@@ -206,28 +219,6 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.status").value("SEATED"))
                 .andExpect(jsonPath("$.data.guestEmail").value(""));
-    }
-
-    /**
-     * Seat is only allowed on the service day, and the default length is 90 minutes.
-     * A booking tomorrow cannot be seated today. A booking in the last 90 minutes of
-     * a shift that ends at 23:59 does not fit. An overnight shift that starts at the
-     * booking minute covers the next 24 hours, so both constraints hold at any clock time.
-     */
-    private static LocalDateTime bookingThatFitsDefaultDuration(ZoneId zone) {
-        ZonedDateTime now = ZonedDateTime.now(zone).withSecond(0).withNano(0);
-        ZonedDateTime soon = now.plusMinutes(1);
-        if (!soon.toLocalDate().equals(now.toLocalDate())) {
-            return now.toLocalDateTime();
-        }
-        return soon.toLocalDateTime();
-    }
-
-    private static Shift serviceShiftCovering(Restaurant restaurant, LocalDateTime booking) {
-        LocalTime at = booking.toLocalTime();
-        Shift shift = new Shift(restaurant, "Service", booking.getDayOfWeek(), at, at, 50);
-        shift.setStatus(ShiftStatus.ACTIVE);
-        return shift;
     }
 
     private Authentication authFor(Long userId, String email, Long restaurantId, RestaurantRole role) {

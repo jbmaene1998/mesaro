@@ -16,6 +16,8 @@ test.describe('Account Page', () => {
   });
 
   test.describe('when authenticated as manager', () => {
+    test.describe.configure({ timeout: 12_000 });
+
     test.beforeEach(async ({ page }) => {
       await loginAs(page, 'manager');
       await page.route('**/api/auth/current-user**', route =>

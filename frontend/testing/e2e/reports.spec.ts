@@ -46,7 +46,7 @@ test.describe('Reports Page', () => {
     });
 
     test('renders Reports heading', async ({ page }) => {
-      await expect(page.getByRole('heading', { name: /reports/i })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();
     });
 
     test('metric cards are visible', async ({ page }) => {
@@ -70,7 +70,7 @@ test.describe('Reports Page', () => {
 
     test('responsive: heading and quick buttons visible at 375 × 812', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 });
-      await expect(page.getByRole('heading', { name: /reports/i })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Reports', exact: true })).toBeVisible();
     });
   });
 });

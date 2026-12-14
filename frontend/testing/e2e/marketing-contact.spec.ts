@@ -15,6 +15,9 @@ test.describe('Contact Page', () => {
   });
 
   test('submits form successfully and shows confirmation', async ({ page }) => {
+    await page.route('**/api/contact**', route =>
+      route.fulfill({ status: 200, json: { success: true, data: null } })
+    );
     await page.getByLabel(/first name/i).fill('Jane');
     await page.getByLabel(/last name/i).fill('Doe');
     await page.getByLabel(/work email/i).fill('jane@example.com');

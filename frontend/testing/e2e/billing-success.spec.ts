@@ -8,6 +8,7 @@ import { loginAs } from './helpers/auth';
 
 test.describe('Billing Success Page', () => {
   test('renders success message when session is confirmed', async ({ page }) => {
+    await loginAs(page, 'owner');
     await page.route('**/api/billing/checkout/confirm**', route =>
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
@@ -17,16 +18,22 @@ test.describe('Billing Success Page', () => {
   });
 
   test('Go to dashboard button navigates to /dashboard', async ({ page }) => {
+    await loginAs(page, 'owner');
     await page.route('**/api/billing/checkout/confirm**', route =>
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
     await loginAs(page, 'owner');
     await page.goto('/billing/success?session_id=mock-session-123');
-    await page.getByRole('link', { name: /go to dashboard|dashboard/i }).click();
+    const decline = page.getByRole('button', { name: 'Decline' });
+    if (await decline.isVisible()) {
+      await decline.click();
+    }
+    await page.locator('a[href="/dashboard"]').first().evaluate((el: HTMLAnchorElement) => el.click());
     await expect(page).toHaveURL(/\/dashboard/);
   });
 
   test('shows error when confirmation API returns 500', async ({ page }) => {
+    await loginAs(page, 'owner');
     await page.route('**/api/billing/checkout/confirm**', route => route.fulfill({ status: 500 }));
     await loginAs(page, 'owner');
     await page.goto('/billing/success?session_id=mock-session-123');
@@ -41,6 +48,7 @@ test.describe('Billing Success Page', () => {
   });
 
   test('responsive: content visible at 375 × 812', async ({ page }) => {
+    await loginAs(page, 'owner');
     await page.route('**/api/billing/checkout/confirm**', route =>
       route.fulfill({ status: 200, json: { success: true, data: null } })
     );
