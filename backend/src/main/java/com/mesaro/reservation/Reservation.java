@@ -131,6 +131,18 @@ public class Reservation {
         this.tables.addAll(tables);
     }
 
+    public void clearTables() {
+        this.tables.clear();
+    }
+
+    public void reschedule(Shift shift, int partySize, Instant startAtUtc, Instant endAtUtc, String startLocalText) {
+        this.shift = shift;
+        this.partySize = partySize;
+        this.startAtUtc = startAtUtc;
+        this.endAtUtc = endAtUtc;
+        this.startLocalText = startLocalText;
+    }
+
     public boolean isActive() {
         return status.isActive();
     }

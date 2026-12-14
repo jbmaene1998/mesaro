@@ -1,8 +1,10 @@
 package com.mesaro.auth;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 public record RegisterRequest(
@@ -20,5 +22,9 @@ public record RegisterRequest(
         String ownerName,
 
         @Size(max = 30, message = "Owner phone must not exceed 30 characters")
-        String ownerPhone
+        String ownerPhone,
+
+        @NotNull(message = "You must accept the terms and privacy policy")
+        @AssertTrue(message = "You must accept the terms and privacy policy")
+        Boolean acceptedTerms
 ) {}

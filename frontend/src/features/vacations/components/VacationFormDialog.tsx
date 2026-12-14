@@ -24,7 +24,7 @@ import { createVacation, updateVacation, type VacationFormPayload } from "@/feat
 import { showApiError, showSuccess } from "@/lib/toast";
 
 const CLOSURE_REASONS = ["HOLIDAY", "MAINTENANCE", "PRIVATE", "OTHER"] as const;
-const STAFF_REASONS = ["VACATION", "SICK", "PERSONAL", "OTHER"] as const;
+const STAFF_REASONS = ["VACATION", "ABSENT", "LEAVE", "PERSONAL", "OTHER"] as const;
 
 interface VacationFormDialogProps {
   open: boolean;
@@ -53,7 +53,8 @@ export function VacationFormDialog({
 
   useEffect(() => {
     if (!open) return;
-    setReason(vacation?.reason ?? (mode === "closure" ? "HOLIDAY" : "VACATION"));
+    const incomingReason = (vacation?.reason as string | undefined) === "SICK" ? "ABSENT" : vacation?.reason;
+    setReason(incomingReason ?? (mode === "closure" ? "HOLIDAY" : "VACATION"));
     setStartDate(vacation?.startDate ?? "");
     setEndDate(vacation?.endDate ?? "");
     setNotes(vacation?.notes ?? "");
@@ -120,7 +121,7 @@ export function VacationFormDialog({
               <SelectContent>
                 {reasonOptions.map((item) => (
                   <SelectItem key={item} value={item}>
-                    {item}
+                    {mode === "staff" ? staffReasonLabel(item, copy) : item}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -178,6 +179,23 @@ export function VacationFormDialog({
   );
 }
 
+function staffReasonLabel(reason: string, copy: Copy) {
+  switch (reason) {
+    case "VACATION":
+      return copy.reasonVacation;
+    case "ABSENT":
+      return copy.reasonAbsent;
+    case "LEAVE":
+      return copy.reasonLeave;
+    case "PERSONAL":
+      return copy.reasonPersonal;
+    case "OTHER":
+      return copy.reasonOther;
+    default:
+      return reason;
+  }
+}
+
 const COPY = {
   en: {
     vacationUpdated: "Vacation updated",
@@ -198,7 +216,12 @@ const COPY = {
     addDetails: "Add details",
     reasonRequiredHint: "Required: add details",
     cancel: "Cancel",
-    save: "Save"
+    save: "Save",
+    reasonVacation: "Vacation",
+    reasonAbsent: "Absent",
+    reasonLeave: "Leave",
+    reasonPersonal: "Personal",
+    reasonOther: "Other"
   },
   nl: {
     vacationUpdated: "Vakantie bijgewerkt",
@@ -219,7 +242,12 @@ const COPY = {
     addDetails: "Voeg details toe",
     reasonRequiredHint: "Verplicht: voeg details toe",
     cancel: "Annuleren",
-    save: "Opslaan"
+    save: "Opslaan",
+    reasonVacation: "Vakantie",
+    reasonAbsent: "Afwezig",
+    reasonLeave: "Verlof",
+    reasonPersonal: "Persoonlijk",
+    reasonOther: "Overig"
   },
   fr: {
     vacationUpdated: "Conge mis a jour",
@@ -240,7 +268,12 @@ const COPY = {
     addDetails: "Ajouter des details",
     reasonRequiredHint: "Obligatoire : ajoutez des details",
     cancel: "Annuler",
-    save: "Enregistrer"
+    save: "Enregistrer",
+    reasonVacation: "Vacances",
+    reasonAbsent: "Absent",
+    reasonLeave: "Conge autorise",
+    reasonPersonal: "Personnel",
+    reasonOther: "Autre"
   },
   es: {
     vacationUpdated: "Vacaciones actualizadas",
@@ -261,6 +294,13 @@ const COPY = {
     addDetails: "Agregar detalles",
     reasonRequiredHint: "Obligatorio: agrega detalles",
     cancel: "Cancelar",
-    save: "Guardar"
+    save: "Guardar",
+    reasonVacation: "Vacaciones",
+    reasonAbsent: "Ausente",
+    reasonLeave: "Permiso",
+    reasonPersonal: "Personal",
+    reasonOther: "Otro"
   }
 } as const;
+
+type Copy = (typeof COPY)[keyof typeof COPY];

@@ -1093,7 +1093,7 @@ SELECT
     dr.id,
     su.id,
     'STAFF_VACATION',
-    'SICK',
+    'ABSENT',
     (CURRENT_DATE + 3),
     (CURRENT_DATE + 3),
     'Seed: rejected staff vacation request',

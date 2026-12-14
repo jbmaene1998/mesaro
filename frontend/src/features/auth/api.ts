@@ -11,6 +11,7 @@ export interface RegisterAccountPayload {
   password: string;
   ownerName?: string;
   ownerPhone?: string;
+  acceptedTerms: boolean;
 }
 
 export async function registerAccount(payload: RegisterAccountPayload) {

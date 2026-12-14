@@ -108,6 +108,27 @@ public interface ReservationRepository extends JpaRepository<Reservation, Long> 
             "AND r.endAtUtc > :startUtc")
     Set<Long> findTableIdsWithOverlappingReservations(List<Long> tableIds, Instant startUtc, Instant endUtc);
 
+    @Query("SELECT DISTINCT t.id FROM Reservation r JOIN r.tables t " +
+            "WHERE t.id IN :tableIds " +
+            "AND r.id <> :excludeReservationId " +
+            "AND r.status IN ('CONFIRMED', 'SEATED') " +
+            "AND r.startAtUtc < :endUtc " +
+            "AND r.endAtUtc > :startUtc")
+    Set<Long> findTableIdsWithOverlappingReservationsExcluding(List<Long> tableIds,
+                                                                Instant startUtc,
+                                                                Instant endUtc,
+                                                                Long excludeReservationId);
+
+    @Query("SELECT r.partySize FROM Reservation r " +
+            "WHERE r.id = :reservationId " +
+            "AND r.shift.id = :shiftId " +
+            "AND r.status IN ('CONFIRMED', 'SEATED') " +
+            "AND r.startAtUtc >= :startUtc " +
+            "AND r.startAtUtc < :endUtc")
+    Optional<Integer> findPartySizeOccupyingShift(Long reservationId, Long shiftId, Instant startUtc, Instant endUtc);
+
+    List<Reservation> findByRestaurantIdOrderByStartAtUtcAscIdAsc(Long restaurantId);
+
     /**
      * Check if any active reservation exists for the given tables in the time range.
      */

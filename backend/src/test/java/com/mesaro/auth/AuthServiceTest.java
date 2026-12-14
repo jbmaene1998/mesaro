@@ -239,13 +239,33 @@ class AuthServiceTest {
                 "owner@example.com",
                 "secret123",
                 null,
-                null
+                null,
+                true
         ));
 
         assertThat(response.email()).isEqualTo("owner@example.com");
         assertThat(response.verificationRequired()).isTrue();
+        ArgumentCaptor<UserAccount> saved = ArgumentCaptor.forClass(UserAccount.class);
+        verify(userAccountRepository).save(saved.capture());
+        assertThat(saved.getValue().getTermsAcceptedVersion()).isEqualTo(LegalAcceptance.TERMS_AND_PRIVACY_VERSION);
+        assertThat(saved.getValue().getTermsAcceptedAt()).isNotNull();
         verify(emailVerificationService).sendVerification(persistedUser);
         verify(jwtService, never()).generateAccessToken(any(), any(), any(), anyInt());
+    }
+
+    @Test
+    void register_rejectsMissingTermsAcceptance() {
+        assertThatThrownBy(() -> authService.register(new RegisterRequest(
+                "owner@example.com",
+                "secret123",
+                null,
+                null,
+                false
+        )))
+                .isInstanceOf(ValidationException.class)
+                .hasFieldOrPropertyWithValue("field", "acceptedTerms");
+
+        verify(userAccountRepository, never()).save(any(UserAccount.class));
     }
 
     @Test

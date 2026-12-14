@@ -2,6 +2,7 @@ package com.mesaro.integration;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.mesaro.auth.LegalAcceptance;
 import com.mesaro.auth.LoginRequest;
 import com.mesaro.auth.LogoutRequest;
 import com.mesaro.auth.PasswordResetToken;
@@ -142,7 +143,8 @@ class AuthFlowIntegrationTest extends IntegrationTestBase {
                 "signup-owner@example.com",
                 "secret123",
                 null,
-                null
+                null,
+                true
         );
 
         mockMvc.perform(post("/api/auth/register")
@@ -155,6 +157,8 @@ class AuthFlowIntegrationTest extends IntegrationTestBase {
 
         UserAccount user = userAccountRepository.findByEmail("signup-owner@example.com").orElseThrow();
         assertThat(user.isEmailVerified()).isFalse();
+        assertThat(user.getTermsAcceptedVersion()).isEqualTo(LegalAcceptance.TERMS_AND_PRIVACY_VERSION);
+        assertThat(user.getTermsAcceptedAt()).isNotNull();
 
         mockMvc.perform(post("/api/auth/login")
                         .with(requestPost -> {
@@ -173,14 +177,16 @@ class AuthFlowIntegrationTest extends IntegrationTestBase {
                 "duplicate-owner@example.com",
                 "secret123",
                 null,
-                null
+                null,
+                true
         );
 
         RegisterRequest second = new RegisterRequest(
                 "duplicate-owner@example.com",
                 "secret123",
                 null,
-                null
+                null,
+                true
         );
 
         mockMvc.perform(post("/api/auth/register")

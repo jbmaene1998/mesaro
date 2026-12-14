@@ -4,6 +4,7 @@ import { useEffect, useState, type PropsWithChildren } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { LegalLinks } from "@/components/layout/LegalLinks";
 import { SmoothScroll } from "@/features/marketing/motion/SmoothScroll";
 import "@/features/marketing/marketing.css";
 import { useAuth } from "@/hooks/use-auth";
@@ -198,17 +199,12 @@ export function MarketingLayout({ children }: PropsWithChildren) {
               <BrandLogo imageClassName="h-10" />
               <p className="mt-4 max-w-sm text-sm text-[var(--mk-pewter)]">{t("marketing.footerTagline")}</p>
             </div>
-            <nav className="flex flex-wrap gap-5 text-sm text-[var(--mk-pewter)]">
-              <Link to="/privacy" className="hover:text-[var(--mk-mist)]">
-                {t("marketing.privacy")}
-              </Link>
-              <Link to="/terms" className="hover:text-[var(--mk-mist)]">
-                {t("marketing.terms")}
-              </Link>
+            <div className="flex flex-wrap items-center gap-5 text-sm text-[var(--mk-pewter)]">
+              <LegalLinks className="flex flex-wrap gap-5" />
               <Link to="/contact" className="hover:text-[var(--mk-mist)]">
                 {t("marketing.nav.contact")}
               </Link>
-            </nav>
+            </div>
           </div>
         </footer>
       </SmoothScroll>

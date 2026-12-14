@@ -21,6 +21,12 @@ public interface OverlapCheckRepository {
     Set<Long> findTablesWithOverlappingReservations(List<Long> tableIds, Instant startUtc, Instant endUtc);
 
     /**
+     * Same as {@link #findTablesWithOverlappingReservations} but ignores one reservation.
+     */
+    Set<Long> findTablesWithOverlappingReservationsExcluding(List<Long> tableIds, Instant startUtc, Instant endUtc,
+                                                              Long excludeReservationId);
+
+    /**
      * Find table IDs that have active (non-expired) holds.
      *
      * @param tableIds   The tables to check

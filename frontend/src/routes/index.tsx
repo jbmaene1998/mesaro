@@ -31,6 +31,7 @@ import { VacationManagementPage } from "@/features/vacations/VacationManagementP
 import BillingCancelPage from "@/features/billing/BillingCancelPage";
 import BillingSettingsPage from "@/features/billing/BillingSettingsPage";
 import BillingSuccessPage from "@/features/billing/BillingSuccessPage";
+import { LegalDocumentPage } from "@/features/legal/LegalDocumentPage";
 import { ProtectedRoute } from "@/routes/ProtectedRoute";
 import { RoleRoute } from "@/routes/RoleRoute";
 
@@ -52,13 +53,6 @@ const FaqPage = lazy(() =>
 const ContactPage = lazy(() =>
   import("@/features/marketing/ContactPage").then((m) => ({ default: m.ContactPage }))
 );
-const PrivacyPage = lazy(() =>
-  import("@/features/marketing/PrivacyPage").then((m) => ({ default: m.PrivacyPage }))
-);
-const TermsPage = lazy(() =>
-  import("@/features/marketing/TermsPage").then((m) => ({ default: m.TermsPage }))
-);
-
 function MarketingFallback() {
   return <div className="min-h-[40vh]" aria-hidden />;
 }
@@ -126,22 +120,11 @@ export function AppRoutes() {
             </Suspense>
           }
         />
-        <Route
-          path="/privacy"
-          element={
-            <Suspense fallback={<MarketingFallback />}>
-              <PrivacyPage />
-            </Suspense>
-          }
-        />
-        <Route
-          path="/terms"
-          element={
-            <Suspense fallback={<MarketingFallback />}>
-              <TermsPage />
-            </Suspense>
-          }
-        />
+        <Route path="/privacy" element={<LegalDocumentPage documentId="privacy" />} />
+        <Route path="/terms" element={<LegalDocumentPage documentId="terms" />} />
+        <Route path="/dpa" element={<LegalDocumentPage documentId="dpa" />} />
+        <Route path="/cookies" element={<LegalDocumentPage documentId="cookies" />} />
+        <Route path="/legal" element={<LegalDocumentPage documentId="legal-notice" />} />
       </Route>
 
       <Route element={<AuthLayout />}>

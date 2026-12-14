@@ -67,6 +67,14 @@ public class UserAccount {
     @Column(name = "billing_access_until")
     private Instant billingAccessUntil;
 
+    /** Version of the terms and privacy policy accepted at signup. Personal data. */
+    @Column(name = "terms_accepted_version", length = 64)
+    private String termsAcceptedVersion;
+
+    /** When the account holder accepted that version. Personal data. */
+    @Column(name = "terms_accepted_at")
+    private Instant termsAcceptedAt;
+
     @Column(name = "deleted_at_utc")
     private Instant deletedAtUtc;
 
@@ -231,6 +239,19 @@ public class UserAccount {
 
     public void setBillingAccessUntil(Instant billingAccessUntil) {
         this.billingAccessUntil = billingAccessUntil;
+    }
+
+    public String getTermsAcceptedVersion() {
+        return termsAcceptedVersion;
+    }
+
+    public Instant getTermsAcceptedAt() {
+        return termsAcceptedAt;
+    }
+
+    public void acceptTermsAndPrivacy(String version, Instant acceptedAt) {
+        this.termsAcceptedVersion = version;
+        this.termsAcceptedAt = acceptedAt;
     }
 
 }

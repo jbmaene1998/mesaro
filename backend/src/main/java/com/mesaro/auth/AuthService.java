@@ -153,10 +153,17 @@ public class AuthService {
             throw new ConflictException("Account with this email already exists", "email");
         }
         try {
+            if (!Boolean.TRUE.equals(request.acceptedTerms())) {
+                throw new ValidationException(
+                        "You must accept the terms and privacy policy",
+                        "acceptedTerms"
+                );
+            }
             UserAccount user = new UserAccount(normalizedEmail, passwordEncoder.encode(request.password()));
             user.markEmailUnverified();
             user.setFullName(trimToNull(request.ownerName()));
             user.setPhone(trimToNull(request.ownerPhone()));
+            user.acceptTermsAndPrivacy(LegalAcceptance.TERMS_AND_PRIVACY_VERSION, Instant.now());
             UserAccount savedUser = userAccountRepository.save(user);
             emailVerificationService.sendVerification(savedUser);
             auditAuthEvent(AuditEventType.USER_REGISTERED, savedUser.getId(), savedUser.getEmail(),

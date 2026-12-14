@@ -3,6 +3,7 @@ import type { PropsWithChildren } from "react";
 import { Outlet, useParams, useSearchParams } from "react-router-dom";
 
 import { BrandLogo } from "@/components/layout/BrandLogo";
+import { LegalLinks } from "@/components/layout/LegalLinks";
 import { getRestaurantBySlug } from "@/features/booking/api";
 import { useI18n } from "@/i18n";
 import type { SupportedLocale } from "@/i18n";
@@ -53,6 +54,7 @@ export function GuestLayout({ children }: PropsWithChildren) {
       </main>
 
       <footer className="border-t py-4 text-center text-xs text-muted-foreground/80">
+        <LegalLinks className="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-2 px-4" />
         <div className="inline-flex items-center gap-2">
           <span>{poweredBy}</span>
           <BrandLogo imageClassName="h-11" />

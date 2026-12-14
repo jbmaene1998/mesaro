@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { z } from "zod";
 
+import { LegalLinks } from "@/components/layout/LegalLinks";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -175,6 +176,13 @@ export function ConfirmReservationPage() {
         <ReservationStatusCard reservation={reservationForCard} />
         <Card>
           <CardContent className="flex flex-col gap-2 pt-6 sm:flex-row sm:justify-center">
+            <Button asChild type="button" variant="outline">
+              <Link
+                to={`${bookingBasePath}/${restaurantSlug}/reservation/${encodeURIComponent(reservation.confirmationCode)}?cancelToken=${encodeURIComponent(reservation.cancelToken)}`}
+              >
+                {copy.manageReservation}
+              </Link>
+            </Button>
             <Button
               type="button"
               onClick={() => {
@@ -296,9 +304,15 @@ export function ConfirmReservationPage() {
 
             {submitError ? <p className="text-sm text-destructive">{submitError}</p> : null}
 
-            <Button type="submit" disabled={(hasDeterministicHold && timer.isExpired) || mutation.isPending} className="w-full">
-              {mutation.isPending ? copy.confirming : copy.confirmReservation}
-            </Button>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button type="submit" disabled={(hasDeterministicHold && timer.isExpired) || mutation.isPending} className="sm:flex-1">
+                {mutation.isPending ? copy.confirming : copy.confirmReservation}
+              </Button>
+              <Link to="/privacy" className="text-center text-sm font-medium underline underline-offset-4">
+                {copy.privacyNotice}
+              </Link>
+            </div>
+            <LegalLinks className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground" />
           </form>
         </CardContent>
       </Card>
@@ -336,7 +350,9 @@ const COPY = {
     phoneOptional: "Phone (optional)",
     specialRequests: "Special requests / notes",
     confirming: "Confirming...",
-    confirmReservation: "Confirm Reservation"
+    confirmReservation: "Confirm Reservation",
+    privacyNotice: "Privacy notice",
+    manageReservation: "Cancel or change reservation"
   },
   nl: {
     holdExpired: "Je hold is verlopen. Kies een nieuw tijdslot.",
@@ -367,7 +383,9 @@ const COPY = {
     phoneOptional: "Telefoon (optioneel)",
     specialRequests: "Speciale verzoeken / notities",
     confirming: "Bevestigen...",
-    confirmReservation: "Reservering bevestigen"
+    confirmReservation: "Reservering bevestigen",
+    privacyNotice: "Privacyverklaring",
+    manageReservation: "Annuleer of wijzig de reservering"
   },
   fr: {
     holdExpired: "Votre option a expire. Veuillez choisir un nouveau creneau.",
@@ -398,7 +416,9 @@ const COPY = {
     phoneOptional: "Telephone (optionnel)",
     specialRequests: "Demandes speciales / notes",
     confirming: "Confirmation...",
-    confirmReservation: "Confirmer la reservation"
+    confirmReservation: "Confirmer la reservation",
+    privacyNotice: "Politique de confidentialite",
+    manageReservation: "Annuler ou modifier la reservation"
   },
   es: {
     holdExpired: "Tu bloqueo ha expirado. Selecciona un nuevo horario.",
@@ -429,7 +449,9 @@ const COPY = {
     phoneOptional: "Telefono (opcional)",
     specialRequests: "Solicitudes especiales / notas",
     confirming: "Confirmando...",
-    confirmReservation: "Confirmar reserva"
+    confirmReservation: "Confirmar reserva",
+    privacyNotice: "Politica de privacidad",
+    manageReservation: "Cancelar o cambiar la reserva"
   }
 } as const;
 
