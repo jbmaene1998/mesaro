@@ -208,7 +208,7 @@ export function ConfirmReservationPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle className={timer.isWarning ? "text-orange-600" : ""}>
+          <CardTitle className={timer.isWarning ? "text-foreground" : ""}>
             {copy.holdTimer}{" "}
             <span role="status" aria-live="polite" aria-atomic="true">
               {hasDeterministicHold ? timer.formattedTime : copy.timerUnknown}

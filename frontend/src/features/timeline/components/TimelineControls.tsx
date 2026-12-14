@@ -15,11 +15,11 @@ interface TimelineControlsProps {
 }
 
 const LEGEND_ITEMS = [
-  { label: "Confirmed", className: "bg-blue-500 text-white" },
-  { label: "Seated", className: "bg-green-500 text-white" },
-  { label: "Completed", className: "bg-gray-400 text-white" },
-  { label: "No-show", className: "bg-red-500 text-white" },
-  { label: "Cancelled", className: "bg-slate-300 text-slate-700" }
+  { label: "Confirmed", className: "bg-blue-100 text-blue-950" },
+  { label: "Seated", className: "bg-green-100 text-green-950" },
+  { label: "Completed", className: "bg-gray-200 text-gray-950" },
+  { label: "No-show", className: "bg-red-100 text-red-950" },
+  { label: "Cancelled", className: "bg-slate-200 text-slate-800 line-through" }
 ];
 
 function legendKey(label: string): keyof typeof messages.en {

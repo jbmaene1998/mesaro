@@ -77,7 +77,7 @@ export function ReservationDetailsPage() {
       {!cancelToken ? (
         <div className="space-y-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive" role="alert">
           <p>{copy.missingCancelToken}</p>
-          <p className="text-xs text-destructive/90">{copy.missingCancelTokenHelp}</p>
+          <p className="text-xs text-destructive">{copy.missingCancelTokenHelp}</p>
           <Button asChild variant="outline" size="sm">
             <Link to={`${bookingBasePath}/${restaurantSlug}`}>{copy.backToAvailability}</Link>
           </Button>

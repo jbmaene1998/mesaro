@@ -404,7 +404,7 @@ export function ContactPage() {
             <div className="mt-5 space-y-4 text-sm text-[var(--mk-pewter)]">
               {copy.nextItems.map((item, index) => (
                 <p key={item} className="flex gap-3">
-                  <span className="mk-display text-xl text-[var(--mk-brass)]">{index + 1}</span>
+                  <span className="mk-display text-xl text-[var(--mk-olive)]">{index + 1}</span>
                   <span>{item}</span>
                 </p>
               ))}

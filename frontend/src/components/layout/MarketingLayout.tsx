@@ -33,7 +33,7 @@ function NavItems({ onNavigate, className }: { onNavigate?: () => void; classNam
           className={({ isActive }) =>
             cn(
               "py-0.5 text-sm leading-normal tracking-wide transition-colors",
-              isActive ? "text-[var(--mk-brass)]" : "text-[var(--mk-pewter)] hover:text-[var(--mk-mist)]",
+              isActive ? "text-[var(--mk-olive)]" : "text-[var(--mk-pewter)] hover:text-[var(--mk-olive)]",
               className
             )
           }

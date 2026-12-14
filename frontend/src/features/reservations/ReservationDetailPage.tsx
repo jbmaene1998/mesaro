@@ -431,14 +431,14 @@ export function ReservationDetailPage() {
                   </p>
                   <p className="text-sm">
                     <span className="font-medium">{copy.email}:</span>{" "}
-                    <a className="text-primary underline" href={`mailto:${reservation.guestEmail}`}>
+                    <a className="text-foreground underline" href={`mailto:${reservation.guestEmail}`}>
                       {reservation.guestEmail}
                     </a>
                   </p>
                   <p className="text-sm">
                     <span className="font-medium">{copy.phone}:</span>{" "}
                     {reservation.guestPhone ? (
-                      <a className="text-primary underline" href={`tel:${reservation.guestPhone}`}>
+                      <a className="text-foreground underline" href={`tel:${reservation.guestPhone}`}>
                         {reservation.guestPhone}
                       </a>
                     ) : (

@@ -167,7 +167,7 @@ Headless Lighthouse accessibility, Chrome for Testing, local app after the non-c
 
 Heading order on login and signup is an h1 (Staff Console) followed by an h3 card title. Axe's WCAG tag set did not flag it. It is a minor. Changing CardTitle globally would restyle every card.
 
-The colour-usage change is what should clear color-contrast.
+The colour-usage change clears color-contrast. A second headless pass on this branch scored landing 100, public booking 100, and login 98. Login's remaining audit is heading-order (h1 then h3), not contrast.
 
 ## Not tested
 

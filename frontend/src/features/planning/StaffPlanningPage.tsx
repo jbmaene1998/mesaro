@@ -396,8 +396,8 @@ export function StaffPlanningPage() {
                       }}
                     >
                       <div className="mb-3 flex items-center justify-between gap-2">
-                        <p className={`text-sm font-semibold ${isToday ? "text-primary" : ""}`}>{dayLabel(day.date)}</p>
-                        {isToday ? <span className="rounded bg-primary/10 px-1.5 py-0.5 text-[10px] font-medium text-primary">{copy.todayTag}</span> : null}
+                        <p className={`text-sm font-semibold ${isToday ? "text-foreground" : ""}`}>{dayLabel(day.date)}</p>
+                        {isToday ? <span className="rounded bg-success/15 px-1.5 py-0.5 text-[10px] font-medium text-foreground">{copy.todayTag}</span> : null}
                       </div>
 
                       {!dayData ? <p className="text-xs text-muted-foreground">{copy.noData}</p> : null}

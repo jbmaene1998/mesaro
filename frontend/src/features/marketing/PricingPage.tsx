@@ -308,7 +308,7 @@ export function PricingPage() {
                 {copy.comparisonHeaders.map((header, index) => (
                   <th
                     key={`${header}-${index}`}
-                    className={`px-5 py-4 font-semibold ${index === 1 ? "text-[var(--mk-brass)]" : "text-[var(--mk-mist)]"}`}
+                    className={`px-5 py-4 font-semibold ${index === 1 ? "text-[var(--mk-olive)]" : "text-[var(--mk-mist)]"}`}
                   >
                     {header}
                   </th>
@@ -319,7 +319,7 @@ export function PricingPage() {
               {copy.comparisonRows.map((row) => (
                 <tr key={row[0]} className="border-b border-[var(--mk-line)] last:border-0">
                   <td className="px-5 py-4 font-medium text-[var(--mk-mist)]">{row[0]}</td>
-                  <td className="px-5 py-4 font-medium text-[var(--mk-brass)]">{row[1]}</td>
+                  <td className="px-5 py-4 font-medium text-[var(--mk-olive)]">{row[1]}</td>
                   <td className="px-5 py-4 text-[var(--mk-pewter)]">{row[2]}</td>
                 </tr>
               ))}
@@ -330,7 +330,7 @@ export function PricingPage() {
 
       <section className="mx-auto mt-20 w-full max-w-6xl px-4">
         <Reveal className="mk-panel mk-grain relative mx-auto max-w-xl overflow-hidden rounded-[2rem] p-8 sm:p-10">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--mk-brass)]">{copy.planName}</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[var(--mk-olive)]">{copy.planName}</p>
           <p className="mk-display mt-4 text-6xl text-[var(--mk-mist)]">
             <NumberFlow value={49.99} prefix="€" format={{ minimumFractionDigits: 2, maximumFractionDigits: 2 }} />
           </p>

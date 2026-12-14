@@ -120,7 +120,7 @@ function NavItemLink({
         `flex items-center rounded-md px-3 py-2 text-sm transition ${
           compact ? "justify-center gap-0 px-2" : "gap-3"
         } ${
-          isActive ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          isActive ? "bg-success text-success-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
         }`
       }
     >

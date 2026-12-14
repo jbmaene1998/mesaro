@@ -32,6 +32,8 @@ Local run: Vite on port 3000, Spring Boot dev profile, Postgres seed only. No pr
 
 Scores are 0–100 judgement scores, not Lighthouse. Axe “after” is the Chromium `@axe-core/playwright` run with tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`. The non-colour suite disables `color-contrast` on purpose. The colour-usage suite does not. Both runs reported **0 serious or critical** violations on the rows above once their scope was applied. Landing’s before-count of 0 is an axe miss: small terracotta text and white-on-terracotta buttons fail 1.4.3 when measured directly (see contrast).
 
+Lighthouse accessibility after the colour-usage change: landing 100, public booking 100, login 98 (heading-order only). Before that change the same pages scored 96, 96, and 94, all failing color-contrast.
+
 Usability stays FAIL after the code fixes. Guests still cannot modify a booking, and the confirmation screen does not link to cancel.
 
 ## Contrast (verified)

@@ -12,11 +12,11 @@ interface TimelineReservationBlockProps {
 }
 
 function reservationColorClasses(status: TimelineReservation["status"]) {
-  if (status === "CONFIRMED") return "bg-blue-500 text-white";
-  if (status === "SEATED") return "bg-green-500 text-white";
-  if (status === "COMPLETED") return "bg-gray-400 text-white";
-  if (status === "NO_SHOW") return "bg-red-500 text-white";
-  return "text-slate-800 line-through";
+  if (status === "CONFIRMED") return "border border-blue-800 bg-blue-100 text-blue-950";
+  if (status === "SEATED") return "border border-green-800 bg-green-100 text-green-950";
+  if (status === "COMPLETED") return "border border-gray-700 bg-gray-200 text-gray-950";
+  if (status === "NO_SHOW") return "border border-red-800 bg-red-100 text-red-950";
+  return "border border-slate-500 bg-slate-200 text-slate-800 line-through";
 }
 
 export function TimelineReservationBlock({ reservation, style, onClick }: TimelineReservationBlockProps) {
