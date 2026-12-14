@@ -19,7 +19,7 @@ test.describe('Vacations & Closures Page', () => {
 
     test('renders Vacations & Closures heading', async ({ page }) => {
       await expect(
-        page.getByRole('heading', { name: /vacations|closures/i })
+        page.getByRole('heading', { name: /vacations|closures/i }).first()
       ).toBeVisible();
     });
 
@@ -39,9 +39,15 @@ test.describe('Vacations & Closures Page', () => {
     });
 
     test('shows error state when API returns 500', async ({ page }) => {
-      await page.route('**/api/vacations**', route => route.fulfill({ status: 500 }));
+      await page.route('**/restaurants/**/vacations**', async (route) => {
+        if (route.request().method() === 'GET') {
+          await route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' });
+          return;
+        }
+        await route.continue();
+      });
       await page.reload();
-      await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+      await expect(page.getByText(/unable to load vacations/i)).toBeVisible();
     });
 
     test('responsive: tabs visible at 375 × 812', async ({ page }) => {
