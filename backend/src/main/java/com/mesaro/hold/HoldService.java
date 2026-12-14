@@ -211,8 +211,10 @@ public class HoldService {
         }
         enforceShiftCapacity(shift, request.date(), request.time(), timezone, request.partySize(), excludeReservationId);
 
-        TableSelectionResult selection = tableSelectionService.findBestMatch(
-                restaurant, request.partySize(), startUtc, endUtc, excludeReservationId);
+        TableSelectionResult selection = excludeReservationId == null
+                ? tableSelectionService.findBestMatch(restaurant, request.partySize(), startUtc, endUtc)
+                : tableSelectionService.findBestMatch(
+                        restaurant, request.partySize(), startUtc, endUtc, excludeReservationId);
 
         if (!selection.isMatch()) {
             String reason = switch (selection) {

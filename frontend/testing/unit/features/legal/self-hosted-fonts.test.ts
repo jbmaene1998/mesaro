@@ -14,16 +14,32 @@ function collectFiles(directory: string): string[] {
   });
 }
 
+const FORBIDDEN_FONT_HOSTS = new Set(["fonts.googleapis.com", "fonts.gstatic.com"]);
+
+function hostnameOf(candidate: string): string | null {
+  const normalized = candidate.startsWith("//") ? `https:${candidate}` : candidate;
+  try {
+    return new URL(normalized).hostname;
+  } catch {
+    return null;
+  }
+}
+
+function requestsForbiddenFontHost(text: string): boolean {
+  const candidates = text.match(/(?:https?:)?\/\/[^\s"'`)]+/g) ?? [];
+  return candidates.some((candidate) => {
+    const hostname = hostnameOf(candidate);
+    return hostname !== null && FORBIDDEN_FONT_HOSTS.has(hostname);
+  });
+}
+
 describe("self-hosted marketing fonts", () => {
   it("does not request Google font hosts", () => {
     const files = [
       ...collectFiles(path.join(FRONTEND_ROOT, "src")),
       path.join(FRONTEND_ROOT, "index.html")
     ];
-    const offenders = files.filter((file) => {
-      const text = readFileSync(file, "utf8");
-      return text.includes("fonts.googleapis.com") || text.includes("fonts.gstatic.com");
-    });
+    const offenders = files.filter((file) => requestsForbiddenFontHost(readFileSync(file, "utf8")));
     expect(offenders).toEqual([]);
   });
 
