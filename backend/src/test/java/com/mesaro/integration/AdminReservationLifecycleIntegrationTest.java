@@ -32,10 +32,12 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
@@ -75,17 +77,16 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
 
     @Test
     void adminReservationLifecycle_create_seat_complete() throws Exception {
-        Restaurant restaurantDraft = new Restaurant("Test", "test", "UTC");
+        BookableSlot slot = middaySlot();
+        Restaurant restaurantDraft = new Restaurant("Test", "test", slot.timezone());
         restaurantDraft.setBookingEnabled(true);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
-        LocalDate date = soon.toLocalDate();
-        LocalTime time = soon.toLocalTime();
+        LocalDate date = slot.date();
+        LocalTime time = slot.time();
 
         Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
                 LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
@@ -166,17 +167,16 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
 
     @Test
     void walkIn_createWithSeatImmediately_setsSeatedStatus() throws Exception {
-        Restaurant restaurantDraft = new Restaurant("Test Seat", "test-seat", "UTC");
+        BookableSlot slot = middaySlot();
+        Restaurant restaurantDraft = new Restaurant("Test Seat", "test-seat", slot.timezone());
         restaurantDraft.setBookingEnabled(true);
         Restaurant restaurant = restaurantRepository.save(restaurantDraft);
 
         DiningTable table = new DiningTable(restaurant, "T1", 4);
         diningTableRepository.save(table);
 
-        ZoneId utc = ZoneId.of("UTC");
-        LocalDateTime soon = LocalDateTime.now(utc).plusMinutes(20).withSecond(0).withNano(0);
-        LocalDate date = soon.toLocalDate();
-        LocalTime time = soon.toLocalTime();
+        LocalDate date = slot.date();
+        LocalTime time = slot.time();
 
         Shift shift = new Shift(restaurant, "Service", date.getDayOfWeek(),
                 LocalTime.of(0, 0), LocalTime.of(23, 59), 50);
@@ -211,6 +211,23 @@ class AdminReservationLifecycleIntegrationTest extends IntegrationTestBase {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.data.status").value("SEATED"))
                 .andExpect(jsonPath("$.data.guestEmail").value(""));
+    }
+
+    /**
+     * A slot about twenty minutes ahead, in a zone where that local time is around noon.
+     * A UTC "now + 20 minutes" crosses midnight late in the day: the default 90-minute
+     * visit no longer fits the shift, or seating is rejected because the service day
+     * is still tomorrow.
+     */
+    private static BookableSlot middaySlot() {
+        Instant now = Instant.now();
+        int utcHour = now.atZone(ZoneOffset.UTC).getHour();
+        ZoneId zone = ZoneOffset.ofHours(12 - utcHour);
+        LocalDateTime local = LocalDateTime.ofInstant(now, zone).plusMinutes(20).withSecond(0).withNano(0);
+        return new BookableSlot(zone.getId(), local.toLocalDate(), local.toLocalTime());
+    }
+
+    private record BookableSlot(String timezone, LocalDate date, LocalTime time) {
     }
 
     private Authentication authFor(Long userId, String email, Long restaurantId, RestaurantRole role) {
