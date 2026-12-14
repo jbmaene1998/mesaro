@@ -26,7 +26,7 @@ import { SettingsSection } from "@/features/settings/components/SettingsSection"
 import BillingSettingsPage from "@/features/billing/BillingSettingsPage";
 
 export function SettingsPage() {
-  const { locale } = useI18n();
+  const { locale, t } = useI18n();
   const copy = COPY[locale as keyof typeof COPY];
   const auth = useAuth();
   const queryClient = useQueryClient();
@@ -374,14 +374,14 @@ export function SettingsPage() {
                     className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
                     disabled={!canEditSettings}
                   >
-                    <option value="en">English (en)</option>
-                    <option value="en-US">English (en-US)</option>
-                    <option value="nl">Nederlands (nl)</option>
-                    <option value="nl-NL">Nederlands (nl-NL)</option>
-                    <option value="fr">Francais (fr)</option>
-                    <option value="fr-FR">Francais (fr-FR)</option>
-                    <option value="es">Espanol (es)</option>
-                    <option value="es-ES">Espanol (es-ES)</option>
+                    <option value="en">{t("language.englishRegion")}</option>
+                    <option value="en-US">{t("language.englishUS")}</option>
+                    <option value="nl">{t("language.dutchRegion")}</option>
+                    <option value="nl-NL">{t("language.dutchNL")}</option>
+                    <option value="fr">{t("language.frenchRegion")}</option>
+                    <option value="fr-FR">{t("language.frenchFR")}</option>
+                    <option value="es">{t("language.spanishRegion")}</option>
+                    <option value="es-ES">{t("language.spanishES")}</option>
                   </select>
                 </div>
               </div>
@@ -646,14 +646,14 @@ export function SettingsPage() {
                         onChange={(event) => setNewRestaurantLocale(event.target.value)}
                         className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
                       >
-                        <option value="en">English (en)</option>
-                        <option value="en-US">English (en-US)</option>
-                        <option value="nl">Nederlands (nl)</option>
-                        <option value="nl-NL">Nederlands (nl-NL)</option>
-                        <option value="fr">Francais (fr)</option>
-                        <option value="fr-FR">Francais (fr-FR)</option>
-                        <option value="es">Espanol (es)</option>
-                        <option value="es-ES">Espanol (es-ES)</option>
+                        <option value="en">{t("language.englishRegion")}</option>
+                        <option value="en-US">{t("language.englishUS")}</option>
+                        <option value="nl">{t("language.dutchRegion")}</option>
+                        <option value="nl-NL">{t("language.dutchNL")}</option>
+                        <option value="fr">{t("language.frenchRegion")}</option>
+                        <option value="fr-FR">{t("language.frenchFR")}</option>
+                        <option value="es">{t("language.spanishRegion")}</option>
+                        <option value="es-ES">{t("language.spanishES")}</option>
                       </select>
                     </div>
                   </div>

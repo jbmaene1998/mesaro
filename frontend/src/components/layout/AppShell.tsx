@@ -248,10 +248,10 @@ export function AppShell({ children }: PropsWithChildren) {
                   className="h-8 rounded-md border border-input bg-background px-2 text-xs"
                   aria-label={t("common.language")}
                 >
-                  <option value="en">English</option>
-                  <option value="nl">Nederlands</option>
-                  <option value="fr">Francais</option>
-                  <option value="es">Espanol</option>
+                  <option value="en">{t("language.english")}</option>
+                  <option value="nl">{t("language.dutch")}</option>
+                  <option value="fr">{t("language.french")}</option>
+                  <option value="es">{t("language.spanish")}</option>
                 </select>
               </div>
 
