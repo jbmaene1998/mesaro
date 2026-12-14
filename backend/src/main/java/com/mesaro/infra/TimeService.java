@@ -4,8 +4,11 @@ import com.mesaro.availability.DstResult;
 import com.mesaro.common.exception.UnprocessableEntityException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -20,6 +23,21 @@ import java.util.List;
 public class TimeService {
 
     private static final Logger log = LoggerFactory.getLogger(TimeService.class);
+
+    private final Clock clock;
+
+    public TimeService() {
+        this(Clock.systemUTC());
+    }
+
+    @Autowired
+    public TimeService(ObjectProvider<Clock> clocks) {
+        this(clocks.getIfAvailable(Clock::systemUTC));
+    }
+
+    public TimeService(Clock clock) {
+        this.clock = clock;
+    }
 
     /**
      * Validates and converts a local time to UTC, handling DST transitions.
@@ -135,13 +153,13 @@ public class TimeService {
      * Gets the current time in UTC.
      */
     public Instant now() {
-        return Instant.now();
+        return Instant.now(clock);
     }
 
     /**
      * Gets today's date in the given timezone.
      */
     public LocalDate today(ZoneId timezone) {
-        return LocalDate.now(timezone);
+        return LocalDate.now(clock.withZone(timezone));
     }
 }

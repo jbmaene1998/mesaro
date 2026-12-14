@@ -60,6 +60,13 @@ public class UserAccount {
     @Column(name = "past_due_since")
     private Instant pastDueSince;
 
+    /**
+     * When billing status is CANCELED, platform access continues until this instant
+     * (the end of the Stripe period already paid for). Null means no leftover paid period.
+     */
+    @Column(name = "billing_access_until")
+    private Instant billingAccessUntil;
+
     @Column(name = "deleted_at_utc")
     private Instant deletedAtUtc;
 
@@ -216,6 +223,14 @@ public class UserAccount {
 
     public void setPastDueSince(Instant pastDueSince) {
         this.pastDueSince = pastDueSince;
+    }
+
+    public Instant getBillingAccessUntil() {
+        return billingAccessUntil;
+    }
+
+    public void setBillingAccessUntil(Instant billingAccessUntil) {
+        this.billingAccessUntil = billingAccessUntil;
     }
 
 }
