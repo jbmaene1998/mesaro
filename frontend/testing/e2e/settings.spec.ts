@@ -2,14 +2,6 @@ import { test, expect } from '@playwright/test';
 
 import { loginAs } from './helpers/auth';
 
-const mockRestaurant = {
-  id: 'r1',
-  name: 'Test Restaurant',
-  slug: 'test-restaurant',
-  timezone: 'Europe/Brussels',
-  status: 'ACTIVE'
-};
-
 test.describe('Settings Page', () => {
   test('auth guard: unauthenticated user is redirected to /login', async ({ page }) => {
     await page.goto('/settings');
@@ -31,12 +23,6 @@ test.describe('Settings Page', () => {
   test.describe('when authenticated as owner', () => {
     test.beforeEach(async ({ page }) => {
       await loginAs(page, 'owner');
-      await page.route('**/api/restaurants/**', route =>
-        route.fulfill({ status: 200, json: { success: true, data: mockRestaurant } })
-      );
-      await page.route('**/api/billing/**', route =>
-        route.fulfill({ status: 200, json: { success: true, data: { status: 'active' } } })
-      );
       await page.goto('/settings');
     });
 
@@ -47,11 +33,17 @@ test.describe('Settings Page', () => {
     test('OWNER: restaurant name field is editable', async ({ page }) => {
       await expect(page.getByLabel(/restaurant name/i)).toBeVisible();
     });
+  });
 
-    test('OWNER: shows error when save API returns 500', async ({ page }) => {
-      await page.route('**/api/restaurants/**', route => route.fulfill({ status: 500 }));
-      await page.goto('/settings');
-      await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+  test('OWNER: shows error when settings API returns 500', async ({ page }) => {
+    await loginAs(page, 'owner');
+    await page.route(/\/api\/restaurants\/[^/]+$/, (route) => {
+      if (route.request().method() !== 'GET') {
+        return route.continue();
+      }
+      return route.fulfill({ status: 500, contentType: 'application/json', body: '{}' });
     });
+    await page.goto('/settings');
+    await expect(page.getByText(/unable to load settings/i)).toBeVisible();
   });
 });

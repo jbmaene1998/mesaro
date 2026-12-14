@@ -29,14 +29,14 @@ test.describe('Account Page', () => {
     });
 
     test('profile form fields are visible', async ({ page }) => {
-      await expect(page.getByLabel(/email/i)).toBeVisible();
-      await expect(page.getByLabel(/full name|your name/i)).toBeVisible();
+      await expect(page.getByLabel('Email', { exact: true })).toBeVisible();
+      await expect(page.getByLabel('Full name', { exact: true })).toBeVisible();
     });
 
     test('saves profile successfully', async ({ page }) => {
-      await page.getByLabel(/full name|your name/i).fill('Jane Updated');
+      await page.getByLabel('Full name', { exact: true }).fill('Jane Updated');
       await page.getByRole('button', { name: /save profile/i }).click();
-      await expect(page.getByText(/saved|updated|success/i)).toBeVisible();
+      await expect(page.getByText(/account details updated/i)).toBeVisible();
     });
 
     test('shows error when profile update API returns 500', async ({ page }) => {
@@ -46,17 +46,17 @@ test.describe('Account Page', () => {
         }
         return route.fulfill({ status: 200, json: { success: true, data: mockUser } });
       });
-      await page.getByLabel(/full name|your name/i).fill('Jane Updated');
+      await page.getByLabel('Full name', { exact: true }).fill('Jane Updated');
       await page.getByRole('button', { name: /save profile/i }).click();
-      await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+      await expect(page.getByText(/something went wrong/i).first()).toBeVisible();
     });
 
     test('shows password mismatch error', async ({ page }) => {
-      await page.getByLabel(/current password/i).fill('oldpass123');
-      await page.getByLabel(/new password/i).fill('newpass456');
-      await page.getByLabel(/confirm password/i).fill('different789');
-      await page.getByRole('button', { name: /change password/i }).click();
-      await expect(page.getByText(/do not match|passwords must match/i)).toBeVisible();
+      await page.getByLabel('Current password', { exact: true }).fill('oldpass123');
+      await page.getByLabel('New password', { exact: true }).fill('newpass456');
+      await page.getByLabel('Confirm new password', { exact: true }).fill('different789');
+      await expect(page.getByText(/passwords do not match/i)).toBeVisible();
+      await expect(page.getByRole('button', { name: /change password/i })).toBeDisabled();
     });
 
     test('responsive: form visible at 375 × 812', async ({ page }) => {

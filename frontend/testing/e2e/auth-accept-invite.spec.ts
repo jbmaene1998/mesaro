@@ -41,9 +41,11 @@ test.describe('Accept Invite Page', () => {
         json: {
           success: true,
           data: {
-            accessToken: 'mock-jwt',
-            refreshToken: 'mock-refresh',
-            expiresInSeconds: 3600
+            verificationRequired: true,
+            email: 'staff@example.com',
+            accessToken: null,
+            refreshToken: null,
+            expiresIn: null
           }
         }
       })
@@ -53,7 +55,7 @@ test.describe('Accept Invite Page', () => {
     await page.getByLabel(/^password$/i).fill('password123');
     await page.getByLabel(/confirm password/i).fill('password123');
     await page.getByRole('button', { name: /accept invite/i }).click();
-    await expect(page.getByText(/welcome to mesaro/i)).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Welcome to Mesaro' })).toBeVisible();
   });
 
   test('shows error for expired token from preview', async ({ page }) => {

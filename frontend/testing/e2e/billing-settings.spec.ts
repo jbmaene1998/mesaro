@@ -23,12 +23,6 @@ test.describe('Billing Settings Page', () => {
   test.describe('when authenticated as owner', () => {
     test.beforeEach(async ({ page }) => {
       await loginAs(page, 'owner');
-      await page.route('**/api/billing/status**', route =>
-        route.fulfill({
-          status: 200,
-          json: { success: true, data: { status: 'trialing', trialEndsAt: '2026-03-17' } }
-        })
-      );
       await page.goto('/settings/billing');
     });
 
@@ -39,11 +33,14 @@ test.describe('Billing Settings Page', () => {
     test('OWNER: shows Subscribe button when on trial', async ({ page }) => {
       await expect(page.getByRole('button', { name: /subscribe now/i })).toBeVisible();
     });
+  });
 
-    test('OWNER: shows error when billing API returns 500', async ({ page }) => {
-      await page.route('**/api/billing/status**', route => route.fulfill({ status: 500 }));
-      await page.goto('/settings/billing');
-      await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
-    });
+  test('OWNER: shows error when billing API returns 500', async ({ page }) => {
+    await loginAs(page, 'owner');
+    await page.route('**/restaurants/**/billing/status**', (route) =>
+      route.fulfill({ status: 500, contentType: 'application/json', body: '{}' })
+    );
+    await page.goto('/settings/billing');
+    await expect(page.getByText(/failed to load billing/i)).toBeVisible();
   });
 });
