@@ -11,7 +11,7 @@ test.describe('Register Page', () => {
 
   test('shows validation errors when form submitted empty', async ({ page }) => {
     await page.getByRole('button', { name: /create account/i }).click();
-    await expect(page.getByText(/required/i).first()).toBeVisible();
+    await expect(page.getByText(/enter your name/i)).toBeVisible();
   });
 
   test('link to login navigates to /login', async ({ page }) => {
@@ -44,7 +44,7 @@ test.describe('Register Page', () => {
     await page.getByLabel(/work email/i).fill('owner@example.com');
     await page.getByLabel(/password/i).fill('password123');
     await page.getByRole('button', { name: /create account/i }).click();
-    await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+    await expect(page.getByText(/something went wrong|error|failed/i).first()).toBeVisible();
   });
 
   test('responsive: form visible at 375 × 812', async ({ page }) => {
