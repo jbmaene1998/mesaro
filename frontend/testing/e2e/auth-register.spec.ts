@@ -48,7 +48,7 @@ test.describe('Register Page', () => {
     await page.getByLabel(/password/i).fill('password123');
     await page.getByRole('checkbox', { name: /terms/i }).check();
     await page.getByRole('button', { name: /create account/i }).click();
-    await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+    await expect(page.getByText(/something went wrong|error|failed/i).first()).toBeVisible();
   });
 
   test('responsive: form visible at 375 × 812', async ({ page }) => {

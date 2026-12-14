@@ -1,7 +1,5 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { format } from "date-fns";
-import { fromZonedTime } from "date-fns-tz";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
@@ -16,8 +14,8 @@ import { confirmHold, getRestaurantBySlug, type GuestInfo, type ReservationConfi
 import { ReservationStatusCard } from "@/features/booking/components/ReservationStatusCard";
 import { clearHoldSession, readHoldSession, saveCancelToken, type HoldSessionState } from "@/features/booking/holdSession";
 import { useHoldTimer } from "@/features/booking/hooks/useHoldTimer";
+import { buildReservationIcs } from "@/features/booking/reservationCalendar";
 import { useI18n } from "@/i18n";
-import { toLocalDateTime } from "@/lib/date";
 import { showApiError } from "@/lib/toast";
 
 type HoldState = Partial<HoldSessionState>;
@@ -35,50 +33,6 @@ const guestInfoSchema = z.object({
 });
 
 type GuestInfoFormValues = z.infer<typeof guestInfoSchema>;
-
-function buildIcsContent(input: {
-  confirmationCode: string;
-  restaurantName: string;
-  date: string;
-  time: string;
-  timezone?: string;
-  partySize: number | undefined;
-}) {
-  const start = resolveCalendarStart(input.date, input.time, input.timezone);
-  const end = new Date(start.getTime() + 90 * 60 * 1000);
-  const dtStamp = format(new Date(), "yyyyMMdd'T'HHmmss'Z'");
-  const dtStart = format(start, "yyyyMMdd'T'HHmmss'Z'");
-  const dtEnd = format(end, "yyyyMMdd'T'HHmmss'Z'");
-
-  return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    "PRODID:-//Mesaro//Reservation//EN",
-    "BEGIN:VEVENT",
-    `UID:${input.confirmationCode}@mesaro.com`,
-    `DTSTAMP:${dtStamp}`,
-    `DTSTART:${dtStart}`,
-    `DTEND:${dtEnd}`,
-    `SUMMARY:${input.restaurantName} Reservation`,
-    `DESCRIPTION:Confirmation ${input.confirmationCode}${input.partySize ? `, Party Size ${input.partySize}` : ""}`,
-    "END:VEVENT",
-    "END:VCALENDAR"
-  ].join("\r\n");
-}
-
-function resolveCalendarStart(date: string, time: string, timezone?: string) {
-  const localDateTime = toLocalDateTime(date, time);
-
-  if (timezone) {
-    try {
-      return fromZonedTime(localDateTime, timezone);
-    } catch {
-      // Fall back to browser-local interpretation when timezone parsing fails.
-    }
-  }
-
-  return new Date(localDateTime);
-}
 
 function downloadIcsFile(content: string, fileName: string) {
   const blob = new Blob([content], { type: "text/calendar;charset=utf-8" });
@@ -232,7 +186,7 @@ export function ConfirmReservationPage() {
             <Button
               type="button"
               onClick={() => {
-                const ics = buildIcsContent({
+                const ics = buildReservationIcs({
                   confirmationCode: reservation.confirmationCode,
                   restaurantName,
                   date: reservation.date,

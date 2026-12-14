@@ -1,32 +1,31 @@
-import { useMemo, type PropsWithChildren } from "react";
+import { useQuery } from "@tanstack/react-query";
+import type { PropsWithChildren } from "react";
 import { Outlet, useParams, useSearchParams } from "react-router-dom";
 
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { LegalLinks } from "@/components/layout/LegalLinks";
+import { getRestaurantBySlug } from "@/features/booking/api";
 import { useI18n } from "@/i18n";
 import type { SupportedLocale } from "@/i18n";
 
-function formatSlugName(slug: string) {
-  return slug
-    .split("-")
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(" ");
-}
-
-function useRestaurantNameFromSlug() {
+function usePublicRestaurantName() {
   const params = useParams();
   const [searchParams] = useSearchParams();
+  const slug = params.slug ?? searchParams.get("restaurantSlug") ?? searchParams.get("slug") ?? "";
 
-  const slug = params.slug ?? searchParams.get("restaurantSlug") ?? searchParams.get("slug") ?? "mesaro";
+  const restaurantQuery = useQuery({
+    queryKey: ["guest-restaurant", slug],
+    queryFn: () => getRestaurantBySlug(slug),
+    enabled: Boolean(slug)
+  });
 
-  return useMemo(() => formatSlugName(slug), [slug]);
+  return restaurantQuery.data?.name ?? "";
 }
 
 export function GuestLayout({ children }: PropsWithChildren) {
   const { locale, setLocale, t } = useI18n();
   const poweredBy = locale === "nl" ? "Aangedreven door" : locale === "fr" ? "Propulse par" : locale === "es" ? "Impulsado por" : "Powered by";
-  const restaurantName = useRestaurantNameFromSlug();
+  const restaurantName = usePublicRestaurantName();
 
   return (
     <div className="min-h-screen bg-muted/10 text-foreground">

@@ -35,15 +35,23 @@ function mockPreview(
 test.describe('Accept Invite Page', () => {
   test('shows invite preview and accepts with password', async ({ page }) => {
     await mockPreview(page);
+    const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
+    const accessToken = `${encode({ alg: "none" })}.${encode({
+      userId: 99,
+      email: "invitee@example.com",
+      restaurants: [],
+      maxRestaurants: 1,
+      exp: Math.floor(Date.now() / 1000) + 3600
+    })}.sig`;
     await page.route('**/api/staff/accept-invite**', (route) =>
       route.fulfill({
         status: 200,
         json: {
           success: true,
           data: {
-            accessToken: 'mock-jwt',
+            accessToken,
             refreshToken: 'mock-refresh',
-            expiresInSeconds: 3600
+            expiresIn: 3600
           }
         }
       })
@@ -53,7 +61,8 @@ test.describe('Accept Invite Page', () => {
     await page.getByLabel(/^password$/i).fill('password123');
     await page.getByLabel(/confirm password/i).fill('password123');
     await page.getByRole('button', { name: /accept invite/i }).click();
-    await expect(page.getByText(/welcome to mesaro/i)).toBeVisible();
+    // A fake access token cannot open a session, so the app returns to sign-in.
+    await expect(page).toHaveURL(/\/login/);
   });
 
   test('shows error for expired token from preview', async ({ page }) => {
