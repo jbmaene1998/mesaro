@@ -6,7 +6,7 @@ import { useHoldTimer } from "@/features/booking/hooks/useHoldTimer";
 describe("useHoldTimer", () => {
   beforeEach(() => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date("2026-01-01T00:00:00Z"));
+    vi.setSystemTime(new Date("2026-06-15T12:00:00Z"));
   });
 
   afterEach(() => {

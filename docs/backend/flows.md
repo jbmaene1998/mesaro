@@ -179,7 +179,7 @@ Guest booking still allowed if `bookingEnabled` when subscription dead.
 | Job | Entry | Status |
 |-----|-------|--------|
 | Hold expiry | `HoldExpiryScheduler` → cleanup + audit; outbox `HoldExpired` log-only | Cleanup Complete; outbox Stub |
-| Outbox worker | `OutboxWorker` every ~5s | **Partial** — only `ReservationConfirmed` sends email |
+| Outbox worker | `OutboxWorker` every ~5s | **Partial** — `ReservationConfirmed` and `BillingPaymentFailed` send email; failures back off for hours, then `OUTBOX_DEAD_LETTER` |
 | Reservation reminders | cron ~120 min before | Complete |
 | GDPR retention / purge | crons; soft-delete `DELETE /api/auth/current-user` (password + `DELETE` confirm; cancels Stripe; cleans SSA/vacations) | Complete (if enabled) |
 | Staff invite cleanup | hourly | Complete |
@@ -192,7 +192,7 @@ Guest booking still allowed if `bookingEnabled` when subscription dead.
 1. **Prod email smoke** — provider wiring exists; live Resend/SMTP not verified  
 2. **PAST_DUE / dunning policy** undefined  
 3. **Outbox stubs** — only some events send real email  
-4. **CI parked** — `.github/ci-parked/backend-ci.yml` not active on GitHub yet  
+4. **CI** — backend, frontend, and Playwright workflows are active under `.github/workflows/` (this snapshot does not claim the latest run is green)  
 5. **VPS cutover** — compose/Caddy runbooks exist; secrets/purchase pending
 
 ---

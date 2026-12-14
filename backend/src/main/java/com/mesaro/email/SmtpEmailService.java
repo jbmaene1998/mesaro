@@ -1,14 +1,16 @@
 package com.mesaro.email;
 
 import com.mesaro.config.AppProperties;
+import com.mesaro.email.layout.BillingPaymentEmailComposer;
 import com.mesaro.email.layout.EmailBlocks;
 import com.mesaro.email.layout.EmailBrandAssets;
 import com.mesaro.email.layout.EmailDocument;
 import com.mesaro.email.layout.EmailLayout;
 import com.mesaro.email.layout.EmailTone;
 import com.mesaro.email.layout.ReservationEmailComposer;
+import com.mesaro.infra.EmailDispatchLog;
 import com.mesaro.infra.EmailService;
-import com.mesaro.infra.LogSanitizer;
+import org.springframework.core.env.Environment;
 import com.mesaro.security.RestaurantRole;
 import jakarta.mail.internet.InternetAddress;
 import org.slf4j.Logger;
@@ -40,11 +42,13 @@ public class SmtpEmailService implements EmailService {
     private final String fromAddress;
     private final String supportAddress;
     private final String fromName;
+    private final EmailDispatchLog emailLog;
 
     public SmtpEmailService(JavaMailSender mailSender,
                             AppProperties appProperties,
                             EmailLayout emailLayout,
-                            EmailBrandAssets emailBrandAssets) {
+                            EmailBrandAssets emailBrandAssets,
+                            Environment environment) {
         this.mailSender = mailSender;
         this.emailLayout = emailLayout;
         this.emailBrandAssets = emailBrandAssets;
@@ -54,6 +58,7 @@ public class SmtpEmailService implements EmailService {
         this.supportAddress = configuredSupport == null || configuredSupport.isBlank()
                 ? null
                 : configuredSupport.trim();
+        this.emailLog = new EmailDispatchLog(log, environment);
     }
 
     @Override
@@ -72,6 +77,7 @@ public class SmtpEmailService implements EmailService {
                 %s
                 """, displayName, expiryDate, subscribeUrl);
         sendHtmlEmail(
+                "trial-ending-reminder",
                 email, subject, plainBody,
                 EmailDocument.of(
                         "Your trial is ending soon",
@@ -89,6 +95,14 @@ public class SmtpEmailService implements EmailService {
     }
 
     @Override
+    public void sendBillingPaymentProblem(String email, String fullName, String kind, int graceDays) {
+        String billingUrl = emailLayout.url("/settings/billing");
+        BillingPaymentEmailComposer.Composed composed =
+                BillingPaymentEmailComposer.compose(fullName, kind, graceDays, billingUrl);
+        sendHtmlEmail("billing-payment-problem", email, composed.subject(), composed.plainBody(), composed.document());
+    }
+
+    @Override
     public void sendStaffInvite(String email, String restaurantName, RestaurantRole role, String inviteToken) {
         String subject = "You've been invited to join " + restaurantName + " on Mesaro";
         String inviteUrl = emailLayout.url("/accept-invite?token=" + inviteToken);
@@ -103,6 +117,7 @@ public class SmtpEmailService implements EmailService {
                 If you did not expect this invitation, you can safely ignore this email.
                 """, restaurantName, role.name().toLowerCase(), inviteUrl);
         sendHtmlEmail(
+                "staff-invite",
                 email, subject, plainBody,
                 EmailDocument.of(
                         "You are invited",
@@ -136,6 +151,7 @@ public class SmtpEmailService implements EmailService {
                 If you did not request a password reset, you can safely ignore this email.
                 """, resetUrl);
         sendHtmlEmail(
+                "password-reset",
                 email, subject, plainBody,
                 EmailDocument.of(
                         "Reset your password",
@@ -158,6 +174,7 @@ public class SmtpEmailService implements EmailService {
                 If this was not you, reset your password immediately and contact support.
                 """;
         sendHtmlEmail(
+                "password-changed",
                 email, subject, plainBody,
                 EmailDocument.of(
                         "Password updated",
@@ -187,6 +204,7 @@ public class SmtpEmailService implements EmailService {
                 This link expires in 48 hours. If you did not create this account, you can ignore this email.
                 """, displayName, verifyUrl);
         sendHtmlEmail(
+                "email-verification",
                 email, subject, plainBody,
                 EmailDocument.of(
                         "Verify your account",
@@ -212,6 +230,7 @@ public class SmtpEmailService implements EmailService {
                 Your account is ready. You can now set up your restaurant and start taking reservations.
                 """, displayName);
         sendHtmlEmail(
+                "welcome",
                 email, subject, plainBody,
                 EmailDocument.of(
                         "Welcome to Mesaro",
@@ -241,6 +260,7 @@ public class SmtpEmailService implements EmailService {
         rows.put("Restaurant", restaurantName);
         rows.put("Removed account", removedUserEmail);
         sendHtmlEmail(
+                "account-deletion-notice",
                 ownerEmail, subject, plainBody,
                 EmailDocument.of(
                         "Team account deleted",
@@ -263,6 +283,7 @@ public class SmtpEmailService implements EmailService {
                 If you believe this is a mistake, please contact the restaurant owner.
                 """, restaurantName);
         sendHtmlEmail(
+                "staff-removal",
                 removedUserEmail, subject, plainBody,
                 EmailDocument.of(
                         "Team access removed",
@@ -284,7 +305,7 @@ public class SmtpEmailService implements EmailService {
                                             String plainBody,
                                             EmailDocument document,
                                             byte[] icsAttachmentBytes) {
-        sendEmail(toEmail, subject, plainBody, emailLayout.render(document), icsAttachmentBytes);
+        sendEmail("reservation-confirmation", toEmail, subject, plainBody, emailLayout.render(document), icsAttachmentBytes);
     }
 
     @Override
@@ -292,7 +313,7 @@ public class SmtpEmailService implements EmailService {
                                         String subject,
                                         String plainBody,
                                         EmailDocument document) {
-        sendEmail(toEmail, subject, plainBody, emailLayout.render(document), null);
+        sendEmail("reservation-reminder", toEmail, subject, plainBody, emailLayout.render(document), null);
     }
 
     @Override
@@ -318,6 +339,7 @@ public class SmtpEmailService implements EmailService {
         rows.put("Confirmation", confirmationCode);
         rows.put("Cancelled by", cancelledBy);
         sendHtmlEmail(
+                "reservation-cancelled",
                 toEmail, subject, plainBody,
                 EmailDocument.of(
                         "Reservation cancelled",
@@ -352,6 +374,7 @@ public class SmtpEmailService implements EmailService {
         rows.put("Restaurant", restaurantName);
         rows.put("Confirmation", confirmationCode);
         sendHtmlEmail(
+                "reservation-updated",
                 toEmail, subject, plainBody,
                 EmailDocument.of(
                         "Reservation updated",
@@ -392,6 +415,7 @@ public class SmtpEmailService implements EmailService {
         rows.put("Restaurant", safeRestaurantName);
         String replyTo = senderEmail == null || senderEmail.isBlank() ? null : senderEmail.trim();
         sendHtmlEmail(
+                "contact-form",
                 toEmail,
                 subject,
                 plainBody,
@@ -409,23 +433,25 @@ public class SmtpEmailService implements EmailService {
         );
     }
 
-    private void sendHtmlEmail(String to, String subject, String plainBody, EmailDocument document) {
-        sendHtmlEmail(to, subject, plainBody, document, supportAddress);
+    private void sendHtmlEmail(String template, String to, String subject, String plainBody, EmailDocument document) {
+        sendHtmlEmail(template, to, subject, plainBody, document, supportAddress);
     }
 
-    private void sendHtmlEmail(String to,
+    private void sendHtmlEmail(String template,
+                               String to,
                                String subject,
                                String plainBody,
                                EmailDocument document,
                                String replyTo) {
-        sendEmail(to, subject, plainBody, emailLayout.render(document), null, replyTo);
+        sendEmail(template, to, subject, plainBody, emailLayout.render(document), null, replyTo);
     }
 
-    private void sendEmail(String to, String subject, String textBody, String htmlBody, byte[] attachmentBytes) {
-        sendEmail(to, subject, textBody, htmlBody, attachmentBytes, supportAddress);
+    private void sendEmail(String template, String to, String subject, String textBody, String htmlBody, byte[] attachmentBytes) {
+        sendEmail(template, to, subject, textBody, htmlBody, attachmentBytes, supportAddress);
     }
 
-    private void sendEmail(String to,
+    private void sendEmail(String template,
+                           String to,
                            String subject,
                            String textBody,
                            String htmlBody,
@@ -460,10 +486,9 @@ public class SmtpEmailService implements EmailService {
                 );
             }
             mailSender.send(message);
-            log.info("Sent SMTP email to {} with subject '{}'", LogSanitizer.maskEmail(to), subject);
+            emailLog.sent(template, message.getMessageID());
         } catch (Exception ex) {
-            log.error("Failed to send SMTP email to {}: {}",
-                    LogSanitizer.maskEmail(to), LogSanitizer.exceptionType(ex));
+            emailLog.failed(template, EmailDispatchLog.MESSAGE_ID_NONE);
             throw new EmailSendException("Failed to send email via SMTP", ex);
         }
     }

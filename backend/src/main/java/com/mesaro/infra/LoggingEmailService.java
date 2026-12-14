@@ -5,14 +5,16 @@ import com.mesaro.security.RestaurantRole;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-
+import java.util.UUID;
 
 /**
  * Email service implementation that logs emails instead of sending them.
- * Used when email sending is disabled.
+ * Used when email sending is disabled. The log line is the template name and
+ * a local message id. Addresses, names, and bodies are not written.
  */
 @Service
 @ConditionalOnProperty(name = "app.email.provider", havingValue = "log", matchIfMissing = true)
@@ -20,53 +22,55 @@ public class LoggingEmailService implements EmailService {
 
     private static final Logger log = LoggerFactory.getLogger(LoggingEmailService.class);
 
+    private final EmailDispatchLog emailLog;
+
+    public LoggingEmailService(Environment environment) {
+        this.emailLog = new EmailDispatchLog(log, environment);
+    }
+
     @Override
     public void sendTrialEndingReminder(String email, String fullName, Instant trialEndsAt) {
-        log.info("Trial ending reminder to {} (trialEndsAt={}, fullName='{}')",
-                LogSanitizer.maskEmail(email), trialEndsAt, fullName == null ? "" : fullName);
+        record("trial-ending-reminder");
+    }
+
+    @Override
+    public void sendBillingPaymentProblem(String email, String fullName, String kind, int graceDays) {
+        record("billing-payment-problem");
     }
 
     @Override
     public void sendStaffInvite(String email, String restaurantName, RestaurantRole role, String inviteToken) {
-        log.info("Invite email to {} for restaurant '{}' role {} tokenFingerprint={}",
-                LogSanitizer.maskEmail(email), restaurantName, role, LogSanitizer.tokenFingerprint(inviteToken));
+        record("staff-invite");
     }
 
     @Override
     public void sendPasswordReset(String email, String resetToken) {
-        log.info("Password reset email to {} tokenFingerprint={}",
-                LogSanitizer.maskEmail(email), LogSanitizer.tokenFingerprint(resetToken));
+        record("password-reset");
     }
 
     @Override
     public void sendEmailVerification(String email, String fullName, String verificationToken) {
-        log.info("Verification email to {} fullName='{}' tokenFingerprint={}",
-                LogSanitizer.maskEmail(email),
-                fullName == null ? "" : fullName,
-                LogSanitizer.tokenFingerprint(verificationToken));
+        record("email-verification");
     }
 
     @Override
     public void sendPasswordChangedNotice(String email) {
-        log.info("Password changed notice to {}", LogSanitizer.maskEmail(email));
+        record("password-changed");
     }
 
     @Override
     public void sendWelcomeEmail(String email, String fullName) {
-        log.info("Welcome email to {} fullName='{}'",
-                LogSanitizer.maskEmail(email), fullName == null ? "" : fullName);
+        record("welcome");
     }
 
     @Override
     public void sendAccountDeletionNoticeToOwner(String ownerEmail, String removedUserEmail, String restaurantName) {
-        log.info("Account deletion notice to owner {}: removedUser={} restaurant='{}'",
-                LogSanitizer.maskEmail(ownerEmail), LogSanitizer.maskEmail(removedUserEmail), restaurantName);
+        record("account-deletion-notice");
     }
 
     @Override
     public void sendStaffRemovalNotice(String removedUserEmail, String restaurantName) {
-        log.info("Staff removal notice to {} for restaurant '{}'",
-                LogSanitizer.maskEmail(removedUserEmail), restaurantName);
+        record("staff-removal");
     }
 
     @Override
@@ -75,10 +79,7 @@ public class LoggingEmailService implements EmailService {
                                             String plainBody,
                                             EmailDocument document,
                                             byte[] icsAttachmentBytes) {
-        log.info("Reservation confirmation email to {}: subject='{}', bodyLength={}, icsSize={}",
-                LogSanitizer.maskEmail(toEmail), subject, plainBody.length(),
-                icsAttachmentBytes != null ? icsAttachmentBytes.length : 0);
-        log.debug("Reservation email body omitted from logs for security");
+        record("reservation-confirmation");
     }
 
     @Override
@@ -86,9 +87,7 @@ public class LoggingEmailService implements EmailService {
                                         String subject,
                                         String plainBody,
                                         EmailDocument document) {
-        log.info("Reservation reminder email to {}: subject='{}', bodyLength={}",
-                LogSanitizer.maskEmail(toEmail), subject, plainBody.length());
-        log.debug("Reservation reminder body omitted from logs for security");
+        record("reservation-reminder");
     }
 
     @Override
@@ -98,8 +97,7 @@ public class LoggingEmailService implements EmailService {
                                          String restaurantSlug,
                                          String confirmationCode,
                                          String cancelledBy) {
-        log.info("Reservation cancelled email to {} for {} ({}) by {}",
-                LogSanitizer.maskEmail(toEmail), confirmationCode, restaurantName, cancelledBy);
+        record("reservation-cancelled");
     }
 
     @Override
@@ -108,8 +106,7 @@ public class LoggingEmailService implements EmailService {
                                        String restaurantName,
                                        String restaurantSlug,
                                        String confirmationCode) {
-        log.info("Reservation updated email to {} for {} ({})",
-                LogSanitizer.maskEmail(toEmail), confirmationCode, restaurantName);
+        record("reservation-updated");
     }
 
     @Override
@@ -118,12 +115,10 @@ public class LoggingEmailService implements EmailService {
                                           String senderEmail,
                                           String message,
                                           String restaurantName) {
-        log.info("Contact form email to {} from {} ({}) restaurant='{}' messageLength={}",
-                LogSanitizer.maskEmail(toEmail),
-                senderName,
-                LogSanitizer.maskEmail(senderEmail),
-                restaurantName == null ? "" : restaurantName,
-                message == null ? 0 : message.length());
+        record("contact-form");
     }
 
+    private void record(String template) {
+        emailLog.sent(template, "log-" + UUID.randomUUID());
+    }
 }

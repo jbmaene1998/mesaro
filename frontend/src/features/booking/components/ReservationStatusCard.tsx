@@ -1,9 +1,7 @@
-import { format } from "date-fns";
-import { formatInTimeZone } from "date-fns-tz";
-
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { GuestReservation } from "@/features/booking/api";
+import { formatGuestReservationDateTime } from "@/features/booking/reservationDateTime";
 import { useI18n } from "@/i18n";
 import { reservationStatusLabel } from "@/i18n/reservationStatus";
 
@@ -19,21 +17,15 @@ function statusBadgeClasses(status: GuestReservation["status"]) {
   return "bg-orange-100 text-orange-800 hover:bg-orange-100";
 }
 
-function formatReservationDateTime(reservation: GuestReservation) {
-  const timeValue = reservation.time.length === 5 ? `${reservation.time}:00` : reservation.time;
-  try {
-    const local = new Date(`${reservation.date}T${timeValue}`);
-    return formatInTimeZone(local, reservation.timezone, "PPP p zzz");
-  } catch {
-    // Fall through to basic format
-  }
-
-  return `${format(new Date(`${reservation.date}T00:00:00`), "PPP")} ${reservation.time}`;
-}
-
 export function ReservationStatusCard({ reservation }: ReservationStatusCardProps) {
   const { locale } = useI18n();
   const copy = COPY[locale as keyof typeof COPY];
+  const when = formatGuestReservationDateTime({
+    date: reservation.date,
+    time: reservation.time,
+    timezone: reservation.timezone,
+    locale
+  });
   const isCancelled = reservation.status === "CANCELLED";
 
   return (
@@ -49,7 +41,7 @@ export function ReservationStatusCard({ reservation }: ReservationStatusCardProp
         <p className="text-2xl font-bold tracking-wider">{reservation.confirmationCode}</p>
       </CardHeader>
       <CardContent className={isCancelled ? "space-y-2 text-muted-foreground line-through" : "space-y-2"}>
-        <p><span className="font-medium">{copy.dateTime}</span> {formatReservationDateTime(reservation)}</p>
+        <p><span className="font-medium">{copy.dateTime}</span> {when}</p>
         <p><span className="font-medium">{copy.partySize}</span> {reservation.partySize}</p>
         <p><span className="font-medium">{copy.shift}</span> {reservation.shiftName ?? copy.general}</p>
       </CardContent>
