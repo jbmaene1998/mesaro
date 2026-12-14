@@ -48,7 +48,7 @@ const COPY: Record<SupportedLocale, {
       },
       {
         title: "Flat pricing is a promise, not a marketing decision.",
-        description: "We charge €49.99 per restaurant per month. That covers every seat, every reservation, every staff member. We will not introduce per-cover fees. If you grow from 40 to 80 covers a night, your bill stays exactly the same."
+        description: "We charge €49.99 excl. VAT per restaurant per month. That covers every seat, every reservation, every staff member. We will not introduce per-cover fees. If you grow from 40 to 80 covers a night, your bill stays exactly the same."
       },
       {
         title: "Your guests belong to you.",
@@ -84,7 +84,7 @@ const COPY: Record<SupportedLocale, {
       },
       {
         title: "Vast tarief is een belofte, geen marketingbeslissing.",
-        description: "We rekenen €49,99 per restaurant per maand. Dat dekt elke stoel, elke reservering, elk personeelslid. We zullen geen commissies per couvert invoeren. Als je van 40 naar 80 couverts per avond groeit, blijft je factuur precies hetzelfde."
+        description: "We rekenen €49,99 excl. btw per restaurant per maand. Dat dekt elke stoel, elke reservering, elk personeelslid. We zullen geen commissies per couvert invoeren. Als je van 40 naar 80 couverts per avond groeit, blijft je factuur precies hetzelfde."
       },
       {
         title: "Jouw gasten behoren tot jou.",
@@ -120,7 +120,7 @@ const COPY: Record<SupportedLocale, {
       },
       {
         title: "Le tarif fixe est une promesse, pas une decision marketing.",
-        description: "Nous facturons 49,99 € par restaurant et par mois. Cela couvre chaque siege, chaque reservation, chaque membre du personnel. Nous n'introduirons pas de commissions par couvert. Si vous passez de 40 a 80 couverts par soir, votre facture reste exactement la meme."
+        description: "Nous facturons 49,99 € HT par restaurant et par mois. Cela couvre chaque siege, chaque reservation, chaque membre du personnel. Nous n'introduirons pas de commissions par couvert. Si vous passez de 40 a 80 couverts par soir, votre facture reste exactement la meme."
       },
       {
         title: "Vos clients vous appartiennent.",
@@ -136,7 +136,7 @@ const COPY: Record<SupportedLocale, {
   },
   es: {
     metaTitle: "Sobre Mesaro — Construido sobre 10 Anos de Experiencia en Hosteleria",
-    description: "Mesaro es una plataforma de reservas para restaurantes construida por profesionales de la hosteleria. Sin marketplace, sin comision, sin datos de clientes compartidos.",
+    description: "Mesaro es una plataforma de reservas para restaurantes construida por profesionales de la hostelería. Sin marketplace, sin comisión, sin datos de clientes compartidos.",
     heroBadge: "Sobre Mesaro",
     heroTitle: "Las reservas no son un problema de software. Son un problema de operaciones.",
     heroLead: "Mesaro esta construido por personas con mas de 10 anos de experiencia en hosteleria — que conocen la diferencia entre un bistro de 12 mesas un martes tranquilo y un restaurante de 60 comensales un sabado lleno. Estamos construyendo la herramienta que deseabamos tener.",
@@ -156,7 +156,7 @@ const COPY: Record<SupportedLocale, {
       },
       {
         title: "La tarifa plana es una promesa, no una decision de marketing.",
-        description: "Cobramos 49,99 € por restaurante al mes. Eso cubre cada asiento, cada reserva, cada empleado. No introduciremos comisiones por comensal. Si pasas de 40 a 80 comensales por noche, tu factura sigue siendo exactamente la misma."
+        description: "Cobramos 49,99 € al mes por restaurante, IVA no incluido. Eso cubre cada asiento, cada reserva, cada empleado. No introduciremos comisiones por comensal. Si pasas de 40 a 80 comensales por noche, tu factura sigue siendo exactamente la misma."
       },
       {
         title: "Tus clientes son tuyos.",

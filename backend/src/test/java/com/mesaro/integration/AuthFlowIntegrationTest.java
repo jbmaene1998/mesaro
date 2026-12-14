@@ -142,6 +142,8 @@ class AuthFlowIntegrationTest extends IntegrationTestBase {
                 "signup-owner@example.com",
                 "secret123",
                 null,
+                null,
+                null,
                 null
         );
 
@@ -173,12 +175,16 @@ class AuthFlowIntegrationTest extends IntegrationTestBase {
                 "duplicate-owner@example.com",
                 "secret123",
                 null,
+                null,
+                null,
                 null
         );
 
         RegisterRequest second = new RegisterRequest(
                 "duplicate-owner@example.com",
                 "secret123",
+                null,
+                null,
                 null,
                 null
         );
