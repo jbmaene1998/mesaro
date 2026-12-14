@@ -18,7 +18,13 @@ public record ReservationEmailData(
         String restaurantName,
         String restaurantSlug,
         List<String> tableLabels,
-        String cancelToken
+        String cancelToken,
+        /**
+         * Restaurant locale at booking time ({@code fr}, {@code nl}, {@code en}, {@code es},
+         * or a regional tag such as {@code fr-BE}). Null on outbox events queued before this
+         * field existed; those confirmation emails stay in English.
+         */
+        String restaurantLocale
 ) {
     public ZoneId getTimezoneId() {
         return ZoneId.of(timezone);

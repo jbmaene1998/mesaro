@@ -171,7 +171,8 @@ public class VacationService {
                             restaurant.getName(),
                             restaurant.getSlug(),
                             reservation.getConfirmationCode(),
-                            "RESTAURANT_CLOSURE"
+                            "RESTAURANT_CLOSURE",
+                            restaurant.getLocale()
                     );
                 } catch (Exception ex) {
                     log.warn("Failed to send closure cancellation email for reservation {}: {}",

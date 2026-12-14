@@ -8,6 +8,7 @@ import com.mesaro.email.EmailSendLogService;
 import com.mesaro.email.ReservationConfirmationEmailSender;
 import com.mesaro.email.ReservationEmailData;
 import com.mesaro.email.layout.BillingPaymentEmailComposer;
+import com.mesaro.email.layout.GuestEmailMessages;
 import com.mesaro.infra.EmailService;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
@@ -278,7 +279,12 @@ public class OutboxWorker {
             return;
         }
 
-        String subject = "Reservation Confirmed - " + emailData.restaurantName() + " (" + emailData.confirmationCode() + ")";
+        String subject = GuestEmailMessages.format(
+                emailData.restaurantLocale(),
+                "confirmation.subject",
+                emailData.restaurantName(),
+                emailData.confirmationCode()
+        );
         try {
             reservationConfirmationEmailSender.send(emailData);
             emailSendLogService.logSent(

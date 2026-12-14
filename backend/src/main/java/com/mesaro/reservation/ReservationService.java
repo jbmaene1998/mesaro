@@ -239,7 +239,8 @@ public class ReservationService {
                 restaurant.getName(),
                 restaurant.getSlug(),
                 tableLabels,
-                cancelToken
+                cancelToken,
+                restaurant.getLocale()
         );
         if (outboxService != null) {
             outboxService.enqueue(
@@ -548,7 +549,8 @@ public class ReservationService {
                     reservation.getRestaurant().getName(),
                     reservation.getRestaurant().getSlug(),
                     reservation.getConfirmationCode(),
-                    cancelledBy
+                    cancelledBy,
+                    reservation.getRestaurant().getLocale()
             );
         } catch (Exception ex) {
             log.warn("Failed to send reservation cancelled notification for {}",
