@@ -47,9 +47,11 @@ test.describe('Staff Management Page', () => {
     });
 
     test('shows error state when API returns 500', async ({ page }) => {
-      await page.route('**/api/staff**', route => route.fulfill({ status: 500 }));
+      await page.route('**/api/staff**', route =>
+        route.fulfill({ status: 500, contentType: 'application/json', body: '{"success":false}' })
+      );
       await page.reload();
-      await expect(page.getByText(/something went wrong|error|failed/i)).toBeVisible();
+      await expect(page.getByText(/unable to load staff/i)).toBeVisible();
     });
 
     test('responsive: staff list visible at 375 × 812', async ({ page }) => {

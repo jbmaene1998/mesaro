@@ -23,8 +23,13 @@ public class OpsSignalService implements HealthIndicator {
     private static final Logger log = LoggerFactory.getLogger(OpsSignalService.class);
     private static final String FAILED_WEBHOOKS_SQL =
             "SELECT COUNT(*) FROM stripe_webhook_event WHERE status = 'failed'";
-    private static final String STUCK_OUTBOX_SQL =
-            "SELECT COUNT(*) FROM outbox_event WHERE processed_at IS NULL AND created_at < ?";
+    // Rows waiting on next_attempt_at are in backoff, not stuck. Only due rows count.
+    private static final String STUCK_OUTBOX_SQL = """
+            SELECT COUNT(*) FROM outbox_event
+            WHERE processed_at IS NULL
+              AND created_at < ?
+              AND (next_attempt_at IS NULL OR next_attempt_at <= now())
+            """;
 
     private final JdbcTemplate jdbcTemplate;
     private final boolean alertsEnabled;

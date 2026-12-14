@@ -18,12 +18,13 @@ test.describe('Billing Cancel Page', () => {
 
   test('Try again link navigates to /settings/billing', async ({ page }) => {
     await page.getByRole('button', { name: /try again/i }).click();
-    await expect(page).toHaveURL(/\/settings\/billing/);
+    // The billing page is signed-in only, so the guard keeps the target in returnUrl.
+    await expect(page).toHaveURL(/\/login\?returnUrl=%2Fsettings%2Fbilling/);
   });
 
   test('Back to dashboard link navigates to /dashboard', async ({ page }) => {
     await page.getByRole('button', { name: /back to dashboard|dashboard/i }).click();
-    await expect(page).toHaveURL(/\/dashboard/);
+    await expect(page).toHaveURL(/\/login\?returnUrl=%2Fdashboard/);
   });
 
   test('responsive: message and links visible at 375 × 812', async ({ page }) => {

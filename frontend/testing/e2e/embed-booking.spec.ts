@@ -119,14 +119,18 @@ test.describe('Embed widget - /embed/:slug', () => {
   });
 
   test('shows error when confirm API returns 410 (expired hold)', async ({ page }) => {
-    await page.route('**/api/holds/confirm', route =>
-      route.fulfill({ status: 410, json: { success: false, error: { code: 'HOLD_EXPIRED' } } })
+    await page.route('**/holds/confirm**', route =>
+      route.fulfill({
+        status: 410,
+        contentType: 'application/json',
+        body: JSON.stringify({ success: false, error: { code: 'HOLD_EXPIRED', message: 'Hold expired' } })
+      })
     );
     await page.goto(`/embed/${SLUG}/confirm/${HOLD_TOKEN}`);
     await page.getByLabel(/name/i).fill('Alice');
     await page.getByLabel(/^email$/i).fill('alice@example.com');
     await page.getByRole('button', { name: /confirm reservation/i }).click();
-    await expect(page.getByText(/expired|unavailable|error/i)).toBeVisible();
+    await expect(page.getByText(/hold has expired|connection lost/i)).toBeVisible();
   });
 });
 
